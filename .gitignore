@@ -11,3 +11,4 @@ __pycache__/
 *.joblib
 *.safetensors
 *.npz
+pnlp-dsl-tl-*.tar.zst

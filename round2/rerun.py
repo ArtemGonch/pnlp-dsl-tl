@@ -2,12 +2,26 @@
 
 import argparse
 from importlib import import_module
-from math import isfinite
 import sys
 
 from data import LABELS, LANGS, file_hash, key, load
 from experiment import read_json
 from round2 import predict
+
+
+def validate_offsets(offsets):
+    """Require a matrix reachable by the frozen search in round2.dev.fit_offsets."""
+    if (not isinstance(offsets, list) or len(offsets) != len(LANGS)
+            or any(not isinstance(row, list) or len(row) != 3
+                   or any(type(x) not in (int, float) for x in row) for row in offsets)):
+        raise ValueError("Expected a numeric 3 by 3 matrix of offsets")
+    # All languages share one starting bias. Only the first two columns move.
+    steps = (-0.5, -0.25, 0, 0.25, 0.5)
+    centers = (-0.5, 0, 0.5, 1, 1.5, 2, 2.5)
+    common = {row[0] for row in offsets}
+    if (any(first not in steps or last != 0 for _, first, last in offsets)
+            or not any(common <= {center + step for step in steps} for center in centers)):
+        raise ValueError("The offsets are outside the round-two search grid")
 
 
 def reviewed_selection(directory):
@@ -36,16 +50,12 @@ def reviewed_selection(directory):
     if (locked.get("test_order_sha256") != corpus.audit["test_sha256"]
             or blind.get("row_keys") != [key(text) for text in corpus.test]):
         raise ValueError("Predictions do not follow the original test order")
-    recipe = locked["recipe"]
-    offsets = recipe.get("offsets")
-    if (not isinstance(offsets, list) or len(offsets) != len(LANGS)
-            or any(not isinstance(row, list) or len(row) != 3
-                   or any(type(x) not in (int, float) or not isfinite(x) for x in row) for row in offsets)):
-        raise ValueError("Expected a finite 3 by 3 matrix of offsets")
-    if (recipe.get("mode") != "offsets" or recipe.get("anchor") != "expert-resume"
+    recipe = locked.get("recipe")
+    if (not isinstance(recipe, dict) or recipe.get("mode") != "offsets" or recipe.get("anchor") != "expert-resume"
             or recipe.get("sources") != ["lexical-certainty"]
             or recipe.get("weight") != 0.30 or recipe.get("regularization") != 0.005):
         raise ValueError("The new selection is incompatible with the round-three mixture")
+    validate_offsets(recipe.get("offsets"))
     return digest
 
 
@@ -68,7 +78,12 @@ def main():
         predict.SELECTION_SHA256 = reviewed_selection(predict.RELEASE)
         if args.command == "check":
             predict.approved_recipe()
-            print("Verified round-two model and review")
+            # Calibration also needs both dev caches, unlike plain inference.
+            files = ("dev-expert-resume.npz", "dev-expert-resume.json",
+                     "dev-lexical-certainty.npz", "lexical-certainty.json")
+            predict.verify_files(predict.ROOT, [predict.OUT / name for name in files],
+                                 read_json(predict.LOCKED)["hashes"])
+            print("Verified round-two model, development files and review")
         else:
             sys.argv = [args.command, *args.args]
             import_module(args.command).main()

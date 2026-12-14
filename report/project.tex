@@ -28,11 +28,13 @@
 Можно ли по короткой новости определить, для какой страны характерен
 её язык? В DSL-TL у каждого из трёх языков есть две национальные метки
 и одна общая. Сравниваем прямой выбор из девяти классов с раздельной
-оценкой языка и его разновидности. \AbstractResult{} Код проекта\CodeLink
+оценкой языка и его разновидности. \AbstractResult{} \CodeLink
 \end{abstract}
 
 \section{Введение}
-По месту публикации новости нельзя однозначно определить языковой вариант.
+При отборе текстов для регионального корпуса важно отличать местные
+особенности языка от темы новости. Место публикации само по себе
+не определяет языковой вариант.
 В задаче DSL-TL (Discriminating between Similar Languages --- True Labels)
 для английского различают Великобританию и США, для испанского ---
 Аргентину и Испанию, для португальского --- Бразилию и Португалию. Если фрагмент подходит
@@ -67,11 +69,15 @@ mBERT, XLM-R и XLM-R-LD. Сравниваем macro-F1 по всем девят
 и страна оцениваются раздельно. Региональные признаки рассчитываются
 на обучающих текстах, исключая фолд рассматриваемого примера.
 
+Hohl и Shim \cite{hohl} тоже сначала определяли язык, затем его вариант.
+Они дополнили обучающие данные именованными сущностями из Wikidata.
+Их SVM заняла второе место в открытом Track~1 \cite{aepli}.
+
 Găman \cite{gaman} объединяет с помощью XGBoost прогнозы SVM,
 ядерной гребневой регрессии, символьной CNN и mBERT. Лучший прогон UnibucNLP
 получил 0,5318 в закрытом Track~1. На общем португальском классе PT
 эта система набрала 0,1165 F1. Авторы корпуса также отмечают слабые
-результаты по общим классам: XLM-R и XLM-R-LD получили 0,000 на PT
+результаты по общим классам. XLM-R и XLM-R-LD получили 0,000 на PT
 \cite[табл.~5]{zampieri}. Поэтому далее раздельно приводим F1 общих и
 национальных классов.
 
@@ -158,7 +164,8 @@ DSL-TL состоит из новостных отрывков в 1--3 пред�
 к повторам и при калибровке моделей третьего раунда из dev исключили
 этот текст. Осталось 2\,578 примеров.
 
-Для теста берём отдельный архивный \texttt{DSL-TL-Gold.tsv}
+Для теста берём архивный файл
+\href{https://github.com/LanguageTechnologyLab/DSL-TL/blob/8c5831cfd45277979533d98b445cf9f831f38cd1/DSL-TL-Corpus/Test-DSL-TL/DSL-TL-Gold.tsv}{\texttt{DSL-TL-Gold.tsv}}
 из истории репозитория организаторов. \GoldResult{}
 Тест без меток побайтно совпадает с файлом, опубликованным
 \href{https://github.com/LanguageTechnologyLab/DSL-TL/commit/154be101e39d2b1b2fbf6e4c959584b720dc91ac}{в феврале 2023 года}.
@@ -233,6 +240,9 @@ F1 шести национальных и ошибки выбора языка. 
 2023. \href{https://aclanthology.org/2023.vardial-1.25/}{VarDial 2023}.
 \bibitem{vaidya} Vaidya A., Kane A. Two-stage Pipeline for Multilingual
 Dialect Detection. \href{https://aclanthology.org/2023.vardial-1.22/}{VarDial 2023}.
+\bibitem{hohl} Hohl F., Shim S. VarDial in the Wild: Industrial Applications of LID
+Systems for Closely-Related Language Varieties.
+\href{https://aclanthology.org/2023.vardial-1.21/}{VarDial 2023}.
 \bibitem{gaman} Găman M. Using Ensemble Learning in Language Variety
 Identification. \href{https://aclanthology.org/2023.vardial-1.23/}{VarDial 2023}.
 \bibitem{zampieri} Zampieri M. et al. Language Variety Identification

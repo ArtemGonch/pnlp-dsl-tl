@@ -1,5 +1,5 @@
 """Regression checks for the scoring and data-separation invariants."""
-from unittest import TestCase
+from unittest import TestCase, skipUnless
 from unittest.mock import patch
 
 import numpy as np
@@ -7,9 +7,20 @@ from sklearn.metrics import f1_score
 
 from data import load
 from evaluate import f1_cm, stratified_ci
-from experiment import configured
+from experiment import RESULTS, configured, read_json, verify_hashes
 from models import common_shift
+from round2 import predict, rerun
 from round3.replay import check_labels
+
+
+@skipUnless((RESULTS / "round3/archive-selection.json").is_file(), "Fresh training copy without release")
+class Release(TestCase):
+    def test_frozen_sources_and_review(self):
+        for name in ("freeze.json", "round2/selection.json", "round3/archive-selection.json"):
+            with self.subTest(manifest=name):
+                hashes = read_json(RESULTS / name)["hashes"]
+                verify_hashes({k: v for k, v in hashes.items() if not k.startswith("work/")})
+        self.assertEqual(rerun.reviewed_selection(predict.RELEASE), predict.SELECTION_SHA256)
 
 
 class Probabilities(TestCase):

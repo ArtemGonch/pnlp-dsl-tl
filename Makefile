@@ -23,9 +23,9 @@ restore-weights:
 	test -n "$(WEIGHTS)"
 	cd "$(WEIGHTS)" && printf '%s\n' \
 	  '478b6b340eb2d5cb830659b9d2ab8c120693437ecbc0938d0c4cc406f09e0694  $(BASE_WEIGHTS)' \
-	  '0cc0f1b3d0e3f07fe21215d000e7617ee8f5688f74118846618d2f961a716913  $(EXTRA_WEIGHTS)' | sha256sum --check
-	tar --keep-old-files -xf "$(WEIGHTS)/$(BASE_WEIGHTS)"
-	tar --keep-old-files -xf "$(WEIGHTS)/$(EXTRA_WEIGHTS)"
+	  '0cc0f1b3d0e3f07fe21215d000e7617ee8f5688f74118846618d2f961a716913  $(EXTRA_WEIGHTS)' | sha256sum -c -
+	tar -kxf "$(WEIGHTS)/$(BASE_WEIGHTS)"
+	tar -kxf "$(WEIGHTS)/$(EXTRA_WEIGHTS)"
 
 experiments:
 	$(PYTHON) experiment.py fit

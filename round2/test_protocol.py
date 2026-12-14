@@ -40,6 +40,8 @@ class Probabilities(TestCase):
                        dict(mode="common_gate",anchor="anchor",sources=["anchor","other"],
                             c=.1,languages=[2],regularization=.005)):
             state = fit_recipe(recipe,self.raw,self.extra,self.y)
+            if recipe["mode"] == "offsets":
+                rerun.validate_offsets(state["offsets"])
             p = apply_recipe(state,self.raw,self.extra)
             np.testing.assert_allclose(p.reshape(-1,3,3).sum(2),self.route)
             np.testing.assert_allclose(p.sum(1),1)
@@ -104,6 +106,9 @@ class ReviewedRerun(TestCase):
             write_json(self.out / "resumed" / f"{lang}.json",
                        dict(path=f"work/{lang}.pt", sha256=file_hash(checkpoint)))
         (self.out / "lexical-certainty.joblib").touch()
+        for name in ("dev-expert-resume.npz", "dev-expert-resume.json",
+                     "dev-lexical-certainty.npz", "lexical-certainty.json"):
+            (self.out / name).touch()
         hashes = {p.relative_to(self.folder).as_posix(): file_hash(p)
                   for p in self.folder.rglob("*") if p.is_file()}
         recipe = dict(mode="offsets", anchor="expert-resume", sources=["lexical-certainty"],
@@ -138,6 +143,7 @@ class ReviewedRerun(TestCase):
             ("predictions", {"predictions": [False] * 1290}, "valid predictions"),
             ("predictions", {"row_keys": self.keys[::-1]}, "order"),
             ("selection", {"test_order_sha256": "wrong"}, "order"),
+            ("selection", {"recipe": None}, "incompatible"),
         ):
             with self.subTest(name=name, fields=list(changes)):
                 path = self.folder / f"{name}.json"
@@ -150,7 +156,9 @@ class ReviewedRerun(TestCase):
 
     def test_invalid_offsets_with_matching_hashes_are_rejected(self):
         manifest = read_json(self.selection)
-        for offsets in (None, [[0, 0, 0]], [[0, 0]] * 3, [[0, 0, "0"]] * 3, [[0, 0, float("nan")]] * 3):
+        for offsets in (None, [[0, 0, 0]], [[0, 0]] * 3, [[0, 0, "0"]] * 3,
+                        [[0, 0, float("nan")]] * 3, [[0, 0, False]] * 3, [[1000, 0, 0]] * 3,
+                        [[0, 0.1, 0]] * 3, [[0, 0, 0.25]] * 3, [[-1, 0, 0], [1, 0, 0], [3, 0, 0]]):
             with self.subTest(offsets=offsets):
                 if offsets is None:
                     del manifest["recipe"]["offsets"]
@@ -160,6 +168,15 @@ class ReviewedRerun(TestCase):
                 self.sign_files()
                 with self.assertRaisesRegex(ValueError, "offsets"):
                     rerun.reviewed_selection(self.folder)
+
+    def test_check_requires_dev_files_but_inference_does_not(self):
+        with (patch.multiple(predict, ROOT=self.folder, WORK=self.work, OUT=self.out,
+                             RELEASE=self.folder, LOCKED=self.selection, SELECTION_SHA256=self.digest),
+              patch("sys.argv", ["rerun", "check"])):
+            (self.out / "dev-lexical-certainty.npz").unlink()
+            predict.approved_recipe()
+            with self.assertRaisesRegex(ValueError, "dev-lexical-certainty"):
+                rerun.main()
 
     def test_new_run_is_scoped_to_one_command(self):
         original = predict.SELECTION_SHA256

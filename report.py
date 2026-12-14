@@ -48,8 +48,9 @@ def table(headers, rows, align):
 def tex_inputs(args):
     base = dict(
         ProjectAuthor=esc(args.author),
-        CodeLink=(" доступен по ссылке \\url{"+args.repo_url+"}." if args.repo_url
-                  else " входит в локальный комплект. Ссылка для сдачи добавляется после публикации."),
+        CodeLink=("Репозиторий проекта \\url{"+args.repo_url+"}. "
+                  "Код проверяемой версии и веса передаются рецензенту отдельно." if args.repo_url
+                  else "Код входит в локальный комплект. Ссылка для сдачи добавляется после публикации."),
         AbstractResult="",
         CorpusResult="",
         GoldResult="",
@@ -158,6 +159,7 @@ def tex_inputs(args):
         (r"mBERT \cite{zampieri}", "0,5400"), (r"XLM-R \cite{zampieri}", "0,5360"),
         (r"UnibucNLP, закрытый трек \cite{aepli,gaman}", "0,5318"),
         (r"XLM-R-LD \cite{zampieri}", "0,5290"),
+        (r"ssl, открытый трек \cite{aepli,hohl}", "0,4889"),
     ],"lr")
     finding = (
         "Интервал включает ноль, поэтому знак разницы на новых примерах не установлен."
@@ -319,6 +321,7 @@ def tex_inputs(args):
             f"Добавление региональных признаков подняло macro-F1 линейной иерархии "
             f"с {number(models['H1']['macro_f1'])} до {number(models['H2']['macro_f1'])}. "
             f"Итоговая смесь получила {number(score, 6)} на архивном тесте. "
+            "Её преимущество над предыдущей смесью в пределах статистической неопределённости. "
             f"Из {sum(errors.values())} ошибок в {errors['common_vs_regional']} случаях модель "
             f"перепутала общую и национальную метки, в {errors['wrong_country']} выбрала другую "
             "страну того же языка и лишь один раз ошиблась в языке. "
