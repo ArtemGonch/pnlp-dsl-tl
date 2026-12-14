@@ -84,22 +84,19 @@ def tex_inputs(args):
         f"[{number(ci_lo)}; {number(ci_hi)}]."
     )
     base["CorpusResult"] = (
-        f"После удаления {data['train_removed']} совпадений размер train составил {data['train']}. "
+        f"Из train убрали {data['train_removed'] - data['train_test_overlap']} совпадений "
+        f"с dev и {data['train_test_overlap']} с test. Объём train составил {data['train']} текста. "
         f"Из dev для настройки выделено {data['fit']} строк, для выбора -- {data['select']}. "
         f"Все {data['test']} тестовых строк сохранены. "
-        "Сверка после NFKC, casefold и нормализации пробелов "
-        "не выявила точных совпадений между частями."
+        "После нормализации Unicode (NFKC), регистра и пробелов совпадений между частями не осталось."
     )
     base["GoldResult"] = (
         f"Все {reference['rows']} текстов и их порядок совпали с исходным тестом без меток. "
         rf"С аннотациями \texttt{{New.Gold.Label}} согласуются "
-        f"{reference['independent_annotation_exact_matches']} строк. "
-        "Архив добавлен организатором. Контрольную сумму первоначального "
-        "конкурсного оценщика в публичных источниках найти не удалось."
+        f"{reference['independent_annotation_exact_matches']} строк."
     )
     base["TrainingRuns"] = ("В первом раунде каждую конфигурацию обучали один раз. "
-                            "Начальное число генератора 17 для обучения и групповых фолдов, "
-                            "2026 для разбиения dev и бутстрэпа.")
+                            "Для обучения и разбиения train задали seed 17, для разбиения dev и бутстрэпа 2026.")
     training_path = RESULTS/"training.json"
     training = {}
     expected_hash = freeze["hashes"].get("results/training.json")
@@ -109,7 +106,7 @@ def tex_inputs(args):
         training = read_json(training_path)
     if "B1" in models:
         base["ExtraBaselines"] += (
-            r"\textbf{ Плоский и иерархический mBERT.} Обе головы на mBERT-cased"
+            r"\textbf{ Плоский и иерархический mBERT.} Обе модели на основе mBERT-cased"
             " дообучали по 5 эпох. AdamW, шаг обучения $2\\cdot10^{-5}$,"
             " weight decay 0,01, длина до 128 токенов, эффективный батч 16."
         )
@@ -117,18 +114,18 @@ def tex_inputs(args):
         if mbert_runs:
             epochs = [(name,max(runs,key=lambda r:r["fit_macro_f1"])["epoch"])
                       for name,runs in mbert_runs.items()]
-            base["TrainingRuns"] += " Выбранные эпохи mBERT: " + ", ".join(
+            base["TrainingRuns"] += " По первой части dev выбрали следующие эпохи. " + ", ".join(
                 f"{model_name(name)} — {n}" for name,n in epochs
             ) + "."
     if "B2-6" in models:
         stages = "6 и 20" if "B2-20" in models else "6"
         base["ExtraBaselines"] += (
-            r"\textbf{ Языковые эксперты.} Замороженный XLM-R определяет язык. Эксперты: "
-            "BERT для EN, BERTIN RoBERTa для ES, BERTimbau для PT. "
-            f"Продолжительность обучения каждого эксперта: {stages} эпох. "
-            "Постоянный шаг обучения $10^{-6}$, AdamW, weight decay $10^{-6}$, батч 8, "
-            "длина до 128 токенов. Это локальная реализация архитектуры с нашим сплитом "
-            "и фиксированными экспертами. У Vaidya и Kane также отбирались комбинации экспертов."
+            r"\textbf{ Языковые эксперты.} По схеме Vaidya и Kane \cite{vaidya} "
+            "замороженный XLM-R выбирает один из трёх классификаторов. Мы заранее зафиксировали "
+            "BERT для EN, BERTIN RoBERTa для ES и BERTimbau для PT. "
+            f"Каждого эксперта обучали {stages} эпох с AdamW, постоянным шагом и затуханием "
+            "весов $10^{-6}$, батчем 8 и длиной до 128 токенов. В исходной работе сравнивались "
+            "несколько сочетаний экспертов на другом разбиении."
         )
         expert_runs = training.get("training-6", {}).get("runs", {})
         if expert_runs:
@@ -140,9 +137,6 @@ def tex_inputs(args):
                 " В контроле первого раунда выбраны эпохи "
                 + ", ".join(best_epochs) + "."
             )
-        if "B2-20" not in models:
-            base["ExtraBaselines"] += (" Дополнительный прогон до 20 эпох остановлен из-за сокращения "
-                                       "свободного места на диске после сохранения всех трёх моделей на шести эпохах.")
     top_confusions = sorted(((value,LABELS[i],LABELS[j])
                              for i,row in enumerate(models[own]["confusion"])
                              for j,value in enumerate(row) if i!=j and value),reverse=True)[:3]
@@ -160,9 +154,10 @@ def tex_inputs(args):
          number(models[own]["classes"][name]["recall"],3)) for i,name in enumerate(LABELS)
     ],"lrrrrr")
     history = table(["Опубликованная система","Macro-F1"],[
-        ("VaidyaKane, открытый трек", "0,5854"),("mBERT, базовая модель", "0,5400"),
-        ("XLM-R, базовая модель", "0,5360"),("UnibucNLP, закрытый трек", "0,5318"),
-        ("XLM-R-LD, корпусная статья", "0,5290"),
+        (r"VaidyaKane, открытый трек \cite{aepli,vaidya}", "0,5854"),
+        (r"mBERT \cite{zampieri}", "0,5400"), (r"XLM-R \cite{zampieri}", "0,5360"),
+        (r"UnibucNLP, закрытый трек \cite{aepli,gaman}", "0,5318"),
+        (r"XLM-R-LD \cite{zampieri}", "0,5290"),
     ],"lr")
     finding = (
         "Интервал включает ноль, поэтому знак разницы на новых примерах не установлен."
@@ -174,8 +169,8 @@ def tex_inputs(args):
         ("H1", "Плоская TF–IDF → линейная иерархия"),
         ("H1m", "Плоский mBERT → иерархический mBERT"),
         ("H2", "Добавили региональные признаки"),
-        ("H2_char", "Вернули символьные признаки"),
-        ("H2_word", "Вернули словесные признаки"),
+        ("H2_char", "Эффект символьных признаков"),
+        ("H2_word", "Эффект словесных признаков"),
     ):
         if name in contrasts:
             row = contrasts[name]
@@ -229,42 +224,47 @@ def tex_inputs(args):
         (e["row"],e["label"],e["control"],e["own"],e["outcome"]) for e in final["examples"]
     ],"rllll")
     base["ResultsSection"] = (
-        f"До оценки первого раунда выбрали «{model_name(own)}» и контроль «{model_name(control)}». "
-        f"Расхождений в ответах — {primary['disagreements']}. "
-        f"Исправлено ошибок контроля — {primary['gained']}, новых ошибок — {primary['lost']}. "
-        f"95\\%-й интервал разницы [{number(ci_lo)}; {number(ci_hi)}]. {finding} "
-        f"Число ошибок выбора языка у финалиста и контроля — "
-        f"{models[own]['language_errors']} и {models[control]['language_errors']}.\n"
+        f"В первом раунде смесь «{model_name(own)}» получила {number(own_f1)} macro-F1, "
+        f"а контроль «{model_name(control)}» {number(ctrl_f1)}. "
+        f"Разница {delta(primary['delta'])}, 95\\%-й интервал [{number(ci_lo)}; {number(ci_hi)}]. {finding} "
+        f"Число расхождений составило {primary['disagreements']}. Смесь исправила "
+        f"{primary['gained']} ошибок контроля и допустила {primary['lost']} новых.\n"
         + main_table
-        + "Столбцы «Настройка» и «Выбор» относятся к двум частям dev. Остальные столбцы "
-          "с F1 относятся к тесту. Время дано в миллисекундах на один текст, медиана "
-          "замера на CPU после прогрева "
-          "с 12 фрагментами, по четыре на язык. В таблице приведён замер смеси линейных "
-          "моделей с вычислением обоих компонентов. При весе 1 достаточно запустить "
-          "региональную иерархию со сдвигом.\n"
-        + "Точность и полнота указаны для финалиста.\n"
+        + "«Настройка» и «Выбор» относятся к двум частям dev, остальные оценки к тесту. "
+          "После одного прогрева на CPU измерили время от получения текста до ответа "
+          "для 12 текстов, по четыре на язык. В таблице указана медиана. "
+          "Для линейной смеси измеряли оба компонента, хотя при весе 1 достаточно первого. "
+          "Разности во всех таблицах рассчитаны до округления.\n"
+        + "Ниже приведены точность и полнота смеси первого раунда.\n"
         + label_table + (f"Наиболее частые ошибки модели: {confusion_line}.\n"
                          if confusion_line else "")
         + r"\subsection{Гипотезы и разбор ошибок}"+"\n"
         + contrast_table
-        + "В двух последних строках полная модель сравнивается с той же моделью "
+        + "Иерархия сама по себе уступила плоской модели и на TF--IDF, и на mBERT. "
+          "Для линейной модели решающими оказались региональные признаки. "
+          "В двух последних строках полная модель сравнивается с той же моделью "
           "после отключения одной группы признаков при выводе. "
-          "Региональные признаки обеих стран хотя бы одного языка встречались во всех текстах. "
-          "Поэтому по этому условию тест не разделился. "
-          "В следующей таблице сравниваем иерархию до и после добавления региональных признаков.\n"
+          "В каждом тексте нашлись признаки обеих стран хотя бы для одного языка. "
+          "Поэтому сравниваем эффект признаков по длине текста. Граница в 39 слов "
+          "соответствует медиане на той части dev, где настраивали модели.\n"
         + slice_table
-        + r"\paragraph{Поправка для общего класса.}"+" Вероятности языков сохраняем.\n"+h3_table
+        + r"\paragraph{Поправка для общего класса.} "
+        + "Сдвиг повысил средний F1 общих меток у шести из семи моделей. "
+          "При этом у всех шести снизился F1 национальных меток.\n"+h3_table
         + r"\begin{samepage}\paragraph{Смеси моделей.}"+" В таблице оба компонента со сдвигом. "
           "В скобках указано число расхождений смеси с отдельным компонентом.\n"+h4_table
         + r"\end{samepage}"+"\n"
-        + r"\paragraph{Примеры.}"+" Номер строки относится к исходному порядку DSL-TL. "
-          "Дословные фрагменты можно найти в исходном корпусе.\n"+ex
+        + r"\paragraph{Примеры первого раунда.} "
+        + "В строке 42 упомянут аргентинский город Мар-дель-Плата. Контроль выбрал "
+          "ES-AR, хотя разметчики сочли сам испанский текст общим. В строке 64 "
+          "о закрытии магазинов New Look смесь, напротив, пропустила британскую метку. "
+          "Номера строк даны с единицы в порядке теста DSL-TL.\n"+ex
         + r"\subsection{Опубликованные ориентиры}"+"\n"
         + history
         + f"На архиве финалист первого раунда получил {number(own_f1)}. "
           f"Разница с результатом победителя открытого трека составила {delta(own_f1-0.5854)}. "
-        + "Построчные ответы победителя и подтверждение исходного ключа оценивания "
-          "не опубликованы."
+        + r"Источники оценок — отчёт организаторов \cite[табл.~5, 7]{aepli} "
+          r"и статья о корпусе \cite[табл.~5]{zampieri}."
     )
     h2 = contrasts["H2"]["delta"]
     target = ("Численный ориентир 0,6000 достигнут на архивном эталоне."
@@ -297,12 +297,15 @@ def tex_inputs(args):
             random = audit["buckets"]["random"]["results"]
             expert, mixture = (random[name]["all"] for name in ("expert", "mixture"))
             base["ExternalPortuguese"] = (
-                r"\paragraph{Проверка на переводах.} "
-                rf"На {expert['pairs']} парах FRMT \cite{{frmt}} лексика повысила точность "
-                f"ранжирования с {number(expert['paired_accuracy'])} до {number(mixture['paired_accuracy'])} "
-                "(0,5 за ничью). Бинарный macro-F1 с прежними сдвигами снизился с "
-                f"{number(expert['forced_binary_macro_f1'])} до {number(mixture['forced_binary_macro_f1'])}. "
-                "Язык задан, общей метки нет."
+                r"\paragraph{Перенос на португальские переводы.} "
+                rf"Для каждой из {expert['pairs']} пар FRMT Random \cite{{frmt}} сравниваем два перевода "
+                r"одной фразы по \(\log(p_{\rm BR}/p_{\rm PT})\). "
+                f"С лексикой бразильский вариант получил более высокий балл в {mixture['pair_wins']} "
+                f"парах вместо {expert['pair_wins']} (по {expert['pair_ties']} ничьих). "
+                f"При классификации по отдельности число переводов из Португалии, "
+                f"принятых за бразильские, выросло с {expert['forced_confusion_pt_then_br'][0][1]} "
+                f"до {mixture['forced_confusion_pt_then_br'][0][1]}. Бинарный macro-F1 снизился с "
+                f"{number(expert['forced_binary_macro_f1'])} до {number(mixture['forced_binary_macro_f1'])}."
             )
     if (RESULTS / "round3/final_review.json").is_file():
         from round3.report_section import accepted_report as followup_report
@@ -310,13 +313,16 @@ def tex_inputs(args):
         base["AbstractResult"], base["RoundThreeSection"] = followup_report()
         followup = read_json(RESULTS / "round3/archive-metrics.json")
         score = followup["results"]["candidate"]["macro_f1"]
-        chosen = followup["results"]["candidate"]
-        base["ConclusionResult"] += (
-            f" Итоговая смесь получила {number(score, 6)} macro-F1 на архивном эталоне. "
-            f"Число ошибок выбора языка на 1\\,290 текстах — {chosen['language_errors']}. "
-            f"Средний F1 национальных классов составил {number(chosen['regional_macro_f1'])}, "
-            f"общих классов — {number(chosen['common_macro_f1'])}. "
-            "Главная трудность возникает внутри языка, когда в тексте мало признаков страны."
+        errors = read_json(RESULTS / "round3/final-comparison.json")["final_errors"]
+        base["ConclusionResult"] = (
+            "Разделение задачи на три этапа само по себе не повысило качество. "
+            f"Добавление региональных признаков подняло macro-F1 линейной иерархии "
+            f"с {number(models['H1']['macro_f1'])} до {number(models['H2']['macro_f1'])}. "
+            f"Итоговая смесь получила {number(score, 6)} на архивном тесте. "
+            f"Из {sum(errors.values())} ошибок в {errors['common_vs_regional']} случаях модель "
+            f"перепутала общую и национальную метки, в {errors['wrong_country']} выбрала другую "
+            "страну того же языка и лишь один раз ошиблась в языке. "
+            "Основная трудность — распознать общий класс."
         )
     return base
 

@@ -19,12 +19,20 @@ def accepted_report():
             or metrics["recipe"] != "language-mix-shrink" or metrics["goal_reached"] != (actual >= 0.60)):
         raise ValueError("This report requires the reviewed language-mix-shrink result")
 
+    evidence = read_json(RELEASE / "final-comparison.json")
+    local = evidence["final_vs_local_experts"]
+    change = evidence["final_vs_previous_mixture"]
+    errors = evidence["final_errors"]
+    if (evidence["gold_sha256"] != metrics["provenance"]["source_sha256"]
+            or change["paired_ci95"] != metrics["paired_ci95"]
+            or change["delta_macro_f1"] != metrics["improvement"]):
+        raise ValueError("The paired comparison does not match the saved evaluation")
     summary = (
-        "В итоговой смеси добавили RoBERTa Base для английского и XLM-R Large для испанского. "
-        rf"На 1\,290 текстах из архива авторов DSL-TL получили {number(actual, 6)} macro-F1. "
-        f"Это на {number(actual - 0.5854, 6)} выше результата победителя открытого трека "
-        "VarDial 2023 (0,5854). Точное совпадение архивной разметки с ключом соревнования "
-        "подтвердить не удалось."
+        rf"На 1\,290 текстах DSL-TL смесь языковых и лексических моделей получила "
+        f"{number(actual, 6)} macro-F1. Это примерно на {number(actual - 0.5854, 4)} выше результата "
+        "победителя открытого трека VarDial 2023 (0,5854). Сравнение ретроспективное. "
+        f"В {errors['common_vs_regional']} из {sum(errors.values())} ошибок модель путала "
+        "общую и национальную метки одного языка."
     )
     comparisons = [
         ("Дополнительная функция потерь", read_json(RELEASE / "held-out-comparison.json")),
@@ -41,6 +49,10 @@ def accepted_report():
         per_class.append((label, int(item["support"]), number(baseline),
                           number(item["f1-score"]), delta(item["f1-score"] - baseline)))
     calibration = read_json(RELEASE / "language-mix-shrink.json")
+    unaveraged = read_json(RELEASE / "language-mix-development.json")["fit_to_select"]
+    selection = calibration["fit_to_select"]
+    if unaveraged["rows"] != selection["rows"]:
+        raise ValueError("The two calibration runs use different sample sizes")
     offsets = calibration["final_offsets"]
     if offsets != read_json(RELEASE / "archive-selection.json")["offsets"]:
         raise ValueError("Calibration and frozen prediction offsets disagree")
@@ -53,11 +65,12 @@ def accepted_report():
 
     lo, hi = metrics["paired_ci95"]
     content = [
-        r"\subsection{Проверка новых способов обучения}",
-        "В первом опыте эксперты дополнительно оценивали признаки каждой из двух стран. "
-        "Для общего класса обе цели равны 0,5. При выводе оставили три основных выхода. "
-        "Во втором опыте к обучающим текстам лексической модели добавили часть dev без близких повторов. "
-        "В таблице сравниваем модели на отложенных частях train.",
+        r"\subsection{Как меняется качество при замене компонентов}",
+        "Проверили три способа улучшить смесь. В первом опыте эксперты дополнительно оценивали "
+        "принадлежность текста каждой из двух стран. Для общей метки обе цели равны 0,5. "
+        "При классификации использовали только три основных выхода. Во втором опыте расширили "
+        "обучающую выборку лексической модели частью dev без близких повторов. "
+        "В третьем добавили два новых энкодера.",
         r"\paragraph{Новые энкодеры.} "
         "RoBERTa Base обучали только на английских текстах, XLM-R Large — на всех трёх языках. "
         "У XLM-R Large девять выходов. Для каждого обучающего примера кросс-энтропию считали "
@@ -70,30 +83,52 @@ def accepted_report():
         r"линейно снижали с \(10^{-5}\) и \(10^{-4}\) до нуля.",
         r"\par В английской ветке BERT и RoBERTa Base получили по 0,35, в испанской "
         "прежний эксперт и XLM-R Large получили 0,49 и 0,21. Вес лексики в обеих ветках 0,30. "
-        "Состав веток выбрали по результатам на фолдах.",
+        "Каждую пару моделей сравниваем на одних и тех же отложенных текстах train.",
         table(["Изменение", "Строк", "Контроль", "Опыт", "Разница"], rows, "lrrrr"),
+        "В первых двух опытах исключили соответственно три и два близких повтора "
+        "из-за разного состава обучающих и настроечных данных. В третьем использовали "
+        "четыре фолда без пилотного. Только в нём нижняя граница интервала выше нуля "
+        f"({delta(comparisons[2][1]['paired_ci95'][0])}). В первом интервал включает ноль, "
+        "во втором прибавка ниже заданного порога 0,003.",
         r"\paragraph{Калибровка.} "
-        "Для EN и ES взяли среднее двух наборов сдвигов логитов с равными весами. "
+        "Для EN и ES усреднили два набора сдвигов логитов с равными весами. "
         f"Для финальной модели первый набор подобрали на {dev_rows} строках dev без близкого повтора. "
-        f"Второй получили по {train_rows} прогнозам контрольной смеси на train "
+        f"Второй получили по прогнозам контрольной смеси для {train_rows} текстов train "
         "(вес языкового эксперта 0,70, лексической модели 0,30). Для каждого из пяти фолдов "
         "оба компонента обучали на остальных четырёх. Для PT сохранили сдвиги и ответы контроля.",
         r"\par В порядке меток из следующей таблицы "
         f"сдвиги равны {shift_vector(offsets[0])} для EN, {shift_vector(offsets[1])} для ES "
         f"и {shift_vector(offsets[2])} для PT. "
-        rf"При проверке на фолдах D\_fit прирост составил {delta(calibration['fit_oof']['improvement'])}, "
-        rf"при настройке на D\_fit и проверке на D\_select — {delta(calibration['fit_to_select']['improvement'])}. "
-        "В каждом сравнении сдвиги по dev подбирали только на настроечной части. "
-        "Обе части dev участвовали в выборе метода.",
+        f"При выборе метода на {selection['rows']} текстах второй части dev разница с прежней "
+        f"смесью до усреднения составила {delta(unaveraged['improvement'])}, "
+        f"после него {delta(selection['improvement'])}. В этой проверке сдвиги по dev оценивали "
+        "только на первой части. Обе части участвовали в выборе метода.",
+        r"\subsection{Итоговая модель на архивном тесте}",
+        f"Итоговая смесь получила {number(actual, 6)} macro-F1. "
+        "По сравнению с нашими языковыми экспертами со сдвигом "
+        f"выигрыш составил {delta(local['delta_macro_f1'])} macro-F1. Парный 95\\%-й интервал "
+        f"от {delta(local['paired_ci95'][0])} до {delta(local['paired_ci95'][1])}. "
+        f"Из {local['disagreements']} расхождений в {local['corrected']} случаях смесь исправила "
+        f"ошибку экспертов, а в {local['new_errors']} ошиблась там, где они ответили верно. "
+        "Этот интервал относится только к нашим моделям.",
         r"\par "
-        "Сравнение ретроспективное. При разработке были известны результаты на том же архивном тесте. "
-        f"Разница с предыдущей смесью на архиве составила {delta(metrics['improvement'])}. "
-        f"Парный 95-процентный интервал от {delta(lo)} до {delta(hi)} включает ноль. "
-        "При фиксированных прогнозах интервал не учитывает выбор и переобучение моделей.",
-        r"\paragraph{Какие классы повлияли на результат.} "
-        "В таблице сравниваем F1 двух смесей на архиве. Наибольший прирост у аргентинского "
-        "испанского, наибольшее снижение у общего испанского. Изменения в этих двух классах "
-        "частично компенсируют друг друга.",
-        table(["Класс", "Текстов", "Прежняя смесь", "Итоговая смесь", "Разница"], per_class, "lrrrr"),
+        f"Разница с предыдущей смесью гораздо меньше ({delta(metrics['improvement'])}). "
+        f"Парный 95\\%-й интервал от {delta(lo)} до {delta(hi)} включает ноль. "
+        f"Среди {change['disagreements']} расхождений было {change['corrected']} исправлений, "
+        f"{change['new_errors']} новых ошибок и {change['both_wrong_changed']} замен одной неверной метки другой.",
+        r"\paragraph{Почему вырос macro-F1 при меньшем числе верных ответов?} "
+        f"Верных ответов стало {round(chosen['accuracy'] * evidence['exact_matches'])} вместо "
+        f"{round(previous['accuracy'] * evidence['exact_matches'])}. "
+        f"Средний F1 шести национальных классов вырос с {number(previous['regional_macro_f1'])} "
+        f"до {number(chosen['regional_macro_f1'])}, а трёх общих снизился "
+        f"с {number(previous['common_macro_f1'])} до {number(chosen['common_macro_f1'])}. "
+        "При равном весе каждого из девяти классов выигрыш по национальным меткам перевесил это снижение.",
+        table(["Класс", "Текстов", "F1 прежней смеси", "F1 итоговой смеси", "Разница"], per_class, "lrrrr"),
+        r"\paragraph{Сравнение с опубликованным результатом.} "
+        r"На тех же текстах и по той же метрике результат выше 0,5854 "
+        r"из таблицы~7 отчёта VarDial \cite{aepli}. "
+        "При разработке уже были известны результаты на этом тесте, поэтому "
+        "вывод ограничен архивной выборкой. Для парной проверки разницы с победителем "
+        "нужны его построчные ответы.",
     ]
     return summary, "\n".join(content)

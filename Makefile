@@ -53,4 +53,5 @@ verify: data check reproduce-metrics
 	$(PYTHON) -m round2.ablation reproduce
 	$(PYTHON) -m round2.seed_stability --reproduce
 	$(PYTHON) -m round3.replay
+	$(PYTHON) -m audits.final_comparison
 	pdfinfo report/project.pdf
