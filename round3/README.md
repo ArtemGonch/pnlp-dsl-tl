@@ -103,28 +103,47 @@ python -m round3.language_mix full "$run" --snapshots "$snap"
 
 ### Калибровка и выбор модели
 
-Для следующих команд понадобятся четыре файла в `work/round2` с контрольными
-суммами [предыдущего отбора](../results/round2/selection.json).
-Это `dev-expert-resume.npz`, `dev-expert-resume.json`,
-`dev-lexical-certainty.npz` и `lexical-certainty.json`. Они содержат прогнозы
-на dev и описание обучения. В публичной копии их нет. Для нового обучения
-нужны собственные результаты и манифесты [второго этапа](../round2/README.md).
+При новом обучении сначала [проверьте модель второго этапа](../round2/README.md#проверка-нового-запуска).
+Сохраните её веса и файлы `work/round2/dev-expert-resume.{npz,json}`,
+`work/round2/dev-lexical-certainty.npz` и `work/round2/lexical-certainty.json`.
+Они содержат прогнозы на dev и сведения об обучении. В открытом репозитории
+этих рабочих файлов нет. При переносе на GPU скопируйте также `results/`
+и остальные рабочие файлы второго этапа с теми же относительными путями.
 
 ```bash
-python -m round3.more_lexical_data "$run" --output "$run/expanded-lexical-comparison.json"
-python -m round3.confirm_roberta dev "$run"
-python -m round3.offset_shrink "$run"
-python -m round3.language_mix dev "$run"
-python -m round3.language_mix_shrink "$run"
+python -m round2.rerun check
+python -m round2.rerun round3.more_lexical_data "$run" --output "$run/expanded-lexical-comparison.json"
+python -m round2.rerun round3.confirm_roberta dev "$run"
+python -m round2.rerun round3.offset_shrink "$run"
+python -m round2.rerun round3.language_mix dev "$run"
+python -m round2.rerun round3.language_mix_shrink "$run"
 ```
 
-Первая команда проверяет дополнительную лексику, вторая сохраняет
+`more_lexical_data` проверяет дополнительную лексику, `confirm_roberta dev` сохраняет
 `roberta-release-comparison.json`. Сохраните также файлы `.npz` с прогнозами
 фолдов и `offset-shrink-prior.npz` для расчёта поправок. Сравнение калибровок
 записано в `language-mix-development.json` и `language-mix-shrink.json`.
 Перед оценкой новой модели [archive.py](archive.py) проверяет результаты всех
-обязательных сравнений. Контрольные суммы исходных весов относятся только к
-опубликованному эксперименту.
+обязательных сравнений. Если результаты отбора повторили описанный выше
+сценарий, зафиксируйте модель и запишите прогнозы.
+
+```bash
+python -m round2.rerun round3.archive freeze "$run" --snapshots "$snap"
+python -m round2.rerun round3.archive blind "$run" --device cuda:0
+```
+
+После независимой проверки сохраните в `$run/archive-review.json` решение
+рецензента, его имя, основания и суммы новых `archive-selection.json` и
+`archive-predictions.json` по [образцу](../results/round3/archive-review.json).
+Первая команда ниже рассчитывает метрики, вторая размечает новые тексты из `texts.txt`.
+
+```bash
+python -m round2.rerun round3.archive score "$run"
+python -m round2.rerun round3.predict "$run" --device cuda:0 < texts.txt
+```
+
+Если другие кандидаты прошли пороги отбора или не прошёл ни один, результаты
+могут отличаться. Правила выбора зафиксированы в [протоколе](PROTOCOL.md).
 
 ## Воспроизведение релиза
 

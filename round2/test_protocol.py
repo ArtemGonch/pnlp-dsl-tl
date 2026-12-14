@@ -1,9 +1,14 @@
 """Small regressions for development selection and probability replay."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
 import numpy as np
 
+from data import file_hash
+from experiment import write_json
+from round2 import predict, rerun
 from round2.dev import anchored_mix, apply_recipe, fit_recipe, general_shift
 from round2.evaluation import pick, score
 
@@ -75,3 +80,73 @@ class Selection(TestCase):
             with self.assertRaisesRegex(ValueError,"approval"):
                 score()
             reference.assert_not_called()
+
+
+class ReviewedRerun(TestCase):
+    def setUp(self):
+        self.folder = Path(self.enterContext(TemporaryDirectory()))
+        self.selection = self.folder / "selection.json"
+        self.approval = self.folder / "pretest_review.json"
+        self.work = self.folder / "work"
+        self.out = self.work / "round2"
+        # Tiny stand-ins let the real inference guard verify every path without PyTorch.
+        for name in ("data.py", "experiment.py", "models.py", "experts.py", "neural.py",
+                     "round2/dev.py", "round2/evaluation.py", "round2/lexical.py"):
+            path = self.folder / name
+            path.parent.mkdir(exist_ok=True)
+            path.touch()
+        for lang in ("router", *predict.LANGS):
+            write_json(self.work / lang / "config.json", {})
+        for lang in predict.LANGS:
+            checkpoint = self.work / f"{lang}.pt"
+            checkpoint.write_bytes(lang.encode())
+            write_json(self.out / "resumed" / f"{lang}.json",
+                       dict(path=f"work/{lang}.pt", sha256=file_hash(checkpoint)))
+        (self.out / "lexical-certainty.joblib").touch()
+        hashes = {p.relative_to(self.folder).as_posix(): file_hash(p)
+                  for p in self.folder.rglob("*") if p.is_file()}
+        recipe = dict(mode="offsets", anchor="expert-resume", sources=["lexical-certainty"],
+                      weight=0.30, regularization=0.005)
+        write_json(self.selection, {"recipe": recipe, "hashes": hashes})
+        self.digest = file_hash(self.selection)
+        self.review = dict(verdict="APPROVED", reviewer="fixture", evidence="test",
+                           selection_sha256=self.digest)
+        for name in ("dev_replay", "predictions"):
+            path = self.folder / f"{name}.json"
+            write_json(path, {"selection_sha256": self.digest})
+            self.review[f"{name}_sha256"] = file_hash(path)
+        write_json(self.approval, self.review)
+
+    def test_new_run_is_scoped_to_one_command(self):
+        original = predict.SELECTION_SHA256
+        self.assertNotEqual(original, self.digest)
+        with (patch.multiple(predict, ROOT=self.folder, WORK=self.work, OUT=self.out,
+                             RELEASE=self.folder, LOCKED=self.selection),
+              patch("sys.argv", ["rerun", "check"])):
+            with self.assertRaisesRegex(ValueError, "reviewed manifest"):
+                predict.approved_recipe()
+            rerun.main()
+            self.assertEqual(predict.SELECTION_SHA256, original)
+            (self.work / "EN.pt").write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "changed frozen file"):
+                rerun.main()
+            self.assertEqual(predict.SELECTION_SHA256, original)
+
+    def test_changed_files_are_rejected(self):
+        for path in (self.selection, self.folder / "predictions.json", self.folder / "dev_replay.json"):
+            with self.subTest(path=path.name):
+                original = path.read_bytes()
+                path.write_bytes(original + b" ")
+                with self.assertRaises(ValueError):
+                    rerun.reviewed_selection(self.folder)
+                path.write_bytes(original)
+
+    def test_rejected_review_or_mixed_runs_are_rejected(self):
+        write_json(self.approval, dict(self.review, verdict="REJECTED"))
+        with self.assertRaisesRegex(ValueError, "approval"):
+            rerun.reviewed_selection(self.folder)
+        other = self.folder / "predictions.json"
+        write_json(other, {"selection_sha256": "another run"})
+        write_json(self.approval, dict(self.review, predictions_sha256=file_hash(other)))
+        with self.assertRaisesRegex(ValueError, "predictions"):
+            rerun.reviewed_selection(self.folder)
