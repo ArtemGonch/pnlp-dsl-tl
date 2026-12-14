@@ -1,13 +1,14 @@
 """Small regressions for development selection and probability replay."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import patch
 
 import numpy as np
 
-from data import file_hash
-from experiment import write_json
+from data import file_hash, key
+from experiment import read_json, write_json
 from round2 import predict, rerun
 from round2.dev import anchored_mix, apply_recipe, fit_recipe, general_shift
 from round2.evaluation import pick, score
@@ -107,15 +108,58 @@ class ReviewedRerun(TestCase):
                   for p in self.folder.rglob("*") if p.is_file()}
         recipe = dict(mode="offsets", anchor="expert-resume", sources=["lexical-certainty"],
                       weight=0.30, regularization=0.005)
-        write_json(self.selection, {"recipe": recipe, "hashes": hashes})
+        texts = [f"example {i}" for i in range(1290)]
+        keys = self.keys = list(map(key, texts))
+        order = key("\n".join(keys))
+        corpus = SimpleNamespace(test=texts, audit={"test_sha256": order})
+        self.enterContext(patch("round2.rerun.load", return_value=corpus))
+        recipe["offsets"] = [[0, 0, 0] for _ in range(3)]
+        write_json(self.selection, {"recipe": recipe, "hashes": hashes, "test_order_sha256": order})
+        write_json(self.folder / "dev_replay.json", dict(rows=2579, matched_labels=2579))
+        write_json(self.folder / "predictions.json", dict(row_keys=keys, predictions=[0] * len(keys)))
+        self.sign_files()
+
+    def sign_files(self):
         self.digest = file_hash(self.selection)
         self.review = dict(verdict="APPROVED", reviewer="fixture", evidence="test",
                            selection_sha256=self.digest)
         for name in ("dev_replay", "predictions"):
             path = self.folder / f"{name}.json"
-            write_json(path, {"selection_sha256": self.digest})
+            write_json(path, dict(read_json(path), selection_sha256=self.digest))
             self.review[f"{name}_sha256"] = file_hash(path)
         write_json(self.approval, self.review)
+
+    def test_incomplete_replay_with_matching_hashes_is_rejected(self):
+        for name, changes, message in (
+            ("dev_replay", {"matched_labels": 0}, "development"),
+            ("dev_replay", {"rows": 1, "matched_labels": 1}, "development"),
+            ("predictions", {"predictions": []}, "valid predictions"),
+            ("predictions", {"predictions": [0] * 1289 + [9]}, "valid predictions"),
+            ("predictions", {"predictions": [False] * 1290}, "valid predictions"),
+            ("predictions", {"row_keys": self.keys[::-1]}, "order"),
+            ("selection", {"test_order_sha256": "wrong"}, "order"),
+        ):
+            with self.subTest(name=name, fields=list(changes)):
+                path = self.folder / f"{name}.json"
+                original = read_json(path)
+                write_json(path, dict(original, **changes))
+                self.sign_files()
+                with self.assertRaisesRegex(ValueError, message):
+                    rerun.reviewed_selection(self.folder)
+                write_json(path, original)
+
+    def test_invalid_offsets_with_matching_hashes_are_rejected(self):
+        manifest = read_json(self.selection)
+        for offsets in (None, [[0, 0, 0]], [[0, 0]] * 3, [[0, 0, "0"]] * 3, [[0, 0, float("nan")]] * 3):
+            with self.subTest(offsets=offsets):
+                if offsets is None:
+                    del manifest["recipe"]["offsets"]
+                else:
+                    manifest["recipe"]["offsets"] = offsets
+                write_json(self.selection, manifest)
+                self.sign_files()
+                with self.assertRaisesRegex(ValueError, "offsets"):
+                    rerun.reviewed_selection(self.folder)
 
     def test_new_run_is_scoped_to_one_command(self):
         original = predict.SELECTION_SHA256

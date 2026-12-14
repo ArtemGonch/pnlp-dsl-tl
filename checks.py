@@ -9,6 +9,7 @@ from data import load
 from evaluate import f1_cm, stratified_ci
 from experiment import configured
 from models import common_shift
+from round3.replay import check_labels
 
 
 class Probabilities(TestCase):
@@ -38,6 +39,16 @@ class Probabilities(TestCase):
 
 
 class Score(TestCase):
+    def test_inference_requires_valid_probabilities_and_identical_labels(self):
+        labels = np.array([3, 0, 7])
+        p = np.eye(9)[labels]
+        np.testing.assert_array_equal(check_labels("fixture", p, labels), labels)
+        with self.assertRaisesRegex(ValueError, "predictions differ"):
+            check_labels("fixture", p[::-1], labels)
+        for invalid in (p[:-1], p[:, :-1], p * 0.9, p * np.nan):
+            with self.assertRaisesRegex(ValueError, "probability"):
+                check_labels("fixture", invalid, labels)
+
     def test_fixed_labels_and_empty(self):
         matrix = np.zeros((9,9),dtype=int)
         matrix[0,0],matrix[0,1],matrix[1,1] = 1,1,1

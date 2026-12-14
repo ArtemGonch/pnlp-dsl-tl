@@ -7,7 +7,7 @@ export OPENBLAS_NUM_THREADS := $(THREADS)
 export VECLIB_MAXIMUM_THREADS := $(THREADS)
 export TOKENIZERS_PARALLELISM := false
 
-.PHONY: data check experiments snapshots neural experts freeze select score-final reproduce-metrics reproduce-model report verify
+.PHONY: data check experiments snapshots neural experts freeze select score-final reproduce-metrics reproduce-model report verify restore-weights
 data:
 	mkdir -p work
 	test -d work/upstream/.git || git clone https://github.com/LanguageTechnologyLab/DSL-TL.git work/upstream
@@ -16,6 +16,16 @@ data:
 
 check:
 	$(PYTHON) -m unittest checks round2.test_protocol
+
+BASE_WEIGHTS := pnlp-dsl-tl-v2.4.5-private-work.tar.zst
+EXTRA_WEIGHTS := pnlp-dsl-tl-v2.5.0-encoder-overlay.tar.zst
+restore-weights:
+	test -n "$(WEIGHTS)"
+	cd "$(WEIGHTS)" && printf '%s\n' \
+	  '478b6b340eb2d5cb830659b9d2ab8c120693437ecbc0938d0c4cc406f09e0694  $(BASE_WEIGHTS)' \
+	  '0cc0f1b3d0e3f07fe21215d000e7617ee8f5688f74118846618d2f961a716913  $(EXTRA_WEIGHTS)' | sha256sum --check
+	tar --keep-old-files -xf "$(WEIGHTS)/$(BASE_WEIGHTS)"
+	tar --keep-old-files -xf "$(WEIGHTS)/$(EXTRA_WEIGHTS)"
 
 experiments:
 	$(PYTHON) experiment.py fit
