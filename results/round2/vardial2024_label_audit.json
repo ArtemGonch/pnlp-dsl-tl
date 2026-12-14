@@ -1,0 +1,94 @@
+{
+  "source_paper": "https://aclanthology.org/2024.vardial-1.1/",
+  "source_repository": "https://github.com/yvesscherrer/DSL-ML-2024",
+  "source_repository_commit": "aba889378f5e27a6cf3032d19349fd34bed54c80",
+  "dsl_tl_corpus_commit": "44a083029be0c2fa7f304323908e808215c8eee1",
+  "dsl_tl_gold_commit": "8c5831cfd45277979533d98b445cf9f831f38cd1",
+  "inputs_sha256": {
+    "EN/EN_test.tsv": "c28815211dc8a92f286fce3587b306dbe666de98c496d73bbfd878bb51bc8660",
+    "baseline/EN.atomic.test.out": "f953f017e011519393688849418c1165aa5e6d71d6e3587f2200781d57ae3bc9",
+    "EN/EN_train.tsv": "1680e6a0e190f9bdcb056238da4dd8ddef5c4905155bc91c8815eba6125e7d43",
+    "EN/EN_dev.tsv": "027295147a17a95d566bbc7369e2f4e0044f2d86556266eedacddedbf6d07522",
+    "ES/ES_test.tsv": "fa2ff9cc15f10f827c8afbc43b1e9917514c9a64cf2c6f4591a7e8252f91672d",
+    "baseline/ES.atomic.test.out": "de52b45cf14d77e353b86e207115ed8c793217b20eb3a576b02215420a03fba0",
+    "ES/ES_train.tsv": "9bfcf0d05c42cc9e4ad7630ec4743b160b95378e6c301003d63d57051ca46d9d",
+    "ES/ES_dev.tsv": "e27e725ab91883dba3d8e6a1330f01cf4ef864c9c48dc5fdde613bf81b1e111a",
+    "PT/PT_test.tsv": "7dddf75ff0cd36e344535ff41d593e096bd59e876ca4960f03ffb6717473ef04",
+    "baseline/PT.atomic.test.out": "7df2dd20c305441bdb5b3406c79c6596725a64c7a5269b345a2bd7a62423df79",
+    "PT/PT_train.tsv": "b3df82f6f71f7db0cec6375d806cdd685a0f6abab7858adbfbc1e73f2b3f7761",
+    "PT/PT_dev.tsv": "53c123d645ce2a97cdf31270b1ed2070a6cf6078b506bcf6d12a50dfc44b01bf"
+  },
+  "languages": {
+    "EN": {
+      "rows": 300,
+      "exact_text_matches": 298,
+      "within_language_test_order_matches": true,
+      "quote_only_match_original_text_sha256": [
+        "061b041f97a348280273194943159e84eab083ef46de1da8749a32ee8d22d54a",
+        "146bb785af9af45dbbb97ef636060a21f98e2211a298ce97852b09d4cfc20df1"
+      ],
+      "labeled_splits": {
+        "train": {
+          "matching_labels": 2097,
+          "exact_text_matches": 2084
+        },
+        "dev": {
+          "matching_labels": 599,
+          "exact_text_matches": 599
+        }
+      },
+      "expanded_label_macro_f1": 0.7510879110157088,
+      "exact_match_on_ambiguous_rows": 0.1,
+      "published_table_4": {
+        "macro_f1": 0.751,
+        "ambiguous_exact_match": 0.1
+      }
+    },
+    "ES": {
+      "rows": 495,
+      "exact_text_matches": 495,
+      "within_language_test_order_matches": true,
+      "quote_only_match_original_text_sha256": [],
+      "labeled_splits": {
+        "train": {
+          "matching_labels": 3467,
+          "exact_text_matches": 3467
+        },
+        "dev": {
+          "matching_labels": 989,
+          "exact_text_matches": 989
+        }
+      },
+      "expanded_label_macro_f1": 0.7701938687804413,
+      "exact_match_on_ambiguous_rows": 0.391025641025641,
+      "published_table_4": {
+        "macro_f1": 0.77,
+        "ambiguous_exact_match": 0.391
+      }
+    },
+    "PT": {
+      "rows": 495,
+      "exact_text_matches": 495,
+      "within_language_test_order_matches": true,
+      "quote_only_match_original_text_sha256": [],
+      "labeled_splits": {
+        "train": {
+          "matching_labels": 3467,
+          "exact_text_matches": 3467
+        },
+        "dev": {
+          "matching_labels": 991,
+          "exact_text_matches": 991
+        }
+      },
+      "expanded_label_macro_f1": 0.6834164148055109,
+      "exact_match_on_ambiguous_rows": 0.06779661016949153,
+      "published_table_4": {
+        "macro_f1": 0.683,
+        "ambiguous_exact_match": 0.068
+      }
+    }
+  },
+  "baseline_recomputed_nine_class_macro_f1": 0.48000687775623113,
+  "scope": "Replicates aggregate 2024 organizer results on overlapping 2023 texts. The 2024 organizers provide the true language via separate subtasks. It does not establish exact row-level gold identity or verify the 2023 winning submission."
+}

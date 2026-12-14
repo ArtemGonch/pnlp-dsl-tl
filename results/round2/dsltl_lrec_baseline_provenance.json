@@ -1,0 +1,742 @@
+{
+  "lrec_source": "https://aclanthology.org/2024.lrec-main.882/",
+  "vardial_source": "https://aclanthology.org/2023.vardial-1.25/",
+  "gaman_source": "https://aclanthology.org/2023.vardial-1.23/",
+  "frozen_metrics_sha256": "f13e882b4b4ad249a4c8fe11755e6d4632bacad0e01612ab97c9b05a086ca4c8",
+  "labels": [
+    "EN",
+    "EN-GB",
+    "EN-US",
+    "ES",
+    "ES-AR",
+    "ES-ES",
+    "PT",
+    "PT-BR",
+    "PT-PT"
+  ],
+  "gold_support": [
+    30,
+    114,
+    156,
+    156,
+    133,
+    206,
+    59,
+    299,
+    137
+  ],
+  "support_minima_from_only_rounded_table_and_test_size": [
+    30,
+    114,
+    156,
+    156,
+    133,
+    206,
+    59,
+    299,
+    137
+  ],
+  "support_uniquely_identified_from_rounded_table": [
+    30,
+    114,
+    156,
+    156,
+    133,
+    206,
+    59,
+    299,
+    137
+  ],
+  "table_only_identified_support_matches_archive": true,
+  "support_minima_after_leaving_each_baseline_out": {
+    "NB": [
+      30,
+      114,
+      156,
+      156,
+      133,
+      206,
+      59,
+      299,
+      137
+    ],
+    "ANB": [
+      30,
+      114,
+      156,
+      156,
+      133,
+      206,
+      59,
+      299,
+      137
+    ],
+    "mBERT": [
+      30,
+      114,
+      156,
+      156,
+      133,
+      206,
+      59,
+      299,
+      137
+    ],
+    "XLM-R": [
+      30,
+      114,
+      156,
+      156,
+      133,
+      206,
+      59,
+      299,
+      137
+    ],
+    "XLM-R-LD": [
+      30,
+      114,
+      156,
+      156,
+      133,
+      206,
+      59,
+      299,
+      137
+    ]
+  },
+  "figure_caption_name": "mBERT",
+  "figure_exact_match_reading_table_columns_as_precision_recall_f1": [
+    "XLM-R"
+  ],
+  "figure_integer_confusion": [
+    [
+      6,
+      10,
+      14,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      7,
+      96,
+      11,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      13,
+      22,
+      121,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      69,
+      39,
+      48,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      46,
+      65,
+      22,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      37,
+      14,
+      155,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      30,
+      29
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      235,
+      64
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      47,
+      90
+    ]
+  ],
+  "figure_macro_precision_recall_f1": [
+    0.5275809417652906,
+    0.5493433837678643,
+    0.5362185768986215
+  ],
+  "figure_macro_f1": 0.5362185768986215,
+  "baseline_integer_margins": {
+    "NB": {
+      "literal_header_feasible": 1,
+      "literal_header_impossible_classes": [],
+      "swapped_header_feasible": 0,
+      "swapped_header_impossible_classes": [
+        "EN",
+        "EN-GB",
+        "EN-US",
+        "ES",
+        "ES-AR",
+        "ES-ES",
+        "PT",
+        "PT-BR",
+        "PT-PT"
+      ],
+      "published_lrec_macro_first_second_f1_x1000": [
+        505,
+        501,
+        501
+      ],
+      "identified_printed_column_order": "recall precision F1",
+      "true_positives_predicted": [
+        [
+          8,
+          42
+        ],
+        [
+          86,
+          122
+        ],
+        [
+          117,
+          138
+        ],
+        [
+          51,
+          152
+        ],
+        [
+          64,
+          150
+        ],
+        [
+          131,
+          193
+        ],
+        [
+          8,
+          68
+        ],
+        [
+          198,
+          260
+        ],
+        [
+          73,
+          165
+        ]
+      ],
+      "exact_macro_precision_recall_f1": [
+        0.5006421702384344,
+        0.5050831488494323,
+        0.5005441372927091
+      ],
+      "rounds_to_lrec_macro_in_identified_order": true
+    },
+    "ANB": {
+      "literal_header_feasible": 1,
+      "literal_header_impossible_classes": [],
+      "swapped_header_feasible": 0,
+      "swapped_header_impossible_classes": [
+        "EN",
+        "EN-GB",
+        "EN-US",
+        "ES",
+        "ES-AR",
+        "ES-ES",
+        "PT",
+        "PT-BR",
+        "PT-PT"
+      ],
+      "published_lrec_macro_first_second_f1_x1000": [
+        509,
+        509,
+        503
+      ],
+      "identified_printed_column_order": "recall precision F1",
+      "true_positives_predicted": [
+        [
+          7,
+          48
+        ],
+        [
+          88,
+          122
+        ],
+        [
+          114,
+          134
+        ],
+        [
+          53,
+          151
+        ],
+        [
+          77,
+          168
+        ],
+        [
+          126,
+          176
+        ],
+        [
+          9,
+          90
+        ],
+        [
+          182,
+          229
+        ],
+        [
+          76,
+          172
+        ]
+      ],
+      "exact_macro_precision_recall_f1": [
+        0.5088607966188382,
+        0.5091507092075798,
+        0.5033506805948105
+      ],
+      "rounds_to_lrec_macro_in_identified_order": true
+    },
+    "mBERT": {
+      "literal_header_feasible": 0,
+      "literal_header_impossible_classes": [
+        "EN",
+        "EN-GB",
+        "EN-US",
+        "ES",
+        "ES-AR",
+        "ES-ES",
+        "PT",
+        "PT-BR",
+        "PT-PT"
+      ],
+      "swapped_header_feasible": 1,
+      "swapped_header_impossible_classes": [],
+      "published_lrec_macro_first_second_f1_x1000": [
+        549,
+        545,
+        540
+      ],
+      "identified_printed_column_order": "precision recall F1",
+      "true_positives_predicted": [
+        [
+          10,
+          36
+        ],
+        [
+          92,
+          121
+        ],
+        [
+          124,
+          143
+        ],
+        [
+          73,
+          165
+        ],
+        [
+          65,
+          118
+        ],
+        [
+          138,
+          212
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          239,
+          333
+        ],
+        [
+          68,
+          148
+        ]
+      ],
+      "exact_macro_precision_recall_f1": [
+        0.5489910234626344,
+        0.5453694481572983,
+        0.540466485599133
+      ],
+      "rounds_to_lrec_macro_in_identified_order": true,
+      "vardial2023_printed_R_P_F1_x1000": [
+        549,
+        545,
+        540
+      ],
+      "vardial2023_matches_identified_lrec_order": true
+    },
+    "XLM-R": {
+      "literal_header_feasible": 0,
+      "literal_header_impossible_classes": [
+        "EN",
+        "EN-GB",
+        "EN-US",
+        "ES",
+        "ES-AR",
+        "ES-ES",
+        "PT-BR",
+        "PT-PT"
+      ],
+      "swapped_header_feasible": 1,
+      "swapped_header_impossible_classes": [],
+      "published_lrec_macro_first_second_f1_x1000": [
+        528,
+        549,
+        536
+      ],
+      "identified_printed_column_order": "precision recall F1",
+      "true_positives_predicted": [
+        [
+          6,
+          26
+        ],
+        [
+          96,
+          128
+        ],
+        [
+          121,
+          146
+        ],
+        [
+          69,
+          152
+        ],
+        [
+          65,
+          118
+        ],
+        [
+          155,
+          225
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          235,
+          312
+        ],
+        [
+          90,
+          183
+        ]
+      ],
+      "exact_macro_precision_recall_f1": [
+        0.5275809417652906,
+        0.5493433837678643,
+        0.5362185768986215
+      ],
+      "rounds_to_lrec_macro_in_identified_order": true,
+      "vardial2023_printed_R_P_F1_x1000": [
+        528,
+        549,
+        536
+      ],
+      "vardial2023_matches_identified_lrec_order": true
+    },
+    "XLM-R-LD": {
+      "literal_header_feasible": 0,
+      "literal_header_impossible_classes": [
+        "EN-GB",
+        "EN-US",
+        "ES",
+        "ES-ES",
+        "PT-BR",
+        "PT-PT"
+      ],
+      "swapped_header_feasible": 1,
+      "swapped_header_impossible_classes": [],
+      "published_lrec_macro_first_second_f1_x1000": [
+        519,
+        541,
+        529
+      ],
+      "identified_printed_column_order": "precision recall F1",
+      "true_positives_predicted": [
+        [
+          7,
+          30
+        ],
+        [
+          91,
+          118
+        ],
+        [
+          122,
+          153
+        ],
+        [
+          67,
+          151
+        ],
+        [
+          69,
+          135
+        ],
+        [
+          143,
+          209
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          238,
+          322
+        ],
+        [
+          84,
+          172
+        ]
+      ],
+      "exact_macro_precision_recall_f1": [
+        0.5187153521589578,
+        0.5405793852082894,
+        0.5286910161876796
+      ],
+      "rounds_to_lrec_macro_in_identified_order": true
+    }
+  },
+  "gaman_table_2_baseline_crosscheck": [
+    {
+      "model": "mBERT",
+      "label": "EN",
+      "gaman_f1_x1000": 303,
+      "lrec_f1_x1000": 303,
+      "matching_lrec_labels": [
+        "EN"
+      ]
+    },
+    {
+      "model": "mBERT",
+      "label": "EN-US",
+      "gaman_f1_x1000": 829,
+      "lrec_f1_x1000": 829,
+      "matching_lrec_labels": [
+        "EN-US"
+      ]
+    },
+    {
+      "model": "mBERT",
+      "label": "ES",
+      "gaman_f1_x1000": 455,
+      "lrec_f1_x1000": 455,
+      "matching_lrec_labels": [
+        "ES"
+      ]
+    },
+    {
+      "model": "mBERT",
+      "label": "ES-AR",
+      "gaman_f1_x1000": 518,
+      "lrec_f1_x1000": 518,
+      "matching_lrec_labels": [
+        "ES-AR"
+      ]
+    },
+    {
+      "model": "XLM-R",
+      "label": "EN-GB",
+      "gaman_f1_x1000": 793,
+      "lrec_f1_x1000": 793,
+      "matching_lrec_labels": [
+        "EN-GB"
+      ]
+    },
+    {
+      "model": "XLM-R",
+      "label": "ES-ES",
+      "gaman_f1_x1000": 719,
+      "lrec_f1_x1000": 719,
+      "matching_lrec_labels": [
+        "ES-ES"
+      ]
+    },
+    {
+      "model": "XLM-R",
+      "label": "PT-BR",
+      "gaman_f1_x1000": 562,
+      "lrec_f1_x1000": 769,
+      "matching_lrec_labels": [
+        "PT-PT"
+      ]
+    },
+    {
+      "model": "XLM-R",
+      "label": "PT-PT",
+      "gaman_f1_x1000": 769,
+      "lrec_f1_x1000": 562,
+      "matching_lrec_labels": [
+        "PT-BR"
+      ]
+    },
+    {
+      "model": "NB",
+      "label": "PT",
+      "gaman_f1_x1000": 126,
+      "lrec_f1_x1000": 126,
+      "matching_lrec_labels": [
+        "PT"
+      ]
+    }
+  ],
+  "gaman_run_3_and_vardial_table_5_joint_checks": {
+    "published_R_P_F1_x10000": [
+      5291,
+      5542,
+      5318
+    ],
+    "class_f1_x10000_with_printed_portuguese_names": [
+      3200,
+      8034,
+      8454,
+      4573,
+      4884,
+      null,
+      1165,
+      3575,
+      7618
+    ],
+    "compatible_margins_using_printed_portuguese_names": [],
+    "compatible_margins_after_swapping_portuguese_names": [
+      {
+        "printed_R_P_follow_recall_precision": true,
+        "true_positives_predicted": [
+          [
+            8,
+            20
+          ],
+          [
+            94,
+            120
+          ],
+          [
+            134,
+            161
+          ],
+          [
+            83,
+            207
+          ],
+          [
+            63,
+            125
+          ],
+          [
+            117,
+            162
+          ],
+          [
+            6,
+            44
+          ],
+          [
+            259,
+            381
+          ],
+          [
+            37,
+            70
+          ]
+        ],
+        "exact_macro_precision_recall_f1": [
+          0.5541716629953535,
+          0.5290986367240955,
+          0.5317937875117811
+        ]
+      }
+    ]
+  },
+  "baseline_NB_naming_crosscheck": {
+    "vardial2023_table_5_named_NB_printed_R_P_F1_x1000": [
+      509,
+      509,
+      503
+    ],
+    "matching_lrec_table_5_macro_triplet_models": [
+      "ANB"
+    ],
+    "gaman_table_2_named_NB_PT_f1_x1000": 126,
+    "matching_lrec_table_5_PT_f1_models": [
+      "NB"
+    ]
+  },
+  "frozen_finalist_macro_f1": 0.5983307657219734,
+  "accuracy_correct_finalist": 861,
+  "accuracy_correct_figure": 837,
+  "conditional_mcnemar_over_unknown_pairings": {
+    "minimum_p_overlap_own_only_comparator_only": [
+      0.026423520277147883,
+      795,
+      66,
+      42
+    ],
+    "maximum_p_overlap_own_only_comparator_only": [
+      0.40780653204914724,
+      463,
+      398,
+      374
+    ]
+  },
+  "scope": "Published marginals only. The paired accuracy bounds are conditional on common rows and gold. The Track 1 winner is absent from both the figure and the baseline count check. No extra test inference or archives modified.",
+  "source_sha256": "9501fcac0ca9d6434b89561f2c7cc8877884e0f3934d3aeecdb1f8aea65d3737"
+}

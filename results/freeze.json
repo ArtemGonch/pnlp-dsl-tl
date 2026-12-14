@@ -1,0 +1,304 @@
+{
+  "created_at": "2026-12-11T10:14:35.001333+00:00",
+  "environment": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.3",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "torch": "2.14.1",
+    "transformers": "5.27.0"
+  },
+  "corpus": {
+    "pinned_revision": "44a083029be0c2fa7f304323908e808215c8eee1",
+    "train_raw": 9031,
+    "dev_raw": 2579,
+    "train_removed": 7,
+    "train_test_overlap": 1,
+    "dev_removed": 0,
+    "train": 9024,
+    "fit": 1290,
+    "select": 1289,
+    "test": 1290,
+    "train_distribution": [
+      272,
+      755,
+      1064,
+      1131,
+      851,
+      1485,
+      420,
+      2136,
+      910
+    ],
+    "train_sha256": "e5b75d5ac22c752c3875d67487b1188a02d14ba5252b4385e2d9fd15164af6d0",
+    "fit_distribution": [
+      38,
+      105,
+      156,
+      159,
+      114,
+      222,
+      67,
+      294,
+      135
+    ],
+    "fit_sha256": "d684cd65c253a3a7cd2c0fe05b0a296b563b76a19c8f86c36ac669e49eb4d551",
+    "select_sha256": "c93759c84d03e832b447e2bf33afc080678ba034be9c4de03d62112f79fff707",
+    "test_sha256": "8e5c811aa41419e8f2b3aa23e55075caf2f303cc0c452362c412433dcb924d5b"
+  },
+  "recipes": {
+    "NB": {
+      "base": "NB",
+      "shift": 0,
+      "family": "control"
+    },
+    "B0": {
+      "base": "B0",
+      "shift": 0,
+      "family": "control"
+    },
+    "H1": {
+      "base": "H1",
+      "shift": 0,
+      "family": "own"
+    },
+    "H2": {
+      "base": "H2",
+      "shift": 0,
+      "family": "own"
+    },
+    "H2-no-char": {
+      "base": "H2-no-char",
+      "shift": 0,
+      "family": "diagnostic"
+    },
+    "H2-no-word": {
+      "base": "H2-no-word",
+      "shift": 0,
+      "family": "diagnostic"
+    },
+    "B1": {
+      "base": "B1",
+      "shift": 0,
+      "family": "control"
+    },
+    "H1m": {
+      "base": "H1m",
+      "shift": 0,
+      "family": "own"
+    },
+    "B2-6": {
+      "base": "B2-6",
+      "shift": 0,
+      "family": "control"
+    },
+    "NB+shift": {
+      "base": "NB",
+      "shift": 1,
+      "family": "control"
+    },
+    "B0+shift": {
+      "base": "B0",
+      "shift": 0.25,
+      "family": "control"
+    },
+    "H1+shift": {
+      "base": "H1",
+      "shift": 0,
+      "family": "diagnostic"
+    },
+    "H2+shift": {
+      "base": "H2",
+      "shift": 0.5,
+      "family": "own"
+    },
+    "B1+shift": {
+      "base": "B1",
+      "shift": 0.5,
+      "family": "control"
+    },
+    "H1m+shift": {
+      "base": "H1m",
+      "shift": 0.75,
+      "family": "own"
+    },
+    "B2-6+shift": {
+      "base": "B2-6",
+      "shift": 1,
+      "family": "control"
+    },
+    "H4-lite": {
+      "base": "H2",
+      "shift": 0.5,
+      "family": "diagnostic",
+      "parent_name": "H2+shift",
+      "control_name": "B0+shift",
+      "with": {
+        "base": "B0",
+        "shift": 0.25,
+        "family": "control"
+      },
+      "weight": 1,
+      "fit_grid": {
+        "0": 0.4592976298391267,
+        "0.25": 0.4705794856751393,
+        "0.5": 0.4916244738537312,
+        "0.75": 0.5081987432492646,
+        "1": 0.5170802449454933
+      }
+    },
+    "H4-experts": {
+      "base": "H1m",
+      "shift": 0.75,
+      "family": "own",
+      "parent_name": "H1m+shift",
+      "control_name": "B2-6+shift",
+      "with": {
+        "base": "B2-6",
+        "shift": 1,
+        "family": "control"
+      },
+      "weight": 0.25,
+      "fit_grid": {
+        "0": 0.5818743657268816,
+        "0.25": 0.5970783518703918,
+        "0.5": 0.564116042547219,
+        "0.75": 0.5485765080803868,
+        "1": 0.5483132893130758
+      }
+    },
+    "H4-mbert": {
+      "base": "H1m",
+      "shift": 0.75,
+      "family": "own",
+      "parent_name": "H1m+shift",
+      "control_name": "B1+shift",
+      "with": {
+        "base": "B1",
+        "shift": 0.5,
+        "family": "control"
+      },
+      "weight": 0.5,
+      "fit_grid": {
+        "0": 0.548637044868501,
+        "0.25": 0.5525405504056459,
+        "0.5": 0.558078581921654,
+        "0.75": 0.5474646656084777,
+        "1": 0.5483132893130758
+      }
+    }
+  },
+  "fit_scores": {
+    "NB": 0.37648263479901234,
+    "B0": 0.44995361771421016,
+    "H1": 0.4281669059668334,
+    "H2": 0.498612774914808,
+    "H2-no-char": 0.41282129406991624,
+    "H2-no-word": 0.4910079157442626,
+    "B1": 0.5482882786783062,
+    "H1m": 0.5478330383568485,
+    "B2-6": 0.565348153950854,
+    "NB+shift": 0.3814539887116505,
+    "B0+shift": 0.4592976298391267,
+    "H1+shift": 0.4281669059668334,
+    "H2+shift": 0.5170802449454933,
+    "B1+shift": 0.548637044868501,
+    "H1m+shift": 0.5483132893130758,
+    "B2-6+shift": 0.5818743657268816,
+    "H4-lite": 0.5170802449454933,
+    "H4-experts": 0.5970783518703918,
+    "H4-mbert": 0.558078581921654
+  },
+  "latency_rows": [
+    0,
+    99,
+    198,
+    298,
+    299,
+    463,
+    628,
+    793,
+    794,
+    959,
+    1124,
+    1289
+  ],
+  "latency_ms": {
+    "NB": 0.44027100011589937,
+    "B0": 0.8064794992606039,
+    "H1": 1.066395499947248,
+    "H2": 3.232833999391005,
+    "H2-no-char": 3.2181249998757266,
+    "H2-no-word": 3.2180415000766516,
+    "B1": 22.860021000269626,
+    "H1m": 22.44135399996594,
+    "B2-6": 57.597437500589876,
+    "NB+shift": 0.4850625009567011,
+    "B0+shift": 0.827083499643777,
+    "H1+shift": 1.1598129995036288,
+    "H2+shift": 3.734166500180436,
+    "B1+shift": 29.298041500624095,
+    "H1m+shift": 26.850187499803724,
+    "B2-6+shift": 47.62466699958168,
+    "H4-lite": 4.0522500003135065,
+    "H4-experts": 71.025354500307,
+    "H4-mbert": 46.7733750001571
+  },
+  "hashes": {
+    "work/linear.joblib": "cb83592a5db1fb9eeaeabc74d102fde60c1e6e0d2dd1f5e95e6acd03f7dc1545",
+    "data.py": "c385c763d26de11d952936ed81bb61e4c1754b123a720c08a6f8760e7d45f13b",
+    "models.py": "aee261415e41392bb24b9f533aad8eab2c35cdad2d7180cf21faa039f779f73a",
+    "experiment.py": "d5473ad694a5aad2599dd9b3266eaec46ae318ccd6fe318058d0506931463d66",
+    "evaluate.py": "c1f87eb866dd7d63ff23f31bcf0afa0b74cf247eac1b9d509403c47585c61b20",
+    "neural.py": "cfff068cec975a7de8f09b3ccffed787a784392d45c4868ae1ac47086ae6fc23",
+    "experts.py": "4b211ae6023a72c02cec98edfa7dcd48cf0cb30653bc79faf4f30f02d92f554c",
+    "snapshots.py": "8386899229def03243ef301054f47a76b66196f192030dbacee586842364363a",
+    "verify_neural.py": "dd9d6a9cdb31b21f4b1e2288b04f361be10b3a35768c4aac04c5a548e018030b",
+    "requirements.txt": "82efa22c58376dd4e731d363ac617f0a9ae162c4850932d3b4ed35e464c82e95",
+    "requirements-neural.txt": "376d3bf099d3f0c11aab2be8e2a4a113ecd7d2fcf71f72ca23f4d38604bf073e",
+    "work/neural.npz": "876ce3ee04f09a7a5278fd7def1fbc5fea096683754dd961dfb04e905244e445",
+    "work/neural.json": "138948425ccb9ffce156780fcffd113ce6bdb5d28dc76ac9ac6aa3320024afdc",
+    "work/mbert/model.safetensors": "876f584f15ebf14887dec17539c114bb99a032e96b9e72507a51c41e205337fc",
+    "work/mbert/tokenizer_config.json": "0f6d13e6f4da6f9e24f22ada6bc3be571123d858d7c0c05a8a7cd55a9c23c2e8",
+    "work/mbert/config.json": "4d10c2021c6b5fbe8b70698abc6ccc6691dc28d1bae9732f7fa1087782feba7e",
+    "work/mbert/tokenizer.json": "f4a4d5bf7301717e261fafbe26e1eb967f6ba4cb3ae0ab7a29f4642ec229f386",
+    "work/mbert/vocab.txt": "fe0fda7c425b48c516fc8f160d594c8022a0808447475c1a7c6d6479763f310c",
+    "work/mbert-bundle/training.json": "3dd332efe67ef9115bc93079f0a7916de74addf440f89e0f28955d2b577ad769",
+    "work/mbert-bundle/H1m.pt": "287ea0ac9c517a7ca891fa26e7d6c5546d68454fbd11b869c8676d9f6ce1e8a5",
+    "work/mbert-bundle/B1.pt": "eceb0f5867f709439967610e0cede1b5f57d7381733ba6eeed1f5fdc4ccfe909",
+    "work/experts-6.npz": "f655e8576629c587543dd822a8369f2685b8e524bc6ac7f661f25487ac632957",
+    "work/experts-6.json": "616af6adea18c793d2239e73fab12ae14ed453cbbae9a3207154d4f393aceea1",
+    "work/router/model.safetensors": "a835d6e8ed50ef6b3c180db87446a83ee5ac437e981c932c8e1e239aacbe08b7",
+    "work/router/tokenizer_config.json": "0606f1a769dcea369f11010642c030cbd0a0a545ac21b11f2f86e9ae975dac3f",
+    "work/router/special_tokens_map.json": "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d",
+    "work/router/config.json": "c853c935230721240f2fc06acb72fb086cecea3cec99b62d843ac4678b7daba9",
+    "work/router/tokenizer.json": "2a0d7366dd7780ea36cc42431dd74cd79289b783ab01acd33013fcc96865a8e9",
+    "work/EN/model.safetensors": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
+    "work/EN/tokenizer_config.json": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
+    "work/EN/config.json": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20",
+    "work/EN/tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+    "work/EN/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "work/ES/model.safetensors": "60854158e9519e9a317cc15723d129883d6e5fb25cf13b60303ff9d9fb4bf4f4",
+    "work/ES/tokenizer_config.json": "5858b6206220ad77f7e7075a4f4e56ad3fe47f6f17fc7d4126432735a4680f12",
+    "work/ES/special_tokens_map.json": "c611b1f7d416eb001ee4f293d903ea8c88e703463f1d403f1866a0352743fd00",
+    "work/ES/config.json": "e97486c5f7dcd47c137eef06b06efb315c8defbe0049406937769226bb6752d3",
+    "work/ES/tokenizer.json": "6aeb1e2e8f346dd0970c80f914794b3c3d799f120c4d44f1536c351aceadecc4",
+    "work/PT/added_tokens.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "work/PT/tokenizer_config.json": "5abeb5276424d64097abc25b16c149da7c0fdf0594253c34fd899321db4913ea",
+    "work/PT/special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+    "work/PT/config.json": "5d8e34a2272a548e9c346133253ac20453b0d1ad8d3190d6ba89252c7c544357",
+    "work/PT/vocab.txt": "69c28584c67a0e5018f85ca734aa272cc38e26b5dd0d33fffa28059299f21707",
+    "work/PT/pytorch_model.bin": "cb1693767adef60abf23d9fde3996f0c1e6310afad103a2db94ad44854568955",
+    "work/experts-bundle/training-6.json": "717f1b8ae166e28894ddc9c07575fe5490c2374e10396124c0c7ac6b83dec375",
+    "work/experts-bundle/EN-best6.pt": "a00052adb96ca3317d8a4f722c2d1f844e8de18d67bec81d8aa5f23b5f1e3a0e",
+    "work/experts-bundle/ES-best6.pt": "0d184fc9ba41b9979f14c8e8034e62f6bc263a3124bbeb15717754d482c123b1",
+    "work/experts-bundle/PT-best6.pt": "16fe8dce91afc3ec1a5ee640c686622c3a3e18eed5506493e008511a0947b07d",
+    "results/training.json": "46ab25b62055b5e0dbe8fc68c8bdce6d6e2190bc2ae5d4ad805cf5858ebb436b"
+  },
+  "tie_tolerance": 0.003,
+  "seed": 17,
+  "bootstrap_seed": 2026,
+  "paired_draws": 10000
+}

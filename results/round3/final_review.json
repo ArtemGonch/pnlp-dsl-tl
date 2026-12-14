@@ -1,0 +1,8 @@
+{
+  "verdict": "SHIP",
+  "scope": "Best local snapshot v2.5.0. The macro-F1 target of 0.60 was not reached.",
+  "reviewer": "GPT-6.3 Astra xhigh",
+  "checked_at": "2026-12-14T17:08:58+03:00",
+  "metrics_sha256": "e63168ad86e1a583a63d7fa7efe1a3a89473e2b089722b9ada7f755287c95ca8",
+  "evidence": "Recomputed both confusion matrices and macro-F1 from pinned labels and the two sealed prediction files. Reproduced the 10000-draw paired stratified interval independently; it crosses zero. Verified manifests and report restrictions. Shrinkage chosen after observing dev, 7217-row estimate belongs to original mixture. Retrospective archive measurement does not establish a directly verified record over the original competition scorer."
+}

@@ -1,0 +1,77 @@
+# Повторное сравнение DSL-TL
+
+Исходный контроль сохранён в [результатах первого раунда](../results/metrics.json). Метки test не используются для подбора второго раунда. Разбиения и правило выбора описаны в [протоколе](PROTOCOL.md).
+
+## Пересчёт результатов релиза
+
+Из корня распакованного релиза в окружении Python 3.13 выполните `make data`,
+`python -m round2.evaluation reproduce` и `python -m round2.ablation reproduce`.
+Метрики пересчитываются по сохранённым ответам. Остальные команды в этом
+файле относятся к обучению и требуют отдельной рабочей копии.
+Устойчивость к смене начальных состояний проверяется по [протоколу](SEED_CHECK.md)
+командой `python -m round2.seed_stability --reproduce`. Для вывода на новых текстах
+нужны закрытые рабочие файлы из [перечня](../results/round2/inference_replay.json).
+
+## Обучение и повтор поиска
+
+В новой распаковке перенесите поставляемый `results/` в `release-results/`.
+Выполните команды ниже из корня этой копии. Для приведённого варианта нужен
+Apple MPS, Git, Make, доступ к Hugging Face и достаточно места для весов и
+состояний оптимизаторов. Для CPU укажите `DEVICE=cpu` в Make и `--device cpu`
+в Python-командах, которые обучают нейросети. Предсказания на другом устройстве
+могут различаться.
+
+```bash
+python -m pip install -r round2/requirements.txt
+make data
+python -m unittest checks round2.test_protocol
+make experiments snapshots neural experts DEVICE=mps EXPERT_EPOCHS=20 PYTHON=python
+mkdir -p work/extra-epochs
+mv work/experts-20.npz work/experts-20.json work/extra-epochs/
+make freeze PYTHON=python
+python -m round2.resume_experts --ceiling 10
+python -m round2.resume_experts --reconcile
+python -m round2.lexical
+hf download microsoft/mdeberta-v3-base config.json tokenizer_config.json spm.model pytorch_model.bin \
+  --revision a0484667b22365f84929a935b5e50a51f71f159d
+python -m round2.mdeberta --epochs 5 --micro 8
+python -m round2.dev
+```
+
+При `EXPERT_EPOCHS=20` сохраняются состояния шестой эпохи
+`work/{EN,ES,PT}-epoch6.pt`, необходимые для продолжения второго раунда.
+Перенос `experts-20.npz` и `experts-20.json` исключает дополнительную модель
+из первой заморозки. Файлы `experts-6.*` и `work/experts-bundle/training-6.json`
+понадобятся дальше. Чтобы отличить повтор поиска от проверки исходной версии,
+сравнивайте новые метрики и предсказания с `release-results/`.
+
+В итоговой модели английский эксперт использует веса восьмой эпохи,
+испанский четвёртой, португальский третьей. Вес лексической модели
+равен 0,30. mBERT и mDeBERTa использовались для сравнения кандидатов.
+
+## Оценка
+
+Чтобы заново получить предсказания первого контроля для архивного сравнения,
+попросите независимого рецензента проверить новый `results/freeze.json`.
+Его `results/preselection_review.json` должен содержать `freeze_sha256`
+с контрольной суммой этого файла. После допуска выполните `make select PYTHON=python`.
+Для поиска на dev эта операция не нужна.
+
+```bash
+python -m round2.evaluation select
+python -m round2.evaluation audit-dev --device mps
+python -m round2.evaluation blind --device mps
+python -m round2.ablation collect
+```
+
+Для CPU укажите `--device cpu` у `audit-dev` и `blind`.
+
+`round2.ablation collect` сравнивает два фиксированных рецепта на dev. Для
+повтора из релиза достаточно сохранённых предсказаний. Повторный подбор и
+разметка теста для этого не нужны.
+
+Для однократной архивной оценки независимый рецензент проверяет заморозку,
+предсказания и записывает допуск и контрольные суммы в
+`results/round2/pretest_review.json`. Допуск к старому релизу не переносится
+на новый эксперимент. Исходные тексты, полная разметка и веса в репозиторий
+не входят.

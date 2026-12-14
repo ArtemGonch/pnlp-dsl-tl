@@ -1,0 +1,9 @@
+{
+  "verdict": "APPROVED",
+  "reviewer": "GPT-6.2 Astra Max",
+  "selection_sha256": "3727801ad5a07b20ffa471480d13143e45d1b18622693e4e29842217f1850e99",
+  "predictions_sha256": "0d2b0e545692aeab894df9c9869ad240456d265c507e836c4ff0c490e834ee9c",
+  "dev_replay_sha256": "1b30eb9972009de4baffa53bbb2ac4401b521a14d101e7b9a58e5645868ed462",
+  "checked_at": "2026-12-11T11:39:55.381675+00:00",
+  "evidence": "48 hashes, 25 files of original expert sources, three epoch-6 checkpoints, fresh 5-fold calculation, 2579/2579 zero-difference dev replay, 1290 ordered blind rows. No gold access before approval."
+}

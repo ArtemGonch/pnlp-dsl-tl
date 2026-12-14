@@ -1,0 +1,60 @@
+{
+  "ordered_blind_test": {
+    "path": "DSL-TL-Corpus/Test-DSL-TL/DSL-TL-test.tsv",
+    "rows": 1290,
+    "git_blob": "de55d5505ed1e931c4374035f2157fcd349a3360",
+    "revisions_and_identical_file_sha256": {
+      "154be101e39d2b1b2fbf6e4c959584b720dc91ac": "1fae19449b89701ec9b5827749176dd74da8fec174d71ecca11319ecab3ad382",
+      "8c5831cfd45277979533d98b445cf9f831f38cd1": "1fae19449b89701ec9b5827749176dd74da8fec174d71ecca11319ecab3ad382",
+      "44a083029be0c2fa7f304323908e808215c8eee1": "1fae19449b89701ec9b5827749176dd74da8fec174d71ecca11319ecab3ad382"
+    },
+    "initial_public_source": "https://github.com/LanguageTechnologyLab/DSL-TL/commit/154be101e39d2b1b2fbf6e4c959584b720dc91ac"
+  },
+  "organizer_gold": {
+    "revision": "8c5831cfd45277979533d98b445cf9f831f38cd1",
+    "source": "https://github.com/LanguageTechnologyLab/DSL-TL/commit/8c5831cfd45277979533d98b445cf9f831f38cd1",
+    "source_sha256": "cf0003fd2653ef55dd35e2b04b1c97b6566eb9ada261651b2ff726b1887a72e2",
+    "texts_match_original_order": true
+  },
+  "published_checks": {
+    "class_counts": {
+      "EN": 30,
+      "EN-GB": 114,
+      "EN-US": 156,
+      "ES": 156,
+      "ES-AR": 133,
+      "ES-ES": 206,
+      "PT": 59,
+      "PT-BR": 299,
+      "PT-PT": 137
+    },
+    "class_counts_source": "Zampieri et al. (2024), Figure 1 (sums of actual-class rows): https://aclanthology.org/2024.lrec-main.882.pdf#page=6",
+    "language_counts": {
+      "EN": 300,
+      "ES": 495,
+      "PT": 495
+    },
+    "language_counts_source": "Aepli et al. (2023), Table 4: https://aclanthology.org/2023.vardial-1.25.pdf#page=6",
+    "historical_winner": 0.5854,
+    "historical_winner_source": "Aepli et al. (2023), Table 7: https://aclanthology.org/2023.vardial-1.25.pdf#page=6",
+    "original_scorer_label_checksum_available": false
+  },
+  "later_related_protocols": [
+    {
+      "source": "https://aclanthology.org/2024.vardial-1.1/",
+      "evaluation": "DSL-ML uses multilabel predictions and reports per-language results."
+    },
+    {
+      "source": "https://aclanthology.org/2025.vardial-1.13/",
+      "evaluation": "Study of Spanish varieties within DSL-TL and a separate Cuban Spanish dataset."
+    },
+    {
+      "source": "https://ojs.aaai.org/index.php/AAAI/article/download/34705/36860",
+      "evaluation": "Binary Brazilian versus European Portuguese variety identification."
+    },
+    {
+      "source": "https://huggingface.co/datasets/amalia-llm/dsl_tl_fewshot",
+      "evaluation": "Portuguese variety identification dataset used as a few-shot evaluation."
+    }
+  ]
+}

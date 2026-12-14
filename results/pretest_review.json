@@ -1,0 +1,7 @@
+{
+  "selection_sha256": "5a2021b1ffee55e9804008fc9fe5e056e7765167054a4d15265c8728addd6482",
+  "predictions_sha256": "80c1016eb78f37d5e71b3db1ea397c3283064d65112566bf5d2ce7c96a21d0e0",
+  "decision": "APPROVED_FOR_SINGLE_TEST_SCORE",
+  "checked_at": "2026-12-11T13:17:39.773819+03:00",
+  "review": "Independently checked the original freeze, all 49 hashes, the selection tie rule and disjoint families, the 19 × 1290 valid predictions in exact blind test order, and absence of scoring artifacts."
+}

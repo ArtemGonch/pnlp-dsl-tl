@@ -1,0 +1,24 @@
+{
+  "scope": "Development only. Original fold membership is retained and calibrations are refitted after exclusion. Model checkpoints, archived test predictions and selection files are not changed.",
+  "rows_removed": 1,
+  "checked_recipes": 76,
+  "original_recipe": "expert-resume/probabilities/lexical/0.3",
+  "recipe_after_exclusion": "expert-resume/probabilities/lexical/0.3",
+  "same_recipe_full_dev_parameters_match": true,
+  "same_recipe_full_dev_offset_max_absolute_change": 0.0,
+  "original_scores": {
+    "oof_f1": 0.6195472106723107,
+    "fit_to_select_f1": 0.6207240986487579,
+    "delta_to_v1": 0.021826433985603355
+  },
+  "original_recipe_scores_after_exclusion": {
+    "oof_f1": 0.6193590905108091,
+    "fit_to_select_f1": 0.6203968707000465,
+    "delta_to_v1": 0.021917263785226737
+  },
+  "selected_recipe_scores_after_exclusion": {
+    "oof_f1": 0.6193590905108091,
+    "fit_to_select_f1": 0.6203968707000465,
+    "delta_to_v1": 0.021917263785226737
+  }
+}

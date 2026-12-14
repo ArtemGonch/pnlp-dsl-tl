@@ -1,0 +1,8 @@
+{
+  "verdict": "APPROVED",
+  "reviewer": "GPT-6.3 Astra xhigh",
+  "checked_at": "2026-12-14T17:00:57+03:00",
+  "selection_sha256": "e0af3091b8c2ce65c32eaedf9ce9ecff7951cc068594d29283d622220e2badb6",
+  "predictions_sha256": "b4bf5802ab821274d1b88e9ee75c7b3aecfb349ef699867f3bbfe32f07053463",
+  "evidence": "Independently checked order and keys for all 1290 unlabeled texts against the pinned source and signed v2.4.5 predictions. No language route changed; 18 EN and 40 ES predictions changed, all 494 PT predictions remained identical. Checked 30 available files of 49 manifest entries, with the remaining 19 rechecked by the VM scorer before reference access. Recomputed confirmation and dev metrics from the supplied matrices, confirmed recipe offsets and protocol SHA. No test labels opened. The shrinkage was added after observing dev and the 7217-row estimate belongs to the unshrunk mixture. Approval covers one retrospective run."
+}

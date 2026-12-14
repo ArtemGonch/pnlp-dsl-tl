@@ -1,0 +1,77 @@
+{
+  "candidate": "language-mix-shrink",
+  "offsets": [
+    [
+      1.0,
+      -0.125,
+      0.0
+    ],
+    [
+      0.375,
+      0.25,
+      0.0
+    ],
+    [
+      1.0,
+      -0.25,
+      0.0
+    ]
+  ],
+  "archive_order_sha256": "8e5c811aa41419e8f2b3aa23e55075caf2f303cc0c452362c412433dcb924d5b",
+  "archive_labels_used": false,
+  "hashes": {
+    "data.py": "c385c763d26de11d952936ed81bb61e4c1754b123a720c08a6f8760e7d45f13b",
+    "evaluate.py": "c1f87eb866dd7d63ff23f31bcf0afa0b74cf247eac1b9d509403c47585c61b20",
+    "audits/dsltl_near_duplicate_audit.py": "8d8edee86532a3f26d2b4e9514fb0998077c988c1777d920155851c593655c4e",
+    "round2/predict.py": "52d5c43fa5751dd05c69c150ff473e217cfa470889d80140b5a94e90ae139f9f",
+    "round3/archive.py": "f9be40c3e09aeefeba5a7553c611ff15669312f4a652802722dadc22b506b031",
+    "round3/region_evidence.py": "c7f1e2de91e6912d3ece984f13561463e15f905cf72d429397154d12bcbab0c4",
+    "round3/compare.py": "604358c488dcf35f37fdce682d321f439cfb5e25857f5d3868a7004246bf1810",
+    "round3/compare_release.py": "c52cb56b066211b8260c34bf199fd2f7fb32e64c76a847491665e433ccc4344d",
+    "round3/more_lexical_data.py": "23ce9084a0435902d14db0cbc403b96cbaeeada2b3320c24627aa37707d39237",
+    "round3/PROTOCOL.md": "29a2e3d2a706ead14367e165afe29c3469ba6c478a342ba17fd3883b48208dff",
+    "round3/compatible_labels.py": "c7d9dd868952c957f130e5cc07a3d6e78f6dd90cad45199e007275e573a3d95d",
+    "round3/confirm_compatible.py": "ca58a55354475a8440fe0e1ecfc50a0dc49aa7b4a17cfb60b38ee6e3a96bc400",
+    "round3/prior_adjusted.py": "b56f93c89f70de9cd18b7bba6d9f7b10a10de5f1cc8a72fc2a24ffe9c41e1bfb",
+    "round3/blend_auxiliary.py": "eb68e09781307d696d169a634a38746cea79120b5ccb1bfccd69efffb9149f7b",
+    "round3/full_blend.py": "05383e470f19f3067a1238db69df231ffe36bc27008732a6916f47eff575b4e3",
+    "round3/encoder_swap.py": "89ee687b8365f1ca22681448aa22991abb2c0c3a02a4d3504664f5f13cd6df2a",
+    "round3/confirm_roberta.py": "4ff39b55c91ef484ebb9893c7b214acfd6cfe076bc94574d21a3af4c236faf4e",
+    "round3/confirm_xlmr.py": "dd2d7f990ec8dd7273f875e54800ae0ee580ae584d75aea6846d126c35c337ee",
+    "round3/encoder_release.py": "5329b245396127d612cb81bd5cda6c971f3f2c474d8145582c3a01f279de5402",
+    "round3/language_mix.py": "023722d3d1ea8621d590c9198c2041f4709798d9a76d9a522e9ab465a8c05b1d",
+    "round3/language_mix_shrink.py": "0bbf65eab2a1440c0f6496a5fed52f8bdcee068d79cc8cff638c77a59be6c310",
+    "round3/offset_shrink.py": "868db61c3455c913969415cee17d3842e82a43db4aa811684076c3ef88a0124b",
+    "results/round2/selection.json": "3727801ad5a07b20ffa471480d13143e45d1b18622693e4e29842217f1850e99",
+    "results/round2/pretest_review.json": "8cde75dadf18ddbaffa0ffeaf849b5d1e106bb168e20a9d3f8475056a30a7adb",
+    "work/cuda-runs/regional-evidence-v1/held-out-comparison.json": "d3519e2bf831a18892d0ed9496e4b993fe88ddc18e60af73676492e98b5da32c",
+    "work/cuda-runs/regional-evidence-v1/expanded-lexical-comparison.json": "65d9a41223a233275a63218bbbe951d52af5e0327bb7d0dd39da6db3d2a11ed9",
+    "work/cuda-runs/regional-evidence-v1/held-out-comparison.npz": "e105cddf499ce8d4921b7233c5123a68d3d768d8cae3901035caace42fe7c59d",
+    "work/cuda-runs/regional-evidence-v1/expanded-lexical-comparison.npz": "6dd959267f3eb33f7917df398b16505fae19d6217465f63d30b854f1ef72929b",
+    "work/cuda-runs/regional-evidence-v1/language-mix-confirmation.json": "683fa8891daf7cee4159a46e5ac0ec49c95edb853df44416fe589d1d31257dbc",
+    "work/cuda-runs/regional-evidence-v1/language-mix-confirmation.npz": "8993d5683c89f87700c0ed9e76ddfb1aa5faf34e3efb306ac686a4cf84bf1e31",
+    "work/cuda-runs/regional-evidence-v1/language-mix-development.json": "5d6bd91dade54a4ff13d5096ef1030b29c6a64ec646386206be37ec212a2ec3a",
+    "work/cuda-runs/regional-evidence-v1/language-mix-shrink.json": "4f1347462757884bb31005445c7d0ec50b076a45adb74492f9a9c21625950ba6",
+    "work/cuda-runs/regional-evidence-v1/offset-shrink-prior.npz": "763f72f914954005e8e58b231d0814d1cb6a7cee13f2c3b0dc6a5a29241a69de",
+    "work/cuda-runs/regional-evidence-v1/offset-shrink-comparison.json": "0dcd918b784b133cbe24504906347c9f5de4772101393bfd63ee1d07b05a9d14",
+    "work/cuda-runs/regional-evidence-v1/roberta-en-full/run.json": "d3190c29dd7047b5f5c5a63bd9e189d92c52cfca71bbe0bc13013521f7914190",
+    "work/cuda-runs/regional-evidence-v1/roberta-en-full/roberta-en.pt": "34c0c0f7be2e3332b2049b995eecbed2d0d76d80a8005c453b9416601d91b21f",
+    "work/cuda-runs/regional-evidence-v1/roberta-en-full/dev.npz": "997a9e600218484182eda08b4a5e2b47c4b45a1cfa820fd7d2c55f9e56f9ca1d",
+    "work/cuda-runs/regional-evidence-v1/hybrid-roberta-en-tokenizer/config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+    "work/cuda-runs/regional-evidence-v1/hybrid-roberta-en-tokenizer/tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+    "work/cuda-runs/regional-evidence-v1/hybrid-roberta-en-tokenizer/tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+    "work/cuda-runs/regional-evidence-v1/hybrid-roberta-en-tokenizer/vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+    "work/cuda-runs/regional-evidence-v1/hybrid-roberta-en-tokenizer/merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+    "work/cuda-runs/regional-evidence-v1/language-mix-xlmr-full/run.json": "5e666d35c28e3d776b1fbd1421aa64804f2a2dfb16e9d115f70ed2b97e63dc82",
+    "work/cuda-runs/regional-evidence-v1/language-mix-xlmr-full/xlmr-large.pt": "853fbf23623661ca7eb2007ba7af39d9e353c7826f4cb3a0b32fb7928ebb9ae4",
+    "work/cuda-runs/regional-evidence-v1/language-mix-xlmr-full/dev.npz": "6ea52ffefb6872677e4dec90af23b6316dacaa67203ea97c7a87cc754a9ecbd0",
+    "work/cuda-runs/regional-evidence-v1/hybrid-xlmr-large-tokenizer/config.json": "ec7c3a99c58a38ebb702a2297f1c4586944e841b5eb29d201ff87e0f9c9abe0e",
+    "work/cuda-runs/regional-evidence-v1/hybrid-xlmr-large-tokenizer/tokenizer.json": "a898ea75433890f6610f4e470b8ebeb0c21dce5c8dd61f892eb09eb5919d2e2c",
+    "work/cuda-runs/regional-evidence-v1/hybrid-xlmr-large-tokenizer/tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+    "work/cuda-runs/regional-evidence-v1/hybrid-xlmr-large-tokenizer/sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"
+  },
+  "tokenizer_dirs": {
+    "roberta-en": "work/cuda-runs/regional-evidence-v1/hybrid-roberta-en-tokenizer",
+    "xlmr-large": "work/cuda-runs/regional-evidence-v1/hybrid-xlmr-large-tokenizer"
+  }
+}

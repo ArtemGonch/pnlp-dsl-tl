@@ -1,0 +1,47 @@
+{
+  "training_commit": "f434dd673193584fb93cde3fe9d34cb356122fc7",
+  "inputs": {
+    "work/router/model.safetensors": "a835d6e8ed50ef6b3c180db87446a83ee5ac437e981c932c8e1e239aacbe08b7",
+    "work/router/tokenizer_config.json": "0606f1a769dcea369f11010642c030cbd0a0a545ac21b11f2f86e9ae975dac3f",
+    "work/router/special_tokens_map.json": "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d",
+    "work/router/config.json": "c853c935230721240f2fc06acb72fb086cecea3cec99b62d843ac4678b7daba9",
+    "work/router/tokenizer.json": "2a0d7366dd7780ea36cc42431dd74cd79289b783ab01acd33013fcc96865a8e9",
+    "work/EN/model.safetensors": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
+    "work/EN/tokenizer_config.json": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
+    "work/EN/config.json": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20",
+    "work/EN/tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+    "work/EN/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "work/ES/model.safetensors": "60854158e9519e9a317cc15723d129883d6e5fb25cf13b60303ff9d9fb4bf4f4",
+    "work/ES/tokenizer_config.json": "5858b6206220ad77f7e7075a4f4e56ad3fe47f6f17fc7d4126432735a4680f12",
+    "work/ES/special_tokens_map.json": "c611b1f7d416eb001ee4f293d903ea8c88e703463f1d403f1866a0352743fd00",
+    "work/ES/config.json": "e97486c5f7dcd47c137eef06b06efb315c8defbe0049406937769226bb6752d3",
+    "work/ES/tokenizer.json": "6aeb1e2e8f346dd0970c80f914794b3c3d799f120c4d44f1536c351aceadecc4",
+    "work/PT/added_tokens.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "work/PT/tokenizer_config.json": "5abeb5276424d64097abc25b16c149da7c0fdf0594253c34fd899321db4913ea",
+    "work/PT/special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+    "work/PT/config.json": "5d8e34a2272a548e9c346133253ac20453b0d1ad8d3190d6ba89252c7c544357",
+    "work/PT/vocab.txt": "69c28584c67a0e5018f85ca734aa272cc38e26b5dd0d33fffa28059299f21707",
+    "work/PT/pytorch_model.bin": "cb1693767adef60abf23d9fde3996f0c1e6310afad103a2db94ad44854568955",
+    "work/round2/dev-lexical-certainty.npz": "a41e48c972836ddadf88605c0024e8045c3bc3a2fc844193bf4e145a9de1f7bc",
+    "work/experts-6.npz": "f655e8576629c587543dd822a8369f2685b8e524bc6ac7f661f25487ac632957"
+  },
+  "dev_routing_sha256": "f911abd85f39103945c5eec92fab5129c1116938f5207e018c76f0f5b783b9ff",
+  "dev_rows_sha256": [
+    "d684cd65c253a3a7cd2c0fe05b0a296b563b76a19c8f86c36ac669e49eb4d551",
+    "c93759c84d03e832b447e2bf33afc080678ba034be9c4de03d62112f79fff707"
+  ],
+  "local_probability_caches_sha256": {
+    "work/round2/seed-stability/seed-41-EN-mps.npy": "a5d4785c13811c9006b6a1746e6ae5a0a67093c523c1ca4c6e352a38c992503b",
+    "work/round2/seed-stability/seed-41-ES-mps.npy": "38ffac53ecd8a96fccae40b02227f0baddc94f037364b5e3d9ce495b419a31ac",
+    "work/round2/seed-stability/seed-41-PT-mps.npy": "ad56b112d1f35b5f6cdebc71d4e4b635bf10fef5f34ed67554be56e0917aa6bf",
+    "work/round2/seed-stability/seed-83-EN-mps.npy": "d4f787191822ff6e9bed65bce68107d8c4a467d11486728e0aebd26c084ac703",
+    "work/round2/seed-stability/seed-83-ES-mps.npy": "00d86e8444ac5287269dfe79c33dd1f83652d7c86f3e9f3515afdcee7b7d5bff",
+    "work/round2/seed-stability/seed-83-PT-mps.npy": "50e3331038065a962fe8269bb227aa27e53c68635da99414e0380068dfe1786d"
+  },
+  "released_predictions_sha256": {
+    "seed-41-mps.json": "88a8eb1e4a8620120b2c9cd6876f0f17c8929b57f2f77a1e551f9da6ecd343c8",
+    "seed-83-mps.json": "d4209bac70a01ab9b492e644823276cd4840f6c1c94055edd9cf38165a165dff"
+  },
+  "predictions_rebuilt_from_probability_caches": true,
+  "archive_test_scored": false
+}

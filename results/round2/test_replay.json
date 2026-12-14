@@ -1,0 +1,8 @@
+{
+  "selection_sha256": "3727801ad5a07b20ffa471480d13143e45d1b18622693e4e29842217f1850e99",
+  "predictions_sha256": "0d2b0e545692aeab894df9c9869ad240456d265c507e836c4ff0c490e834ee9c",
+  "examples": 1290,
+  "matching_labels": 1290,
+  "device": "mps",
+  "gold_accessed": false
+}

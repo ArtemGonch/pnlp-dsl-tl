@@ -1,0 +1,13 @@
+/work/
+/.venv/
+/release/
+/release-results/
+/report/template-reference.tex
+__pycache__/
+*.pyc
+.DS_Store
+*.lock
+*.pt
+*.joblib
+*.safetensors
+*.npz

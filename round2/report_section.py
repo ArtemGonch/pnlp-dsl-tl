@@ -1,0 +1,161 @@
+"""Generate the follow-up comparison from independently verified results."""
+from statistics import median
+
+from data import COMMON, LABELS, REGIONAL, file_hash
+from experiment import read_json
+from round2.ablation import DEVELOPMENT, OUTPUT
+from round2.evaluation import BLIND, LOCKED, RELEASE, SCORE
+from round2.seed_stability import SEEDS
+
+
+def describe(locked, metrics, development, ablation, control_classes, seed_runs):
+    from report import delta, number, table
+
+    recipe = locked["recipe"]
+    chosen = metrics["model"]["macro_f1"]
+    historical = metrics["historical_reference"]
+    original = metrics["first_control"]
+    lo, hi = metrics["ci95_delta_to_v1"]
+    pooled, holdout = (ablation[key] for key in ("pooled", "holdout"))
+    differences = list(ablation["fold_seed_sensitivity"].values())
+    crossed = ablation["crossed_calibration"]["oof_f1"]
+    final_classes = metrics["model"]["classes"]
+    class_f1 = [development["results"][name]["per_class_oof_f1"] for name in ablation["candidates"]]
+    group_averages = [[sum(scores[i] for i in labels) / len(labels) for labels in (COMMON, REGIONAL)]
+                      for scores in class_f1]
+    summary = (
+        f"Смесь трёх языковых экспертов (вес {number(1 - recipe['weight'], 2)}) "
+        f"и лексической модели (вес {number(recipe['weight'], 2)}) получила "
+        f"{number(chosen)} macro-F1 на 1\\,290 архивных строках. "
+        f"Контрольные языковые эксперты первого раунда получили {number(original)}. "
+        f"В открытом треке VarDial 2023 лучший опубликованный результат составил {number(historical)}."
+    )
+    contents = [
+        r"\subsection{Второй раунд обучения и калибровки}",
+        "К началу второго раунда мы уже знали оценку и разбор ошибок первого прогона на архиве. "
+        "Новые конфигурации сравнивали только на dev и оценили на архиве одну выбранную модель. "
+        "Поэтому повторная оценка на архиве ретроспективна.",
+        r"\paragraph{Изменения.}",
+        "Трёх языковых экспертов дообучали с шестой эпохи до десятой. "
+        "Эпохи выбирали по macro-F1 со сдвигом на части dev для настройки. "
+        "В финале английский эксперт использует эпоху 8. Испанский и португальский "
+        "сохранили веса первого раунда после эпох 4 и 3. "
+        "Лексическая модель различала национальные варианты по словесным "
+        "и символьным n-граммам со сглаженными логарифмами отношения частот "
+        r"\cite{wang-manning}. "
+        "При обучении классификатора общего класса уверенность для примера "
+        "рассчитывалась моделью с других фолдов. "
+        "Третья проверенная модель "
+        r"\href{https://huggingface.co/microsoft/mdeberta-v3-base}{mDeBERTa} "
+        "использовала четыре дообучаемых слоя, взвешенную девятиклассовую функцию потерь "
+        "и среднее представление токенов вместе с первым токеном.",
+        r"\paragraph{Как выбрали модель.}",
+        f"Сравнили {len(development['recipes'])} конфигураций на пяти групповых фолдах (seed 34). "
+        "Для отбора требовали выигрыш у экспертов со сдвигом более 0,005 по объединённым фолдам "
+        "и отставание до 0,02 на второй половине dev. При разнице до 0,001 с лучшим "
+        "macro-F1 выбирали меньше компонентов, затем параметров. "
+        f"В языке, выбранном XLM-R, веса экспертов и лексики равны "
+        f"{number(1 - recipe['weight'], 2)} и {number(recipe['weight'], 2)}. "
+        "Общий сдвиг логитов выбирали от $-0{,}5$ до $2{,}5$ с шагом $0{,}5$. "
+        "За два прохода уточняли сдвиги общей и первой национальной меток "
+        "в пределах $\\pm 0{,}5$ от начала с шагом $0{,}25$. "
+        f"Цель -- macro-F1 со штрафом {number(recipe['regularization'], 3)} за сумму квадратов поправок. "
+        r"Сдвиги подбирали по остальным фолдам, для архива -- по всем 2\,579 строкам dev.",
+        table(["Язык", "Общий класс", "Первая страна", "Вторая страна"],
+              [(lang, *(number(x, 2) for x in offsets))
+               for lang, offsets in zip(("EN (GB, US)", "ES (AR, ES)", "PT (BR, PT)"), recipe["offsets"], strict=True)], "lrrr"),
+        r"\paragraph{Проверка вклада лексики.}",
+        "Сравниваем одних и тех же экспертов с лексикой и без неё. Для каждого варианта "
+        "подбираем сдвиги отдельно. Эпохи экспертов выбирали по части dev для настройки. "
+        "Результат на другой половине учитывали при сравнении конфигураций.",
+        table(["Схема проверки", "Эксперты", "С лексикой", "Разница"], [
+            ("По всем пяти фолдам", number(pooled["experts_f1"]), number(pooled["mixture_f1"]), delta(pooled["difference"])),
+            ("На части dev для выбора", number(holdout["experts_f1"]), number(holdout["mixture_f1"]), delta(holdout["difference"])),
+        ], "lrrr"),
+        f"Парный бутстрэп для сохранённых ответов даёт 95\\%-е интервалы "
+        f"[{number(pooled['ci95'][0])}; {number(pooled['ci95'][1])}] и "
+        f"[{number(holdout['ci95'][0])}; {number(holdout['ci95'][1])}] соответственно. "
+        "Оба интервала включают ноль и не учитывают перебор конфигураций или обучение весов. "
+        "Для каждого из десяти разбиений объединили предсказания пяти фолдов. "
+        f"Медиана десяти разностей macro-F1 составила {delta(median(differences))}, "
+        f"диапазон от {delta(min(differences))} до {delta(max(differences))}. "
+        "Инициализацию экспертов не меняли.",
+        table(["Где подобраны сдвиги", "Эксперты", "С лексикой"], [
+            ("На экспертных вероятностях", *(number(x) for x in crossed[0])),
+            ("На вероятностях смеси", *(number(x) for x in crossed[1])),
+        ], "lrr"),
+        f"При тех же сдвигах от экспертов добавление лексики на пяти фолдах даёт "
+        f"{delta(crossed[0][1] - crossed[0][0])}. При переоценке сдвигов прибавка больше, "
+        "а на второй половине dev улучшения нет. Это ограничивает вывод о самостоятельном вкладе лексики.",
+        f"В оценке по пяти фолдам средний F1 общих классов меняется с {number(group_averages[0][0])} "
+        f"до {number(group_averages[1][0])}, а национальных с {number(group_averages[0][1])} "
+        f"до {number(group_averages[1][1])}.",
+    ]
+    if seed_runs:
+        contents.extend([
+            r"\paragraph{Два повторных обучения.}",
+            "Проверили ещё два seed обучения. Номера эпох и вес лексики выбрали до запуска. "
+            "Менялись начальные параметры классификатора, порядок текстов и маски dropout. "
+            "Сдвиги подбирались заново на dev. Ни один повтор не использовался для выбора архивного финалиста.",
+            table(["Seed обучения", "Эксперты", "С лексикой", r"$\Delta$ на фолдах", r"$\Delta$ при выборе"], [
+                (str(run["seed"]), number(run["pooled"]["experts_f1"]), number(run["pooled"]["mixture_f1"]),
+                 delta(run["pooled"]["difference"]), delta(run["holdout"]["difference"]))
+                for run in seed_runs
+            ], "rrrrr"),
+            "В таблице F1 экспертов и смеси посчитан по всем пяти фолдам. "
+            "В обоих повторах разница меняет знак между фолдами и второй половиной dev. "
+            "Все четыре 95\\%-х интервала включают ноль. "
+            "При смене seed вклад лексического компонента неустойчив.",
+        ])
+    contents += [
+        r"\paragraph{Оценка на архиве.}",
+        "Перед расчётом сохранили конфигурацию, контрольные суммы весов и все предсказания. "
+        "Архивное сравнение с первым контролем отражает общий эффект продолжения обучения, "
+        "калибровки и смеси.",
+        table(["Архив теста / опубликованный ориентир","Macro-F1"],[
+            ("Финалист второго раунда",number(chosen)),
+            ("Первый локальный контроль",number(original)),
+            ("Победитель VarDial 2023, открытый трек",number(historical)),
+        ],"lr"),
+        f"Разница с исходным контролем {delta(metrics['delta_to_first_control'])}. "
+        f"Парный 95\\%-й интервал bootstrap [{number(lo)}; {number(hi)}]. "
+        f"Разница с опубликованным результатом победителя {delta(metrics['delta_to_historical'])}. "
+        "Для проверки значимости этой разницы нужны его ответы на каждый текст. "
+        "В статье указаны 8\\,745 обучающих и 2\\,865 валидационных строк. "
+        "Точный состав этих выборок неизвестен. Мы использовали 9\\,024 обучающих "
+        "и 2\\,579 валидационных строк после проверки пересечений. "
+        "Контрольная сумма разметки официального оценщика не опубликована. "
+        "Сравнение относится к авторскому архиву и девятиклассовой метрике.",
+        table(["Класс", "Число строк", "F1 контроля", "F1 финалиста"], [
+            (label, str(metrics["reference"]["supports"][i]), number(control_classes[label]["f1-score"]),
+             number(final_classes[label]["f1-score"]))
+            for i, label in enumerate(LABELS)
+        ], "lrrr"),
+        f"На архиве F1 по ES-AR вырос с {number(control_classes['ES-AR']['f1-score'])} до "
+        f"{number(final_classes['ES-AR']['f1-score'])}. У PT-PT результат снизился с "
+        f"{number(control_classes['PT-PT']['f1-score'])} до {number(final_classes['PT-PT']['f1-score'])}. "
+        "Общая прибавка не означает улучшения для каждой разновидности.",
+    ]
+    section = "\n\n".join(contents)
+    return summary, section
+
+
+def accepted_report():
+    lock = read_json(LOCKED)
+    metrics = read_json(SCORE)
+    approval = read_json(RELEASE/"final_review.json")
+    ablation = read_json(OUTPUT)
+    if (approval["verdict"] != "APPROVED" or approval["metrics_sha256"] != file_hash(SCORE)
+            or approval["selection_sha256"] != file_hash(LOCKED)
+            or approval["predictions_sha256"] != file_hash(BLIND)
+            or ablation["development_sha256"] != file_hash(DEVELOPMENT)
+            or ablation["selection_sha256"] != file_hash(LOCKED)
+            or not metrics["exceeds_reference_4dp"]):
+        raise ValueError("The follow-up result has not met the release criterion")
+    first_round = read_json(RELEASE.parent / "metrics.json")
+    control = first_round["by_model"][first_round["selection"]["control"]]
+    seed_paths = [RELEASE / f"seed-{seed}-mps.json" for seed in SEEDS]
+    seed_runs = [read_json(path) for path in seed_paths if path.exists()]
+    if seed_runs and len(seed_runs) != len(SEEDS):
+        raise ValueError("Report both seed runs together")
+    return describe(lock, metrics, read_json(DEVELOPMENT), ablation, control["classes"], seed_runs)

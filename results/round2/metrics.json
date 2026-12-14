@@ -1,0 +1,209 @@
+{
+  "name": "expert-resume/probabilities/lexical/0.3",
+  "reference": {
+    "revision": "8c5831cfd45277979533d98b445cf9f831f38cd1",
+    "source_sha256": "cf0003fd2653ef55dd35e2b04b1c97b6566eb9ada261651b2ff726b1887a72e2",
+    "rows": 1290,
+    "exact_test_order": true,
+    "independent_annotation_exact_matches": 1290,
+    "supports": [
+      30,
+      114,
+      156,
+      156,
+      133,
+      206,
+      59,
+      299,
+      137
+    ],
+    "source": "Archive file DSL-TL-Gold.tsv added by an organizer; no published scoring checksum"
+  },
+  "model": {
+    "macro_f1": 0.5983307657219734,
+    "accuracy": 0.6674418604651163,
+    "language_errors": 1,
+    "common_macro_f1": 0.3421208368536586,
+    "regional_macro_f1": 0.7264357301561307,
+    "classes": {
+      "EN": {
+        "precision": 0.26666666666666666,
+        "recall": 0.26666666666666666,
+        "f1-score": 0.26666666666666666,
+        "support": 30.0
+      },
+      "EN-GB": {
+        "precision": 0.7669172932330827,
+        "recall": 0.8947368421052632,
+        "f1-score": 0.8259109311740891,
+        "support": 114.0
+      },
+      "EN-US": {
+        "precision": 0.8832116788321168,
+        "recall": 0.7756410256410257,
+        "f1-score": 0.825938566552901,
+        "support": 156.0
+      },
+      "ES": {
+        "precision": 0.4712041884816754,
+        "recall": 0.5769230769230769,
+        "f1-score": 0.5187319884726225,
+        "support": 156.0
+      },
+      "ES-AR": {
+        "precision": 0.6507936507936508,
+        "recall": 0.6165413533834586,
+        "f1-score": 0.6332046332046332,
+        "support": 133.0
+      },
+      "ES-ES": {
+        "precision": 0.8156424581005587,
+        "recall": 0.7087378640776699,
+        "f1-score": 0.7584415584415585,
+        "support": 206.0
+      },
+      "PT": {
+        "precision": 0.18691588785046728,
+        "recall": 0.3389830508474576,
+        "f1-score": 0.24096385542168675,
+        "support": 59.0
+      },
+      "PT-BR": {
+        "precision": 0.8715953307392996,
+        "recall": 0.7491638795986622,
+        "f1-score": 0.8057553956834532,
+        "support": 299.0
+      },
+      "PT-PT": {
+        "precision": 0.5230769230769231,
+        "recall": 0.49635036496350365,
+        "f1-score": 0.5093632958801498,
+        "support": 137.0
+      },
+      "accuracy": 0.6674418604651163,
+      "macro avg": {
+        "precision": 0.6040026753082712,
+        "recall": 0.6026382360229761,
+        "f1-score": 0.5983307657219734,
+        "support": 1290.0
+      },
+      "weighted avg": {
+        "precision": 0.7012340530151631,
+        "recall": 0.6674418604651163,
+        "f1-score": 0.6800760715564478,
+        "support": 1290.0
+      }
+    },
+    "confusion": [
+      [
+        8,
+        9,
+        13,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        9,
+        102,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        13,
+        22,
+        121,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        90,
+        36,
+        30,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        48,
+        82,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        52,
+        8,
+        146,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20,
+        19,
+        20
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        32,
+        224,
+        42
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        55,
+        14,
+        68
+      ]
+    ]
+  },
+  "first_control": 0.5700973050790902,
+  "historical_reference": 0.5854,
+  "delta_to_first_control": 0.028233460642883235,
+  "delta_to_historical": 0.01293076572197338,
+  "exceeds_reference_4dp": true,
+  "ci95_delta_to_v1": [
+    0.007519340232023425,
+    0.0502807819493264
+  ],
+  "retrospective": true
+}

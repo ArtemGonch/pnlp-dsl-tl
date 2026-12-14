@@ -1,0 +1,6 @@
+{
+  "freeze_sha256": "3275cc2027a9edc6c575e87c536366e152574e5431bd1aa411c31b49472e29ab",
+  "decision": "APPROVED_FOR_D_SELECT",
+  "checked_at": "2026-12-11T13:16:14.704301+03:00",
+  "review": "Independent reviewer verified all 49 hashes, the frozen corpus counts and row digests, the nine NPZ arrays, candidate families and absence of selection or scoring artifacts."
+}

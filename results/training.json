@@ -1,0 +1,213 @@
+{
+  "training": {
+    "revision": "3f076fdb1ab68d5b2880cb87a0886f315b8146f8",
+    "device": "mps",
+    "seed": 17,
+    "epochs": 5,
+    "micro_batch": 8,
+    "effective_batch": 16,
+    "max_length": 128,
+    "runs": {
+      "B1": [
+        {
+          "epoch": 1,
+          "fit_macro_f1": 0.4966185879830105,
+          "train_seconds": 238.50155891599934,
+          "eval_seconds": 6.947624333000022,
+          "steps": 564
+        },
+        {
+          "epoch": 2,
+          "fit_macro_f1": 0.508981801773007,
+          "train_seconds": 248.47661066699948,
+          "eval_seconds": 6.72033858299983,
+          "steps": 564
+        },
+        {
+          "epoch": 3,
+          "fit_macro_f1": 0.5482882786783062,
+          "train_seconds": 231.1799840829999,
+          "eval_seconds": 6.666737791999367,
+          "steps": 564
+        },
+        {
+          "epoch": 4,
+          "fit_macro_f1": 0.5395614815840417,
+          "train_seconds": 235.50270616599937,
+          "eval_seconds": 6.953497750000679,
+          "steps": 564
+        },
+        {
+          "epoch": 5,
+          "fit_macro_f1": 0.5442565854216378,
+          "train_seconds": 229.52006187500047,
+          "eval_seconds": 6.648418957999638,
+          "steps": 564
+        }
+      ],
+      "H1m": [
+        {
+          "epoch": 1,
+          "fit_macro_f1": 0.5016298944596875,
+          "train_seconds": 229.02918341699933,
+          "eval_seconds": 6.7921959999994215,
+          "steps": 564
+        },
+        {
+          "epoch": 2,
+          "fit_macro_f1": 0.5285043308145821,
+          "train_seconds": 232.0668284579997,
+          "eval_seconds": 6.819861707999735,
+          "steps": 564
+        },
+        {
+          "epoch": 3,
+          "fit_macro_f1": 0.5369979877821648,
+          "train_seconds": 232.53083395800058,
+          "eval_seconds": 6.9687382090005485,
+          "steps": 564
+        },
+        {
+          "epoch": 4,
+          "fit_macro_f1": 0.5322766516070127,
+          "train_seconds": 228.94406629200057,
+          "eval_seconds": 6.658297625000159,
+          "steps": 564
+        },
+        {
+          "epoch": 5,
+          "fit_macro_f1": 0.5478330383568485,
+          "train_seconds": 236.6462645420006,
+          "eval_seconds": 6.847603291999803,
+          "steps": 564
+        }
+      ]
+    }
+  },
+  "training-6": {
+    "epochs": 6,
+    "device": "mps",
+    "seed": 17,
+    "learning_rate": 1e-06,
+    "weight_decay": 1e-06,
+    "batch": 8,
+    "micro": 8,
+    "max_length": 128,
+    "runs": {
+      "EN": [
+        {
+          "epoch": 1,
+          "fit_macro_f1": 0.3576153498500349,
+          "seconds": 46.25367795800048
+        },
+        {
+          "epoch": 2,
+          "fit_macro_f1": 0.5356545973286061,
+          "seconds": 42.819993458999306
+        },
+        {
+          "epoch": 3,
+          "fit_macro_f1": 0.5484779050736498,
+          "seconds": 43.0725365419994
+        },
+        {
+          "epoch": 4,
+          "fit_macro_f1": 0.5510218316244682,
+          "seconds": 46.94369050000023
+        },
+        {
+          "epoch": 5,
+          "fit_macro_f1": 0.5509456588328837,
+          "seconds": 44.34980999999971
+        },
+        {
+          "epoch": 6,
+          "fit_macro_f1": 0.5689822121579481,
+          "seconds": 44.19034708300023
+        }
+      ],
+      "ES": [
+        {
+          "epoch": 1,
+          "fit_macro_f1": 0.6356052132493626,
+          "seconds": 95.19606608399954
+        },
+        {
+          "epoch": 2,
+          "fit_macro_f1": 0.6471556350626119,
+          "seconds": 91.95394987500003
+        },
+        {
+          "epoch": 3,
+          "fit_macro_f1": 0.6456772872304315,
+          "seconds": 92.24612183299996
+        },
+        {
+          "epoch": 4,
+          "fit_macro_f1": 0.6495599811815751,
+          "seconds": 94.07930454199959
+        },
+        {
+          "epoch": 5,
+          "fit_macro_f1": 0.6406607180700109,
+          "seconds": 92.82514941699901
+        },
+        {
+          "epoch": 6,
+          "fit_macro_f1": 0.6414304355190442,
+          "seconds": 92.62670054199953
+        }
+      ],
+      "PT": [
+        {
+          "epoch": 1,
+          "fit_macro_f1": 0.2905110230620746,
+          "seconds": 82.24230408299991
+        },
+        {
+          "epoch": 2,
+          "fit_macro_f1": 0.47381976501930834,
+          "seconds": 84.2859426670002
+        },
+        {
+          "epoch": 3,
+          "fit_macro_f1": 0.477502268513039,
+          "seconds": 78.59652162499879
+        },
+        {
+          "epoch": 4,
+          "fit_macro_f1": 0.4707590399709632,
+          "seconds": 79.03814262500055
+        },
+        {
+          "epoch": 5,
+          "fit_macro_f1": 0.46801376396172917,
+          "seconds": 79.24935920799908
+        },
+        {
+          "epoch": 6,
+          "fit_macro_f1": 0.4715756527468907,
+          "seconds": 83.10061529099949
+        }
+      ]
+    },
+    "snapshots": {
+      "router": [
+        "papluca/xlm-roberta-base-language-detection",
+        "9865598389ca9d95637462f743f683b51d75b87b"
+      ],
+      "EN": [
+        "google-bert/bert-base-uncased",
+        "86b5e0934494bd15c9632b12f734a8a67f723594"
+      ],
+      "ES": [
+        "bertin-project/bertin-roberta-base-spanish",
+        "72b7e584ff8552880b39045a8bb80d86dcc27672"
+      ],
+      "PT": [
+        "neuralmind/bert-base-portuguese-cased",
+        "94d69c95f98f7d5b2a8700c420230ae10def0baa"
+      ]
+    }
+  }
+}

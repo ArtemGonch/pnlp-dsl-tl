@@ -1,0 +1,275 @@
+{
+  "name": "expert-resume/probabilities/lexical/0.3",
+  "recipe": {
+    "anchor": "expert-resume",
+    "sources": [
+      "lexical-certainty"
+    ],
+    "weight": 0.3,
+    "mode": "offsets",
+    "regularization": 0.005,
+    "offsets": [
+      [
+        1.25,
+        0.25,
+        0.0
+      ],
+      [
+        0.5,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        -0.25,
+        0.0
+      ]
+    ]
+  },
+  "dev": {
+    "oof_f1": 0.6195472106723107,
+    "fit_to_select_f1": 0.6207240986487579,
+    "per_fold_f1": [
+      0.5952002189149473,
+      0.6735016935927173,
+      0.614259972071862,
+      0.601520533049977,
+      0.6043997732624592
+    ],
+    "per_class_oof_f1": [
+      0.4563758389261745,
+      0.8034934497816594,
+      0.8460236886632826,
+      0.5176470588235295,
+      0.6029723991507431,
+      0.7530266343825666,
+      0.27388535031847133,
+      0.8282476024411508,
+      0.4942528735632184
+    ],
+    "delta_to_same_anchor_raw": 0.05566348580975233,
+    "delta_to_v1": 0.021826433985603355
+  },
+  "baseline_dev": {
+    "NB": {
+      "pooled_f1": 0.37824329085934916,
+      "select_f1": 0.379638571860377,
+      "per_class_f1": [
+        0.0,
+        0.4236111111111111,
+        0.7194244604316546,
+        0.3232758620689655,
+        0.34375,
+        0.6811715481171549,
+        0.0,
+        0.7529566360052562,
+        0.16
+      ]
+    },
+    "B0": {
+      "pooled_f1": 0.4531961934288911,
+      "select_f1": 0.4563482757388402,
+      "per_class_f1": [
+        0.0,
+        0.7188940092165899,
+        0.777292576419214,
+        0.3767605633802817,
+        0.4030612244897959,
+        0.6823992133726647,
+        0.0,
+        0.7720994475138122,
+        0.3482587064676617
+      ]
+    },
+    "H1": {
+      "pooled_f1": 0.4340887261787191,
+      "select_f1": 0.43974402699795023,
+      "per_class_f1": [
+        0.0,
+        0.6906474820143885,
+        0.7670454545454546,
+        0.39015151515151514,
+        0.4,
+        0.6862385321100918,
+        0.0,
+        0.7569721115537849,
+        0.21574344023323616
+      ]
+    },
+    "H2": {
+      "pooled_f1": 0.4993612565052564,
+      "select_f1": 0.5005499116975061,
+      "per_class_f1": [
+        0.07317073170731707,
+        0.7461368653421634,
+        0.8006042296072508,
+        0.3902439024390244,
+        0.5267665952890792,
+        0.7129135538954109,
+        0.0,
+        0.7804154302670623,
+        0.464
+      ]
+    },
+    "B1": {
+      "pooled_f1": 0.5426445293161878,
+      "select_f1": 0.5372923846306829,
+      "per_class_f1": [
+        0.22950819672131148,
+        0.77079107505071,
+        0.8088737201365188,
+        0.4864,
+        0.504950495049505,
+        0.7159450897571278,
+        0.0,
+        0.7896924355777224,
+        0.577639751552795
+      ]
+    },
+    "H1m": {
+      "pooled_f1": 0.5469017882762424,
+      "select_f1": 0.5457566591417745,
+      "per_class_f1": [
+        0.3615819209039548,
+        0.7610993657505285,
+        0.7773722627737226,
+        0.5151515151515151,
+        0.42528735632183906,
+        0.6880530973451328,
+        0.09326424870466321,
+        0.7693617021276595,
+        0.5309446254071661
+      ]
+    },
+    "B2-6": {
+      "pooled_f1": 0.563302709839805,
+      "select_f1": 0.5613424655478495,
+      "per_class_f1": [
+        0.02564102564102564,
+        0.8191268191268192,
+        0.8419405320813772,
+        0.504258943781942,
+        0.6374045801526718,
+        0.7829099307159353,
+        0.0,
+        0.8321799307958477,
+        0.6262626262626263
+      ]
+    },
+    "expert-resume": {
+      "pooled_f1": 0.5638837248625583,
+      "select_f1": 0.570489170626335,
+      "per_class_f1": [
+        0.047058823529411764,
+        0.8032786885245902,
+        0.8416,
+        0.504258943781942,
+        0.6374045801526718,
+        0.7829099307159353,
+        0.0,
+        0.8321799307958477,
+        0.6262626262626263
+      ]
+    },
+    "deberta-71": {
+      "pooled_f1": 0.5256476540125866,
+      "select_f1": 0.5169731005431787,
+      "per_class_f1": [
+        0.24793388429752067,
+        0.7605042016806722,
+        0.79,
+        0.5149359886201992,
+        0.4054794520547945,
+        0.6939226519337016,
+        0.0,
+        0.7676767676767676,
+        0.5503759398496241
+      ]
+    },
+    "lexical-certainty": {
+      "pooled_f1": 0.46730766514703365,
+      "select_f1": 0.47495312766307773,
+      "per_class_f1": [
+        0.05063291139240506,
+        0.7428571428571429,
+        0.7908309455587392,
+        0.4578313253012048,
+        0.46321525885558584,
+        0.7165048543689321,
+        0.0,
+        0.7571523619427811,
+        0.22674418604651161
+      ]
+    },
+    "v1_control": {
+      "pooled_f1": 0.5977207766867073,
+      "select_f1": 0.6129389952684554,
+      "per_class_f1": [
+        0.3697478991596639,
+        0.8227571115973742,
+        0.8520900321543409,
+        0.5493975903614458,
+        0.5154639175257731,
+        0.6982872200263505,
+        0.1574074074074074,
+        0.8327526132404182,
+        0.5815831987075929
+      ]
+    }
+  },
+  "test_order_sha256": "8e5c811aa41419e8f2b3aa23e55075caf2f303cc0c452362c412433dcb924d5b",
+  "hashes": {
+    "data.py": "c385c763d26de11d952936ed81bb61e4c1754b123a720c08a6f8760e7d45f13b",
+    "experiment.py": "d5473ad694a5aad2599dd9b3266eaec46ae318ccd6fe318058d0506931463d66",
+    "models.py": "aee261415e41392bb24b9f533aad8eab2c35cdad2d7180cf21faa039f779f73a",
+    "evaluate.py": "c1f87eb866dd7d63ff23f31bcf0afa0b74cf247eac1b9d509403c47585c61b20",
+    "round2/dev.py": "c5c4624793a90a03107df8ec9ea6bf208e5567ce24e856a83110cff2d9b20743",
+    "round2/evaluation.py": "39f3e97426ce24e80a29d71ccd6bb2cfd67cb396fec13ee75e2b0f7360e54346",
+    "round2/resume_experts.py": "282c8da6db5c1ea9871673b3c2666c9a497b951d7b435d5398204fad2d2eb200",
+    "round2/mdeberta.py": "397a841a33a1d1c9c099252155d1ab25cc2a19e99ce05740e90cc67bf236413c",
+    "round2/PROTOCOL.md": "fe2a3cda8d6ae6cc14dfefdbf2255ecd8de9d711d5e0cbe80b4ca8a326614a55",
+    "round2/lexical.py": "c1e49f508e259c6664b049f6d8896971694d526180b3f113c3c1194568caa09c",
+    "experts.py": "4b211ae6023a72c02cec98edfa7dcd48cf0cb30653bc79faf4f30f02d92f554c",
+    "neural.py": "cfff068cec975a7de8f09b3ccffed787a784392d45c4868ae1ac47086ae6fc23",
+    "work/linear.joblib": "cb83592a5db1fb9eeaeabc74d102fde60c1e6e0d2dd1f5e95e6acd03f7dc1545",
+    "results/freeze.json": "3275cc2027a9edc6c575e87c536366e152574e5431bd1aa411c31b49472e29ab",
+    "work/experts-6.npz": "f655e8576629c587543dd822a8369f2685b8e524bc6ac7f661f25487ac632957",
+    "work/experts-6.json": "616af6adea18c793d2239e73fab12ae14ed453cbbae9a3207154d4f393aceea1",
+    "work/round2/dev-expert-resume.npz": "41f4c440e4d15d38480b75509bfc1e9336d9d28b910c9aa2199f1449e15a0a4c",
+    "work/round2/dev-expert-resume.json": "d75fc731ffe4b5f75379d0b13f3d4c7842449bf97570115db6237e2371d09be5",
+    "work/router/model.safetensors": "a835d6e8ed50ef6b3c180db87446a83ee5ac437e981c932c8e1e239aacbe08b7",
+    "work/router/tokenizer_config.json": "0606f1a769dcea369f11010642c030cbd0a0a545ac21b11f2f86e9ae975dac3f",
+    "work/router/special_tokens_map.json": "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d",
+    "work/router/config.json": "c853c935230721240f2fc06acb72fb086cecea3cec99b62d843ac4678b7daba9",
+    "work/router/tokenizer.json": "2a0d7366dd7780ea36cc42431dd74cd79289b783ab01acd33013fcc96865a8e9",
+    "work/EN/model.safetensors": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
+    "work/EN/tokenizer_config.json": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
+    "work/EN/config.json": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20",
+    "work/EN/tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+    "work/EN/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "work/ES/model.safetensors": "60854158e9519e9a317cc15723d129883d6e5fb25cf13b60303ff9d9fb4bf4f4",
+    "work/ES/tokenizer_config.json": "5858b6206220ad77f7e7075a4f4e56ad3fe47f6f17fc7d4126432735a4680f12",
+    "work/ES/special_tokens_map.json": "c611b1f7d416eb001ee4f293d903ea8c88e703463f1d403f1866a0352743fd00",
+    "work/ES/config.json": "e97486c5f7dcd47c137eef06b06efb315c8defbe0049406937769226bb6752d3",
+    "work/ES/tokenizer.json": "6aeb1e2e8f346dd0970c80f914794b3c3d799f120c4d44f1536c351aceadecc4",
+    "work/PT/added_tokens.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "work/PT/tokenizer_config.json": "5abeb5276424d64097abc25b16c149da7c0fdf0594253c34fd899321db4913ea",
+    "work/PT/special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+    "work/PT/config.json": "5d8e34a2272a548e9c346133253ac20453b0d1ad8d3190d6ba89252c7c544357",
+    "work/PT/vocab.txt": "69c28584c67a0e5018f85ca734aa272cc38e26b5dd0d33fffa28059299f21707",
+    "work/PT/pytorch_model.bin": "cb1693767adef60abf23d9fde3996f0c1e6310afad103a2db94ad44854568955",
+    "work/round2/resumed/EN.json": "b9729cbfd2f52946d40d9c811fca8c78f5bc6a4d6e0445bf3f3cce4b24052eea",
+    "work/round2/resumed/EN.pt": "51d51b00b8f5b6b6d073990af954e48d0410022abc56ac1726a13d42cc27b8ce",
+    "work/round2/resumed/ES.json": "0abf2a9cb839138f31dfee633f7a08f45cb4e4939370cfc81d85cec931d54e80",
+    "work/experts-bundle/ES-best6.pt": "0d184fc9ba41b9979f14c8e8034e62f6bc263a3124bbeb15717754d482c123b1",
+    "work/round2/resumed/PT.json": "4f7d03f84750949037d83de17e0467da0c8e00010d277aab7be925bd38288d09",
+    "work/experts-bundle/PT-best6.pt": "16fe8dce91afc3ec1a5ee640c686622c3a3e18eed5506493e008511a0947b07d",
+    "work/round2/lexical-certainty.joblib": "dce4ea4ee66528d70f20fe5fa19c36074503e6b3c0190b74f26ce84e9e700c11",
+    "work/round2/lexical-certainty.json": "2b02534043f5efab00a887e4e27dad8b9c344a7a1a3a8d7672ee753b964f5a3a",
+    "work/round2/dev-lexical-certainty.npz": "a41e48c972836ddadf88605c0024e8045c3bc3a2fc844193bf4e145a9de1f7bc"
+  },
+  "previous_known_test": {
+    "control": 0.5700973050790902,
+    "own": 0.5697945754910761
+  }
+}

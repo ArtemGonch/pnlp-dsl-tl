@@ -1,0 +1,10 @@
+{
+  "selection_sha256": "3727801ad5a07b20ffa471480d13143e45d1b18622693e4e29842217f1850e99",
+  "predictions_sha256": "0d2b0e545692aeab894df9c9869ad240456d265c507e836c4ff0c490e834ee9c",
+  "metrics_sha256": "f13e882b4b4ad249a4c8fe11755e6d4632bacad0e01612ab97c9b05a086ca4c8",
+  "verdict": "APPROVED",
+  "reviewer": "GPT-6.2 Astra Max",
+  "verified_at": "2026-12-11T11:42:50.759805+00:00",
+  "evidence": "Independent integer confusion matrix and exact fractions; macro-F1 0.5983307657219734; 1290 ordered rows and labels; 48 hashes; independent paired 10000-replicate bootstrap; published Open Track 1 score verified in Table 7.",
+  "scope": "Local retrospective numerical comparison, no external submission."
+}

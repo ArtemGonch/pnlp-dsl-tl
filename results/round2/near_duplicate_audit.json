@@ -1,0 +1,141 @@
+{
+  "method": "NFKC and casefold with non-word runs replaced by spaces; set-based character 5-grams. Containment checks texts at least 20 normalized characters in length with length ratio up to 2.",
+  "predeclared_flags": {
+    "jaccard": 0.65,
+    "containment": 0.9
+  },
+  "frozen_predictions_sha256": "0d2b0e545692aeab894df9c9869ad240456d265c507e836c4ff0c490e834ee9c",
+  "positive_control_on_prefilter_overlap": {
+    "raw_training_unique_texts": 9023,
+    "known_exact_matches": 1,
+    "detected": 1
+  },
+  "cross_split": {
+    "test_to_train": {
+      "query_rows": 1290,
+      "reference_rows": 9024,
+      "counts_at_jaccard_thresholds": {
+        "0.65": 0,
+        "0.75": 0,
+        "0.9": 0
+      },
+      "maximum_jaccard": 0.6111111111111112,
+      "count_at_containment_threshold": 0,
+      "maximum_containment": 0.7674418604651163,
+      "flagged_pairs": []
+    },
+    "test_to_dev": {
+      "query_rows": 1290,
+      "reference_rows": 2579,
+      "counts_at_jaccard_thresholds": {
+        "0.65": 0,
+        "0.75": 0,
+        "0.9": 0
+      },
+      "maximum_jaccard": 0.16585365853658537,
+      "count_at_containment_threshold": 0,
+      "maximum_containment": 0.3177570093457944,
+      "flagged_pairs": []
+    },
+    "dev_to_train": {
+      "query_rows": 2579,
+      "reference_rows": 9024,
+      "counts_at_jaccard_thresholds": {
+        "0.65": 1,
+        "0.75": 1,
+        "0.9": 0
+      },
+      "maximum_jaccard": 0.8484848484848485,
+      "count_at_containment_threshold": 1,
+      "maximum_containment": 1.0,
+      "flagged_pairs": [
+        {
+          "row_index_0_based": 2010,
+          "row_sha256": "98037a9372fcf332c013528c43269d8ec7af63d0c7ec95fe69c90dc9ee9a12e9",
+          "jaccard": 0.8484848484848485,
+          "jaccard_neighbor_sha256": "30056aa638399bb19d3d5536b69d44d1ccb0e269cd7f565c22f3feaad4f4410f",
+          "containment": 1.0,
+          "containment_neighbor_sha256": "30056aa638399bb19d3d5536b69d44d1ccb0e269cd7f565c22f3feaad4f4410f"
+        }
+      ]
+    },
+    "d_select_to_d_fit": {
+      "query_rows": 1289,
+      "reference_rows": 1290,
+      "counts_at_jaccard_thresholds": {
+        "0.65": 0,
+        "0.75": 0,
+        "0.9": 0
+      },
+      "maximum_jaccard": 0.16876574307304787,
+      "count_at_containment_threshold": 0,
+      "maximum_containment": 0.3137254901960784,
+      "flagged_pairs": []
+    }
+  },
+  "secondary_sensitivity": {
+    "all_rows": {
+      "rows": 1290,
+      "class_counts": {
+        "EN": 30,
+        "EN-GB": 114,
+        "EN-US": 156,
+        "ES": 156,
+        "ES-AR": 133,
+        "ES-ES": 206,
+        "PT": 59,
+        "PT-BR": 299,
+        "PT-PT": 137
+      },
+      "finalist_macro_f1": 0.5983307657219734,
+      "control_macro_f1": 0.5700973050790902,
+      "difference": 0.028233460642883235,
+      "paired_ci95": [
+        0.007519340232023425,
+        0.0502807819493264
+      ]
+    },
+    "exclude_flagged_train": {
+      "rows": 1290,
+      "class_counts": {
+        "EN": 30,
+        "EN-GB": 114,
+        "EN-US": 156,
+        "ES": 156,
+        "ES-AR": 133,
+        "ES-ES": 206,
+        "PT": 59,
+        "PT-BR": 299,
+        "PT-PT": 137
+      },
+      "finalist_macro_f1": 0.5983307657219734,
+      "control_macro_f1": 0.5700973050790902,
+      "difference": 0.028233460642883235,
+      "paired_ci95": [
+        0.007519340232023425,
+        0.0502807819493264
+      ]
+    },
+    "exclude_flagged_train_or_dev": {
+      "rows": 1290,
+      "class_counts": {
+        "EN": 30,
+        "EN-GB": 114,
+        "EN-US": 156,
+        "ES": 156,
+        "ES-AR": 133,
+        "ES-ES": 206,
+        "PT": 59,
+        "PT-BR": 299,
+        "PT-PT": 137
+      },
+      "finalist_macro_f1": 0.5983307657219734,
+      "control_macro_f1": 0.5700973050790902,
+      "difference": 0.028233460642883235,
+      "paired_ci95": [
+        0.007519340232023425,
+        0.0502807819493264
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "selection_sha256": "3727801ad5a07b20ffa471480d13143e45d1b18622693e4e29842217f1850e99",
+  "rows": 2579,
+  "matched_labels": 2579,
+  "max_abs_delta": {
+    "B2-6": 0.0,
+    "expert-resume": 0.0,
+    "lexical-certainty": 0.0
+  },
+  "device": "mps"
+}

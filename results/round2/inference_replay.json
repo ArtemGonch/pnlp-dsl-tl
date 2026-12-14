@@ -1,0 +1,70 @@
+{
+  "checked_at": "2026-12-14T14:54:09+03:00",
+  "selection_sha256": "3727801ad5a07b20ffa471480d13143e45d1b18622693e4e29842217f1850e99",
+  "inference_source_sha256": "52d5c43fa5751dd05c69c150ff473e217cfa470889d80140b5a94e90ae139f9f",
+  "verified_work_files": [
+    "work/EN/config.json",
+    "work/EN/model.safetensors",
+    "work/EN/tokenizer.json",
+    "work/EN/tokenizer_config.json",
+    "work/EN/vocab.txt",
+    "work/ES/config.json",
+    "work/ES/model.safetensors",
+    "work/ES/special_tokens_map.json",
+    "work/ES/tokenizer.json",
+    "work/ES/tokenizer_config.json",
+    "work/PT/added_tokens.json",
+    "work/PT/config.json",
+    "work/PT/pytorch_model.bin",
+    "work/PT/special_tokens_map.json",
+    "work/PT/tokenizer_config.json",
+    "work/PT/vocab.txt",
+    "work/experts-bundle/ES-best6.pt",
+    "work/experts-bundle/PT-best6.pt",
+    "work/round2/lexical-certainty.joblib",
+    "work/round2/resumed/EN.json",
+    "work/round2/resumed/EN.pt",
+    "work/round2/resumed/ES.json",
+    "work/round2/resumed/PT.json",
+    "work/router/config.json",
+    "work/router/model.safetensors",
+    "work/router/special_tokens_map.json",
+    "work/router/tokenizer.json",
+    "work/router/tokenizer_config.json"
+  ],
+  "runtime_work_bytes": 3888538042,
+  "runtime_work_files": 28,
+  "corpus_and_dev_caches_absent_from_runtime": true,
+  "runtime_results_files": [
+    "selection.json",
+    "pretest_review.json"
+  ],
+  "device": "NVIDIA H100 80GB HBM3",
+  "torch": "2.8.0+cu128",
+  "transformers": "5.27.0",
+  "frozen_dev_replay": {
+    "fit": {
+      "rows": 1290,
+      "matched_labels": 1290,
+      "max_abs_probability_delta": 2.9799111993522587e-06,
+      "order_sha256": "d684cd65c253a3a7cd2c0fe05b0a296b563b76a19c8f86c36ac669e49eb4d551"
+    },
+    "select": {
+      "rows": 1289,
+      "matched_labels": 1289,
+      "max_abs_probability_delta": 3.7239881940376307e-06,
+      "order_sha256": "c93759c84d03e832b447e2bf33afc080678ba034be9c4de03d62112f79fff707"
+    }
+  },
+  "single_cpu_result": {
+    "line": 1,
+    "label": "EN-GB"
+  },
+  "clean_errors_verified": [
+    "empty line",
+    "extra model file",
+    "missing input",
+    "damaged lexical artifact"
+  ],
+  "archive_test_scored": false
+}

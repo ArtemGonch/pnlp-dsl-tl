@@ -1,0 +1,2792 @@
+{
+  "recipes": {
+    "B2-6/probabilities/anchor/0": {
+      "anchor": "B2-6",
+      "sources": [],
+      "weight": 0,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/legacy/0.15": {
+      "anchor": "B2-6",
+      "sources": [
+        "B1",
+        "H1m"
+      ],
+      "weight": 0.15,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/legacy/0.3": {
+      "anchor": "B2-6",
+      "sources": [
+        "B1",
+        "H1m"
+      ],
+      "weight": 0.3,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/legacy/0.5": {
+      "anchor": "B2-6",
+      "sources": [
+        "B1",
+        "H1m"
+      ],
+      "weight": 0.5,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/modern/0.15": {
+      "anchor": "B2-6",
+      "sources": [
+        "deberta-71"
+      ],
+      "weight": 0.15,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/modern/0.3": {
+      "anchor": "B2-6",
+      "sources": [
+        "deberta-71"
+      ],
+      "weight": 0.3,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/modern/0.5": {
+      "anchor": "B2-6",
+      "sources": [
+        "deberta-71"
+      ],
+      "weight": 0.5,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/modern/0.75": {
+      "anchor": "B2-6",
+      "sources": [
+        "deberta-71"
+      ],
+      "weight": 0.75,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/modern/1": {
+      "anchor": "B2-6",
+      "sources": [
+        "deberta-71"
+      ],
+      "weight": 1,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/neural/0.15": {
+      "anchor": "B2-6",
+      "sources": [
+        "B1",
+        "H1m",
+        "deberta-71"
+      ],
+      "weight": 0.15,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/neural/0.3": {
+      "anchor": "B2-6",
+      "sources": [
+        "B1",
+        "H1m",
+        "deberta-71"
+      ],
+      "weight": 0.3,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/neural/0.5": {
+      "anchor": "B2-6",
+      "sources": [
+        "B1",
+        "H1m",
+        "deberta-71"
+      ],
+      "weight": 0.5,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities-by-language/neural": {
+      "anchor": "B2-6",
+      "sources": [
+        "B1",
+        "H1m",
+        "deberta-71"
+      ],
+      "mode": "language_mix",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/lexical/0.15": {
+      "anchor": "B2-6",
+      "sources": [
+        "lexical-certainty"
+      ],
+      "weight": 0.15,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/lexical/0.3": {
+      "anchor": "B2-6",
+      "sources": [
+        "lexical-certainty"
+      ],
+      "weight": 0.3,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/lexical/0.5": {
+      "anchor": "B2-6",
+      "sources": [
+        "lexical-certainty"
+      ],
+      "weight": 0.5,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities-by-language/lexical": {
+      "anchor": "B2-6",
+      "sources": [
+        "lexical-certainty"
+      ],
+      "mode": "language_mix",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/lexical-legacy/0.15": {
+      "anchor": "B2-6",
+      "sources": [
+        "lexical-certainty",
+        "B1",
+        "H1m"
+      ],
+      "weight": 0.15,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/lexical-legacy/0.3": {
+      "anchor": "B2-6",
+      "sources": [
+        "lexical-certainty",
+        "B1",
+        "H1m"
+      ],
+      "weight": 0.3,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/lexical-legacy/0.5": {
+      "anchor": "B2-6",
+      "sources": [
+        "lexical-certainty",
+        "B1",
+        "H1m"
+      ],
+      "weight": 0.5,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities-by-language/lexical-legacy": {
+      "anchor": "B2-6",
+      "sources": [
+        "lexical-certainty",
+        "B1",
+        "H1m"
+      ],
+      "mode": "language_mix",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/lexical-modern/0.15": {
+      "anchor": "B2-6",
+      "sources": [
+        "lexical-certainty",
+        "deberta-71"
+      ],
+      "weight": 0.15,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/lexical-modern/0.3": {
+      "anchor": "B2-6",
+      "sources": [
+        "lexical-certainty",
+        "deberta-71"
+      ],
+      "weight": 0.3,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/lexical-modern/0.5": {
+      "anchor": "B2-6",
+      "sources": [
+        "lexical-certainty",
+        "deberta-71"
+      ],
+      "weight": 0.5,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities-by-language/lexical-modern": {
+      "anchor": "B2-6",
+      "sources": [
+        "lexical-certainty",
+        "deberta-71"
+      ],
+      "mode": "language_mix",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/experts/0.15": {
+      "anchor": "B2-6",
+      "sources": [
+        "expert-resume"
+      ],
+      "weight": 0.15,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/experts/0.3": {
+      "anchor": "B2-6",
+      "sources": [
+        "expert-resume"
+      ],
+      "weight": 0.3,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/experts/0.5": {
+      "anchor": "B2-6",
+      "sources": [
+        "expert-resume"
+      ],
+      "weight": 0.5,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/combined/0.15": {
+      "anchor": "B2-6",
+      "sources": [
+        "expert-resume",
+        "deberta-71"
+      ],
+      "weight": 0.15,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/combined/0.3": {
+      "anchor": "B2-6",
+      "sources": [
+        "expert-resume",
+        "deberta-71"
+      ],
+      "weight": 0.3,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities/combined/0.5": {
+      "anchor": "B2-6",
+      "sources": [
+        "expert-resume",
+        "deberta-71"
+      ],
+      "weight": 0.5,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "B2-6/probabilities-by-language/combined": {
+      "anchor": "B2-6",
+      "sources": [
+        "expert-resume",
+        "deberta-71"
+      ],
+      "mode": "language_mix",
+      "regularization": 0.005
+    },
+    "B2-6/stack/neural/0.03": {
+      "anchor": "B2-6",
+      "sources": [
+        "B2-6",
+        "B1",
+        "H1m",
+        "deberta-71"
+      ],
+      "c": 0.03,
+      "mode": "stack"
+    },
+    "B2-6/stack/neural/0.3": {
+      "anchor": "B2-6",
+      "sources": [
+        "B2-6",
+        "B1",
+        "H1m",
+        "deberta-71"
+      ],
+      "c": 0.3,
+      "mode": "stack"
+    },
+    "B2-6/stack/all/0.03": {
+      "anchor": "B2-6",
+      "sources": [
+        "B2-6",
+        "B0",
+        "B1",
+        "H1",
+        "H1m",
+        "H2",
+        "NB",
+        "deberta-71",
+        "expert-resume",
+        "lexical-certainty"
+      ],
+      "c": 0.03,
+      "mode": "stack"
+    },
+    "B2-6/stack/all/0.3": {
+      "anchor": "B2-6",
+      "sources": [
+        "B2-6",
+        "B0",
+        "B1",
+        "H1",
+        "H1m",
+        "H2",
+        "NB",
+        "deberta-71",
+        "expert-resume",
+        "lexical-certainty"
+      ],
+      "c": 0.3,
+      "mode": "stack"
+    },
+    "B2-6/common-gate/2": {
+      "anchor": "B2-6",
+      "sources": [
+        "B2-6",
+        "B1",
+        "H1m",
+        "deberta-71"
+      ],
+      "mode": "common_gate",
+      "languages": [
+        2
+      ],
+      "c": 0.1,
+      "regularization": 0.005
+    },
+    "B2-6/common-gate/0-1-2": {
+      "anchor": "B2-6",
+      "sources": [
+        "B2-6",
+        "B1",
+        "H1m",
+        "deberta-71"
+      ],
+      "mode": "common_gate",
+      "languages": [
+        0,
+        1,
+        2
+      ],
+      "c": 0.1,
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/anchor/0": {
+      "anchor": "expert-resume",
+      "sources": [],
+      "weight": 0,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/legacy/0.15": {
+      "anchor": "expert-resume",
+      "sources": [
+        "B1",
+        "H1m"
+      ],
+      "weight": 0.15,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/legacy/0.3": {
+      "anchor": "expert-resume",
+      "sources": [
+        "B1",
+        "H1m"
+      ],
+      "weight": 0.3,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/legacy/0.5": {
+      "anchor": "expert-resume",
+      "sources": [
+        "B1",
+        "H1m"
+      ],
+      "weight": 0.5,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/modern/0.15": {
+      "anchor": "expert-resume",
+      "sources": [
+        "deberta-71"
+      ],
+      "weight": 0.15,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/modern/0.3": {
+      "anchor": "expert-resume",
+      "sources": [
+        "deberta-71"
+      ],
+      "weight": 0.3,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/modern/0.5": {
+      "anchor": "expert-resume",
+      "sources": [
+        "deberta-71"
+      ],
+      "weight": 0.5,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/modern/0.75": {
+      "anchor": "expert-resume",
+      "sources": [
+        "deberta-71"
+      ],
+      "weight": 0.75,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/modern/1": {
+      "anchor": "expert-resume",
+      "sources": [
+        "deberta-71"
+      ],
+      "weight": 1,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/neural/0.15": {
+      "anchor": "expert-resume",
+      "sources": [
+        "B1",
+        "H1m",
+        "deberta-71"
+      ],
+      "weight": 0.15,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/neural/0.3": {
+      "anchor": "expert-resume",
+      "sources": [
+        "B1",
+        "H1m",
+        "deberta-71"
+      ],
+      "weight": 0.3,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/neural/0.5": {
+      "anchor": "expert-resume",
+      "sources": [
+        "B1",
+        "H1m",
+        "deberta-71"
+      ],
+      "weight": 0.5,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities-by-language/neural": {
+      "anchor": "expert-resume",
+      "sources": [
+        "B1",
+        "H1m",
+        "deberta-71"
+      ],
+      "mode": "language_mix",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/lexical/0.15": {
+      "anchor": "expert-resume",
+      "sources": [
+        "lexical-certainty"
+      ],
+      "weight": 0.15,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/lexical/0.3": {
+      "anchor": "expert-resume",
+      "sources": [
+        "lexical-certainty"
+      ],
+      "weight": 0.3,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/lexical/0.5": {
+      "anchor": "expert-resume",
+      "sources": [
+        "lexical-certainty"
+      ],
+      "weight": 0.5,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities-by-language/lexical": {
+      "anchor": "expert-resume",
+      "sources": [
+        "lexical-certainty"
+      ],
+      "mode": "language_mix",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/lexical-legacy/0.15": {
+      "anchor": "expert-resume",
+      "sources": [
+        "lexical-certainty",
+        "B1",
+        "H1m"
+      ],
+      "weight": 0.15,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/lexical-legacy/0.3": {
+      "anchor": "expert-resume",
+      "sources": [
+        "lexical-certainty",
+        "B1",
+        "H1m"
+      ],
+      "weight": 0.3,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/lexical-legacy/0.5": {
+      "anchor": "expert-resume",
+      "sources": [
+        "lexical-certainty",
+        "B1",
+        "H1m"
+      ],
+      "weight": 0.5,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities-by-language/lexical-legacy": {
+      "anchor": "expert-resume",
+      "sources": [
+        "lexical-certainty",
+        "B1",
+        "H1m"
+      ],
+      "mode": "language_mix",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/lexical-modern/0.15": {
+      "anchor": "expert-resume",
+      "sources": [
+        "lexical-certainty",
+        "deberta-71"
+      ],
+      "weight": 0.15,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/lexical-modern/0.3": {
+      "anchor": "expert-resume",
+      "sources": [
+        "lexical-certainty",
+        "deberta-71"
+      ],
+      "weight": 0.3,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/lexical-modern/0.5": {
+      "anchor": "expert-resume",
+      "sources": [
+        "lexical-certainty",
+        "deberta-71"
+      ],
+      "weight": 0.5,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities-by-language/lexical-modern": {
+      "anchor": "expert-resume",
+      "sources": [
+        "lexical-certainty",
+        "deberta-71"
+      ],
+      "mode": "language_mix",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/experts/0.15": {
+      "anchor": "expert-resume",
+      "sources": [
+        "B2-6"
+      ],
+      "weight": 0.15,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/experts/0.3": {
+      "anchor": "expert-resume",
+      "sources": [
+        "B2-6"
+      ],
+      "weight": 0.3,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/experts/0.5": {
+      "anchor": "expert-resume",
+      "sources": [
+        "B2-6"
+      ],
+      "weight": 0.5,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/combined/0.15": {
+      "anchor": "expert-resume",
+      "sources": [
+        "B2-6",
+        "deberta-71"
+      ],
+      "weight": 0.15,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/combined/0.3": {
+      "anchor": "expert-resume",
+      "sources": [
+        "B2-6",
+        "deberta-71"
+      ],
+      "weight": 0.3,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities/combined/0.5": {
+      "anchor": "expert-resume",
+      "sources": [
+        "B2-6",
+        "deberta-71"
+      ],
+      "weight": 0.5,
+      "mode": "offsets",
+      "regularization": 0.005
+    },
+    "expert-resume/probabilities-by-language/combined": {
+      "anchor": "expert-resume",
+      "sources": [
+        "B2-6",
+        "deberta-71"
+      ],
+      "mode": "language_mix",
+      "regularization": 0.005
+    },
+    "expert-resume/stack/neural/0.03": {
+      "anchor": "expert-resume",
+      "sources": [
+        "expert-resume",
+        "B1",
+        "H1m",
+        "deberta-71"
+      ],
+      "c": 0.03,
+      "mode": "stack"
+    },
+    "expert-resume/stack/neural/0.3": {
+      "anchor": "expert-resume",
+      "sources": [
+        "expert-resume",
+        "B1",
+        "H1m",
+        "deberta-71"
+      ],
+      "c": 0.3,
+      "mode": "stack"
+    },
+    "expert-resume/stack/all/0.03": {
+      "anchor": "expert-resume",
+      "sources": [
+        "expert-resume",
+        "B0",
+        "B1",
+        "B2-6",
+        "H1",
+        "H1m",
+        "H2",
+        "NB",
+        "deberta-71",
+        "lexical-certainty"
+      ],
+      "c": 0.03,
+      "mode": "stack"
+    },
+    "expert-resume/stack/all/0.3": {
+      "anchor": "expert-resume",
+      "sources": [
+        "expert-resume",
+        "B0",
+        "B1",
+        "B2-6",
+        "H1",
+        "H1m",
+        "H2",
+        "NB",
+        "deberta-71",
+        "lexical-certainty"
+      ],
+      "c": 0.3,
+      "mode": "stack"
+    },
+    "expert-resume/common-gate/2": {
+      "anchor": "expert-resume",
+      "sources": [
+        "expert-resume",
+        "B1",
+        "H1m",
+        "deberta-71"
+      ],
+      "mode": "common_gate",
+      "languages": [
+        2
+      ],
+      "c": 0.1,
+      "regularization": 0.005
+    },
+    "expert-resume/common-gate/0-1-2": {
+      "anchor": "expert-resume",
+      "sources": [
+        "expert-resume",
+        "B1",
+        "H1m",
+        "deberta-71"
+      ],
+      "mode": "common_gate",
+      "languages": [
+        0,
+        1,
+        2
+      ],
+      "c": 0.1,
+      "regularization": 0.005
+    }
+  },
+  "results": {
+    "B2-6/probabilities/anchor/0": {
+      "oof_f1": 0.6054175074166481,
+      "fit_to_select_f1": 0.6133910224611634,
+      "per_fold_f1": [
+        0.5562095553576332,
+        0.635405593845754,
+        0.6170301511806375,
+        0.5982345416185088,
+        0.6104375863249681
+      ],
+      "per_class_oof_f1": [
+        0.36363636363636365,
+        0.8209606986899564,
+        0.8465266558966075,
+        0.49924357034795763,
+        0.604,
+        0.7426470588235294,
+        0.1574074074074074,
+        0.8327526132404182,
+        0.5815831987075929
+      ],
+      "delta_to_same_anchor_raw": 0.04211479757684311,
+      "delta_to_v1": 0.007696730729940815
+    },
+    "B2-6/probabilities/legacy/0.15": {
+      "oof_f1": 0.5984861435138384,
+      "fit_to_select_f1": 0.598691777027732,
+      "per_fold_f1": [
+        0.5604201132581882,
+        0.6154178281025555,
+        0.6060161733387448,
+        0.5876489136361046,
+        0.6137038118269147
+      ],
+      "per_class_oof_f1": [
+        0.33587786259541985,
+        0.8112798264642083,
+        0.8316831683168316,
+        0.5147058823529411,
+        0.5907172995780591,
+        0.7484811664641555,
+        0.15319148936170213,
+        0.8280701754385965,
+        0.5723684210526315
+      ],
+      "delta_to_same_anchor_raw": 0.035183433674033426,
+      "delta_to_v1": 0.0007653668271311309
+    },
+    "B2-6/probabilities/legacy/0.3": {
+      "oof_f1": 0.6097607033439691,
+      "fit_to_select_f1": 0.6035881809859862,
+      "per_fold_f1": [
+        0.579095581842179,
+        0.6322253054554615,
+        0.5994672408202242,
+        0.5930792418023607,
+        0.6369125579366093
+      ],
+      "per_class_oof_f1": [
+        0.38333333333333336,
+        0.8195329087048833,
+        0.8434925864909391,
+        0.5308988764044944,
+        0.5779816513761468,
+        0.752714113389626,
+        0.20233463035019456,
+        0.8280701754385965,
+        0.5494880546075085
+      ],
+      "delta_to_same_anchor_raw": 0.04645799350416413,
+      "delta_to_v1": 0.012039926657261835
+    },
+    "B2-6/probabilities/legacy/0.5": {
+      "oof_f1": 0.594320258088649,
+      "fit_to_select_f1": 0.6019995548419579,
+      "per_fold_f1": [
+        0.5844180158232513,
+        0.6028747537998691,
+        0.5807393645493919,
+        0.5778924713627867,
+        0.6159840507598099
+      ],
+      "per_class_oof_f1": [
+        0.390625,
+        0.7983193277310925,
+        0.8451178451178452,
+        0.5088757396449705,
+        0.5835189309576837,
+        0.7394366197183099,
+        0.03389830508474576,
+        0.8317677198975235,
+        0.6173228346456693
+      ],
+      "delta_to_same_anchor_raw": 0.03101754824884395,
+      "delta_to_v1": -0.003400518598058344
+    },
+    "B2-6/probabilities/modern/0.15": {
+      "oof_f1": 0.6045532102132527,
+      "fit_to_select_f1": 0.6234635908449787,
+      "per_fold_f1": [
+        0.5835286095882677,
+        0.6377893569246498,
+        0.605709130345837,
+        0.5876245981666888,
+        0.6045862837191148
+      ],
+      "per_class_oof_f1": [
+        0.3779527559055118,
+        0.8138528138528138,
+        0.8472906403940886,
+        0.5105740181268882,
+        0.6178861788617886,
+        0.7484811664641555,
+        0.14096916299559473,
+        0.8209606986899564,
+        0.563011456628478
+      ],
+      "delta_to_same_anchor_raw": 0.041250500373447685,
+      "delta_to_v1": 0.0068324335265453895
+    },
+    "B2-6/probabilities/modern/0.3": {
+      "oof_f1": 0.6089485739570301,
+      "fit_to_select_f1": 0.6017285471210185,
+      "per_fold_f1": [
+        0.5839771576709426,
+        0.6535532118878081,
+        0.5992778196903727,
+        0.589974370307085,
+        0.6195993438472882
+      ],
+      "per_class_oof_f1": [
+        0.375,
+        0.8165938864628821,
+        0.8221476510067114,
+        0.515527950310559,
+        0.6336633663366337,
+        0.7632850241545893,
+        0.16733067729083664,
+        0.8259325044404974,
+        0.5610561056105611
+      ],
+      "delta_to_same_anchor_raw": 0.04564586411722504,
+      "delta_to_v1": 0.011227797270322748
+    },
+    "B2-6/probabilities/modern/0.5": {
+      "oof_f1": 0.5860597382812399,
+      "fit_to_select_f1": 0.60072643428096,
+      "per_fold_f1": [
+        0.5715171784607099,
+        0.5969417894379953,
+        0.5883717549624115,
+        0.5808345558246759,
+        0.5749174994029028
+      ],
+      "per_class_oof_f1": [
+        0.3129251700680272,
+        0.8018018018018018,
+        0.8204283360790774,
+        0.49293563579277866,
+        0.6040816326530613,
+        0.7482352941176471,
+        0.09142857142857143,
+        0.8069565217391305,
+        0.5957446808510638
+      ],
+      "delta_to_same_anchor_raw": 0.0227570284414349,
+      "delta_to_v1": -0.011661038405467394
+    },
+    "B2-6/probabilities/modern/0.75": {
+      "oof_f1": 0.5646622392327381,
+      "fit_to_select_f1": 0.5439212015911482,
+      "per_fold_f1": [
+        0.5548197683654824,
+        0.5702669932134252,
+        0.5491816146379395,
+        0.5641040776603613,
+        0.5759741790486808
+      ],
+      "per_class_oof_f1": [
+        0.36363636363636365,
+        0.7699316628701595,
+        0.7966942148760331,
+        0.45438898450946646,
+        0.5504950495049505,
+        0.7362514029180696,
+        0.049079754601226995,
+        0.7909698996655519,
+        0.5705128205128205
+      ],
+      "delta_to_same_anchor_raw": 0.0013595293929330454,
+      "delta_to_v1": -0.03305853745396925
+    },
+    "B2-6/probabilities/modern/1": {
+      "oof_f1": 0.5375058494508604,
+      "fit_to_select_f1": 0.5328392952414449,
+      "per_fold_f1": [
+        0.530474842116436,
+        0.5398783407674271,
+        0.5133434737218442,
+        0.5250324928838727,
+        0.5604109705429937
+      ],
+      "per_class_oof_f1": [
+        0.32298136645962733,
+        0.76,
+        0.7700170357751278,
+        0.4646153846153846,
+        0.42685851318944845,
+        0.6923076923076923,
+        0.11059907834101383,
+        0.7564216120460585,
+        0.533751962323391
+      ],
+      "delta_to_same_anchor_raw": -0.025796860388944576,
+      "delta_to_v1": -0.06021492723584687
+    },
+    "B2-6/probabilities/neural/0.15": {
+      "oof_f1": 0.5999805261789533,
+      "fit_to_select_f1": 0.6075869153498088,
+      "per_fold_f1": [
+        0.5763749386187579,
+        0.6254289716860515,
+        0.60397597970287,
+        0.5801193302306671,
+        0.6093220284914608
+      ],
+      "per_class_oof_f1": [
+        0.3561643835616438,
+        0.802660753880266,
+        0.8352745424292846,
+        0.5087719298245614,
+        0.5835095137420718,
+        0.7463414634146341,
+        0.1630901287553648,
+        0.8274647887323944,
+        0.5765472312703583
+      ],
+      "delta_to_same_anchor_raw": 0.03667781633914824,
+      "delta_to_v1": 0.002259749492245944
+    },
+    "B2-6/probabilities/neural/0.3": {
+      "oof_f1": 0.6025157042273199,
+      "fit_to_select_f1": 0.6014517104950976,
+      "per_fold_f1": [
+        0.5906349285746414,
+        0.6290305967981847,
+        0.5936585907814305,
+        0.572382911226552,
+        0.6263725362098654
+      ],
+      "per_class_oof_f1": [
+        0.3424657534246575,
+        0.7900677200902935,
+        0.8407224958949097,
+        0.49050632911392406,
+        0.6044624746450304,
+        0.7676056338028169,
+        0.19433198380566802,
+        0.829052258635961,
+        0.5634266886326195
+      ],
+      "delta_to_same_anchor_raw": 0.03921299438751491,
+      "delta_to_v1": 0.004794927540612615
+    },
+    "B2-6/probabilities/neural/0.5": {
+      "oof_f1": 0.5951262984172002,
+      "fit_to_select_f1": 0.5995514470838034,
+      "per_fold_f1": [
+        0.59038439212254,
+        0.6168607355482919,
+        0.581073613503627,
+        0.5877746152763067,
+        0.59444330313876
+      ],
+      "per_class_oof_f1": [
+        0.33093525179856115,
+        0.8051391862955032,
+        0.831081081081081,
+        0.5048231511254019,
+        0.6181818181818182,
+        0.7697674418604651,
+        0.11059907834101383,
+        0.8272340425531914,
+        0.5583756345177665
+      ],
+      "delta_to_same_anchor_raw": 0.0318235885773952,
+      "delta_to_v1": -0.0025944782695070945
+    },
+    "B2-6/probabilities-by-language/neural": {
+      "oof_f1": 0.5959636394469825,
+      "fit_to_select_f1": 0.6086952132639463,
+      "per_fold_f1": [
+        0.5537068759218516,
+        0.6222292605786235,
+        0.6082171264914423,
+        0.5875462397493313,
+        0.5976465862291244
+      ],
+      "per_class_oof_f1": [
+        0.3262411347517731,
+        0.8053097345132744,
+        0.8330578512396695,
+        0.49617151607963245,
+        0.6067864271457086,
+        0.7436208991494532,
+        0.14782608695652175,
+        0.8267370272647317,
+        0.577922077922078
+      ],
+      "delta_to_same_anchor_raw": 0.03266092960717748,
+      "delta_to_v1": -0.0017571372397248153
+    },
+    "B2-6/probabilities/lexical/0.15": {
+      "oof_f1": 0.6078388741447276,
+      "fit_to_select_f1": 0.6257240715389636,
+      "per_fold_f1": [
+        0.5535698663622786,
+        0.6435091519144884,
+        0.6206638110455739,
+        0.6015365623086022,
+        0.6088727527180533
+      ],
+      "per_class_oof_f1": [
+        0.3511450381679389,
+        0.8201754385964912,
+        0.8379705400981997,
+        0.5037481259370314,
+        0.5991735537190083,
+        0.7506053268765133,
+        0.21428571428571427,
+        0.8273444347063978,
+        0.5661016949152542
+      ],
+      "delta_to_same_anchor_raw": 0.044536164304922576,
+      "delta_to_v1": 0.010118097458020281
+    },
+    "B2-6/probabilities/lexical/0.3": {
+      "oof_f1": 0.6086051727552433,
+      "fit_to_select_f1": 0.6178786157384234,
+      "per_fold_f1": [
+        0.5697613404018802,
+        0.6494617116399538,
+        0.609886810321651,
+        0.6035707370515802,
+        0.6038390333512154
+      ],
+      "per_class_oof_f1": [
+        0.3698630136986301,
+        0.8008849557522124,
+        0.8366666666666667,
+        0.5176470588235295,
+        0.6029723991507431,
+        0.7530266343825666,
+        0.27388535031847133,
+        0.8282476024411508,
+        0.4942528735632184
+      ],
+      "delta_to_same_anchor_raw": 0.04530246291543827,
+      "delta_to_v1": 0.010884396068535973
+    },
+    "B2-6/probabilities/lexical/0.5": {
+      "oof_f1": 0.6067042938897946,
+      "fit_to_select_f1": 0.6176860139769801,
+      "per_fold_f1": [
+        0.5570374898862784,
+        0.6612279945935033,
+        0.6062020070325197,
+        0.596835252767744,
+        0.6023464666892075
+      ],
+      "per_class_oof_f1": [
+        0.35294117647058826,
+        0.8095238095238095,
+        0.8366666666666667,
+        0.5235294117647059,
+        0.6140724946695096,
+        0.751207729468599,
+        0.3125,
+        0.8278260869565217,
+        0.43207126948775054
+      ],
+      "delta_to_same_anchor_raw": 0.04340158404998962,
+      "delta_to_v1": 0.008983517203087321
+    },
+    "B2-6/probabilities-by-language/lexical": {
+      "oof_f1": 0.6065445141406871,
+      "fit_to_select_f1": 0.6137872290229761,
+      "per_fold_f1": [
+        0.5545920696587543,
+        0.6410603091649472,
+        0.6131291562603751,
+        0.5998701255777049,
+        0.6079836844240082
+      ],
+      "per_class_oof_f1": [
+        0.35036496350364965,
+        0.8105726872246696,
+        0.8369028006589786,
+        0.5045871559633027,
+        0.6092184368737475,
+        0.7475728155339806,
+        0.2196969696969697,
+        0.8304195804195804,
+        0.5495652173913044
+      ],
+      "delta_to_same_anchor_raw": 0.04324180430088209,
+      "delta_to_v1": 0.008823737453979796
+    },
+    "B2-6/probabilities/lexical-legacy/0.15": {
+      "oof_f1": 0.5980683057893097,
+      "fit_to_select_f1": 0.6003830149042788,
+      "per_fold_f1": [
+        0.5628871713942577,
+        0.6269470259194314,
+        0.6087986582076371,
+        0.5825303725342185,
+        0.5979173431002178
+      ],
+      "per_class_oof_f1": [
+        0.3586206896551724,
+        0.801762114537445,
+        0.8313856427378965,
+        0.5184135977337111,
+        0.5818965517241379,
+        0.7410161090458488,
+        0.16033755274261605,
+        0.8282476024411508,
+        0.5609348914858097
+      ],
+      "delta_to_same_anchor_raw": 0.03476559594950468,
+      "delta_to_v1": 0.0003475291026023841
+    },
+    "B2-6/probabilities/lexical-legacy/0.3": {
+      "oof_f1": 0.6093689402854066,
+      "fit_to_select_f1": 0.5964650035565984,
+      "per_fold_f1": [
+        0.59986342300769,
+        0.6261103317694745,
+        0.5995140084484606,
+        0.5875324061563529,
+        0.627530700132675
+      ],
+      "per_class_oof_f1": [
+        0.4,
+        0.8035320088300221,
+        0.84,
+        0.5144596651445966,
+        0.5982905982905983,
+        0.7629107981220657,
+        0.1897810218978102,
+        0.8280141843971631,
+        0.5473321858864028
+      ],
+      "delta_to_same_anchor_raw": 0.04606623044560154,
+      "delta_to_v1": 0.011648163598699246
+    },
+    "B2-6/probabilities/lexical-legacy/0.5": {
+      "oof_f1": 0.6050236874879821,
+      "fit_to_select_f1": 0.6021110306134392,
+      "per_fold_f1": [
+        0.5941364881673422,
+        0.6221113599251251,
+        0.595356853796027,
+        0.5784190774981528,
+        0.6287049051325607
+      ],
+      "per_class_oof_f1": [
+        0.3728813559322034,
+        0.8126315789473684,
+        0.8528925619834711,
+        0.5104477611940299,
+        0.5938864628820961,
+        0.7491166077738516,
+        0.1752988047808765,
+        0.8265746333045729,
+        0.5514834205933682
+      ],
+      "delta_to_same_anchor_raw": 0.04172097764817706,
+      "delta_to_v1": 0.0073029108012747646
+    },
+    "B2-6/probabilities-by-language/lexical-legacy": {
+      "oof_f1": 0.5972791473049038,
+      "fit_to_select_f1": 0.6016691315123048,
+      "per_fold_f1": [
+        0.5627402399492731,
+        0.614065187169687,
+        0.6115699932589845,
+        0.5895768834543449,
+        0.5981778827839849
+      ],
+      "per_class_oof_f1": [
+        0.34782608695652173,
+        0.8008752735229759,
+        0.835820895522388,
+        0.5045592705167173,
+        0.6092184368737475,
+        0.7439024390243902,
+        0.14285714285714285,
+        0.8308501314636284,
+        0.5596026490066225
+      ],
+      "delta_to_same_anchor_raw": 0.03397643746509882,
+      "delta_to_v1": -0.00044162938180347666
+    },
+    "B2-6/probabilities/lexical-modern/0.15": {
+      "oof_f1": 0.6066849304708672,
+      "fit_to_select_f1": 0.6251891438276278,
+      "per_fold_f1": [
+        0.5574957896914712,
+        0.6550610405567313,
+        0.6105631085574399,
+        0.5920712305296507,
+        0.6107880856052106
+      ],
+      "per_class_oof_f1": [
+        0.36220472440944884,
+        0.8138528138528138,
+        0.8440065681444991,
+        0.49693251533742333,
+        0.606425702811245,
+        0.7521160822249093,
+        0.18666666666666668,
+        0.82842287694974,
+        0.5695364238410596
+      ],
+      "delta_to_same_anchor_raw": 0.04338222063106223,
+      "delta_to_v1": 0.008964153784159934
+    },
+    "B2-6/probabilities/lexical-modern/0.3": {
+      "oof_f1": 0.6113665303570739,
+      "fit_to_select_f1": 0.6187570779869904,
+      "per_fold_f1": [
+        0.5820885596992128,
+        0.648818893203682,
+        0.6083520517054753,
+        0.5887089103662233,
+        0.6212012647586704
+      ],
+      "per_class_oof_f1": [
+        0.39097744360902253,
+        0.8156182212581344,
+        0.8410596026490066,
+        0.51698670605613,
+        0.6041666666666666,
+        0.751219512195122,
+        0.19491525423728814,
+        0.8281786941580757,
+        0.5591766723842195
+      ],
+      "delta_to_same_anchor_raw": 0.048063820517268874,
+      "delta_to_v1": 0.013645753670366578
+    },
+    "B2-6/probabilities/lexical-modern/0.5": {
+      "oof_f1": 0.6093376250362597,
+      "fit_to_select_f1": 0.6182221105662278,
+      "per_fold_f1": [
+        0.5893177229346931,
+        0.6504417543215181,
+        0.5935090380351881,
+        0.5913286012738135,
+        0.6152553794886911
+      ],
+      "per_class_oof_f1": [
+        0.3971631205673759,
+        0.8130434782608695,
+        0.830820770519263,
+        0.5120481927710844,
+        0.5938144329896907,
+        0.7657004830917874,
+        0.20422535211267606,
+        0.824669603524229,
+        0.5425531914893617
+      ],
+      "delta_to_same_anchor_raw": 0.04603491519645464,
+      "delta_to_v1": 0.011616848349552344
+    },
+    "B2-6/probabilities-by-language/lexical-modern": {
+      "oof_f1": 0.5973902033211682,
+      "fit_to_select_f1": 0.6117907614039103,
+      "per_fold_f1": [
+        0.545194545536636,
+        0.6368987953608899,
+        0.6166352586403736,
+        0.5749154545241325,
+        0.6063924907562054
+      ],
+      "per_class_oof_f1": [
+        0.33587786259541985,
+        0.8112798264642083,
+        0.8316831683168316,
+        0.49924357034795763,
+        0.604,
+        0.7426470588235294,
+        0.16143497757847533,
+        0.8255613126079447,
+        0.5647840531561462
+      ],
+      "delta_to_same_anchor_raw": 0.034087493481363196,
+      "delta_to_v1": -0.00033057336553909966
+    },
+    "B2-6/probabilities/experts/0.15": {
+      "oof_f1": 0.608448749711232,
+      "fit_to_select_f1": 0.624567915954112,
+      "per_fold_f1": [
+        0.5614285340385262,
+        0.635405593845754,
+        0.6244555050626843,
+        0.6006990928186923,
+        0.6124125549993862
+      ],
+      "per_class_oof_f1": [
+        0.3870967741935484,
+        0.8201754385964912,
+        0.8511326860841424,
+        0.49924357034795763,
+        0.604,
+        0.7426470588235294,
+        0.1574074074074074,
+        0.8327526132404182,
+        0.5815831987075929
+      ],
+      "delta_to_same_anchor_raw": 0.04514603987142696,
+      "delta_to_v1": 0.010727973024524662
+    },
+    "B2-6/probabilities/experts/0.3": {
+      "oof_f1": 0.605804543882511,
+      "fit_to_select_f1": 0.6234056390856311,
+      "per_fold_f1": [
+        0.5590694745072655,
+        0.6388490069884688,
+        0.6165060922352228,
+        0.5982345416185088,
+        0.6074473442303678
+      ],
+      "per_class_oof_f1": [
+        0.3787878787878788,
+        0.8183807439824945,
+        0.8374384236453202,
+        0.49924357034795763,
+        0.604,
+        0.7426470588235294,
+        0.1574074074074074,
+        0.8327526132404182,
+        0.5815831987075929
+      ],
+      "delta_to_same_anchor_raw": 0.04250183404270602,
+      "delta_to_v1": 0.008083767195803726
+    },
+    "B2-6/probabilities/experts/0.5": {
+      "oof_f1": 0.6104335671392442,
+      "fit_to_select_f1": 0.6189621761091522,
+      "per_fold_f1": [
+        0.5845174647978344,
+        0.6504200318857761,
+        0.6134744827180255,
+        0.5984836539365866,
+        0.5953556354845654
+      ],
+      "per_class_oof_f1": [
+        0.4246575342465753,
+        0.8165938864628821,
+        0.835016835016835,
+        0.49924357034795763,
+        0.604,
+        0.7426470588235294,
+        0.1574074074074074,
+        0.8327526132404182,
+        0.5815831987075929
+      ],
+      "delta_to_same_anchor_raw": 0.04713085729943922,
+      "delta_to_v1": 0.012712790452536926
+    },
+    "B2-6/probabilities/combined/0.15": {
+      "oof_f1": 0.5994063095953653,
+      "fit_to_select_f1": 0.6153243185856676,
+      "per_fold_f1": [
+        0.5526949489195668,
+        0.6440534440108784,
+        0.5981431809291572,
+        0.5922714441528191,
+        0.6015413999502063
+      ],
+      "per_class_oof_f1": [
+        0.38848920863309355,
+        0.7973856209150327,
+        0.84,
+        0.5007320644216691,
+        0.5803757828810021,
+        0.743558282208589,
+        0.14746543778801843,
+        0.8247602441150829,
+        0.5718901453957996
+      ],
+      "delta_to_same_anchor_raw": 0.03610359975556032,
+      "delta_to_v1": 0.0016855329086580273
+    },
+    "B2-6/probabilities/combined/0.3": {
+      "oof_f1": 0.6079198983589609,
+      "fit_to_select_f1": 0.6179007731252981,
+      "per_fold_f1": [
+        0.5802573446175535,
+        0.6536727163204448,
+        0.605709130345837,
+        0.5876245981666888,
+        0.6045862837191148
+      ],
+      "per_class_oof_f1": [
+        0.40601503759398494,
+        0.8165938864628821,
+        0.8467874794069192,
+        0.5105740181268882,
+        0.6178861788617886,
+        0.7484811664641555,
+        0.14096916299559473,
+        0.8209606986899564,
+        0.563011456628478
+      ],
+      "delta_to_same_anchor_raw": 0.04461718851915586,
+      "delta_to_v1": 0.010199121672253564
+    },
+    "B2-6/probabilities/combined/0.5": {
+      "oof_f1": 0.5987389375600906,
+      "fit_to_select_f1": 0.6138613523878471,
+      "per_fold_f1": [
+        0.5740377635409523,
+        0.6343738455796538,
+        0.583634662121524,
+        0.5820841612288836,
+        0.6193137365650911
+      ],
+      "per_class_oof_f1": [
+        0.3380281690140845,
+        0.8104575163398693,
+        0.8274706867671692,
+        0.5099236641221374,
+        0.6056910569105691,
+        0.763855421686747,
+        0.15702479338842976,
+        0.8232189973614775,
+        0.5529801324503312
+      ],
+      "delta_to_same_anchor_raw": 0.03543622772028554,
+      "delta_to_v1": 0.0010181608733832448
+    },
+    "B2-6/probabilities-by-language/combined": {
+      "oof_f1": 0.6041956594945632,
+      "fit_to_select_f1": 0.6158964031844012,
+      "per_fold_f1": [
+        0.5592256968903325,
+        0.6456682466657938,
+        0.6184879978602131,
+        0.5896875330715002,
+        0.5973463341293578
+      ],
+      "per_class_oof_f1": [
+        0.3971631205673759,
+        0.8035320088300221,
+        0.8443708609271523,
+        0.49924357034795763,
+        0.604,
+        0.7426470588235294,
+        0.14018691588785046,
+        0.8296943231441049,
+        0.5769230769230769
+      ],
+      "delta_to_same_anchor_raw": 0.040892949654758204,
+      "delta_to_v1": 0.006474882807855908
+    },
+    "B2-6/stack/neural/0.03": {
+      "oof_f1": 0.5686088423230126,
+      "fit_to_select_f1": 0.5826477413755589,
+      "per_fold_f1": [
+        0.5471045680794693,
+        0.5685601460404548,
+        0.5887814312563706,
+        0.56416628710469,
+        0.5720460550042168
+      ],
+      "per_class_oof_f1": [
+        0.17391304347826086,
+        0.814968814968815,
+        0.8448,
+        0.49427168576104746,
+        0.5689655172413793,
+        0.7915742793791575,
+        0.0,
+        0.8171140939597316,
+        0.6118721461187214
+      ],
+      "delta_to_same_anchor_raw": 0.0053061324832075485,
+      "delta_to_v1": -0.029111934363694747
+    },
+    "B2-6/stack/neural/0.3": {
+      "oof_f1": 0.5867496642114374,
+      "fit_to_select_f1": 0.602734858662319,
+      "per_fold_f1": [
+        0.5708413699495688,
+        0.6090748261498461,
+        0.5895276574429236,
+        0.5787150066043907,
+        0.5845521351887732
+      ],
+      "per_class_oof_f1": [
+        0.29906542056074764,
+        0.8202959830866807,
+        0.8511326860841424,
+        0.49169435215946844,
+        0.5941422594142259,
+        0.7915273132664437,
+        0.0,
+        0.8200339558573854,
+        0.6128550074738416
+      ],
+      "delta_to_same_anchor_raw": 0.023446954371632356,
+      "delta_to_v1": -0.01097111247526994
+    },
+    "B2-6/stack/all/0.03": {
+      "oof_f1": 0.5757602080508204,
+      "fit_to_select_f1": 0.5779490261265148,
+      "per_fold_f1": [
+        0.5515634438450916,
+        0.5890316405022522,
+        0.5875280238149085,
+        0.5670974847009129,
+        0.5832964975751164
+      ],
+      "per_class_oof_f1": [
+        0.24489795918367346,
+        0.8134171907756813,
+        0.8507223113964687,
+        0.4884488448844885,
+        0.5769230769230769,
+        0.7906976744186046,
+        0.0,
+        0.8130762782900252,
+        0.6036585365853658
+      ],
+      "delta_to_same_anchor_raw": 0.012457498211015383,
+      "delta_to_v1": -0.021960568635886912
+    },
+    "B2-6/stack/all/0.3": {
+      "oof_f1": 0.5975917678779629,
+      "fit_to_select_f1": 0.5839023073160314,
+      "per_fold_f1": [
+        0.5675152082007188,
+        0.6446851352919744,
+        0.6095727927450456,
+        0.5706928691689035,
+        0.5923761393569644
+      ],
+      "per_class_oof_f1": [
+        0.37168141592920356,
+        0.8152866242038217,
+        0.8599348534201955,
+        0.4876441515650741,
+        0.5720338983050848,
+        0.7906458797327395,
+        0.06944444444444445,
+        0.8128704487722269,
+        0.5987841945288754
+      ],
+      "delta_to_same_anchor_raw": 0.03428905803815785,
+      "delta_to_v1": -0.0001290088087444463
+    },
+    "B2-6/common-gate/2": {
+      "oof_f1": 0.59013793146859,
+      "fit_to_select_f1": 0.5983795121791223,
+      "per_fold_f1": [
+        0.5431330299287684,
+        0.6272083875393465,
+        0.596516200629286,
+        0.5771111080696927,
+        0.6006244854128906
+      ],
+      "per_class_oof_f1": [
+        0.36363636363636365,
+        0.8209606986899564,
+        0.8465266558966075,
+        0.49924357034795763,
+        0.604,
+        0.7426470588235294,
+        0.1977401129943503,
+        0.8315789473684211,
+        0.4049079754601227
+      ],
+      "delta_to_same_anchor_raw": 0.026835221628784933,
+      "delta_to_v1": -0.007582845218117362
+    },
+    "B2-6/common-gate/0-1-2": {
+      "oof_f1": 0.6007505718158137,
+      "fit_to_select_f1": 0.5835794462538411,
+      "per_fold_f1": [
+        0.5862397711210547,
+        0.6565996332457646,
+        0.5769422338187756,
+        0.5739442056213697,
+        0.6123818544926982
+      ],
+      "per_class_oof_f1": [
+        0.43209876543209874,
+        0.8018018018018018,
+        0.8344594594594594,
+        0.5311077389984825,
+        0.59375,
+        0.7793103448275862,
+        0.1977401129943503,
+        0.8315789473684211,
+        0.4049079754601227
+      ],
+      "delta_to_same_anchor_raw": 0.03744786197600869,
+      "delta_to_v1": 0.003029795129106394
+    },
+    "expert-resume/probabilities/anchor/0": {
+      "oof_f1": 0.6094221717468725,
+      "fit_to_select_f1": 0.6229540896702045,
+      "per_fold_f1": [
+        0.577419671427194,
+        0.6441505960356373,
+        0.6123496637541022,
+        0.6011687732898539,
+        0.6046067828464253
+      ],
+      "per_class_oof_f1": [
+        0.4166666666666667,
+        0.8096280087527352,
+        0.8408710217755444,
+        0.49924357034795763,
+        0.604,
+        0.7426470588235294,
+        0.1574074074074074,
+        0.8327526132404182,
+        0.5815831987075929
+      ],
+      "delta_to_same_anchor_raw": 0.04553844688431419,
+      "delta_to_v1": 0.01170139506016521
+    },
+    "expert-resume/probabilities/legacy/0.15": {
+      "oof_f1": 0.6085810828597668,
+      "fit_to_select_f1": 0.5970691584969043,
+      "per_fold_f1": [
+        0.5917983440580955,
+        0.6363074994610859,
+        0.6043381449490481,
+        0.5932585067456978,
+        0.6075394370244498
+      ],
+      "per_class_oof_f1": [
+        0.4378698224852071,
+        0.7982062780269058,
+        0.8336192109777015,
+        0.5147058823529411,
+        0.5907172995780591,
+        0.7484811664641555,
+        0.15319148936170213,
+        0.8280701754385965,
+        0.5723684210526315
+      ],
+      "delta_to_same_anchor_raw": 0.04469735799720842,
+      "delta_to_v1": 0.010860306173059442
+    },
+    "expert-resume/probabilities/legacy/0.3": {
+      "oof_f1": 0.5983051860879525,
+      "fit_to_select_f1": 0.6009639402522065,
+      "per_fold_f1": [
+        0.5830690332673427,
+        0.6247812389819751,
+        0.5921612334066899,
+        0.5790149844640263,
+        0.6085878262338238
+      ],
+      "per_class_oof_f1": [
+        0.2992125984251969,
+        0.809322033898305,
+        0.8347245409015025,
+        0.5308988764044944,
+        0.5779816513761468,
+        0.752714113389626,
+        0.20233463035019456,
+        0.8280701754385965,
+        0.5494880546075085
+      ],
+      "delta_to_same_anchor_raw": 0.034421461225394134,
+      "delta_to_v1": 0.0005844094012451562
+    },
+    "expert-resume/probabilities/legacy/0.5": {
+      "oof_f1": 0.5962794746281741,
+      "fit_to_select_f1": 0.5914720768512345,
+      "per_fold_f1": [
+        0.5921367274674295,
+        0.6075516439555436,
+        0.5918311315940611,
+        0.5743644448247027,
+        0.6075724602945654
+      ],
+      "per_class_oof_f1": [
+        0.4,
+        0.8191268191268192,
+        0.8538205980066446,
+        0.5095168374816984,
+        0.5822222222222222,
+        0.7345971563981043,
+        0.0,
+        0.8338983050847457,
+        0.6333333333333333
+      ],
+      "delta_to_same_anchor_raw": 0.03239574976561577,
+      "delta_to_v1": -0.0014413020585332115
+    },
+    "expert-resume/probabilities/modern/0.15": {
+      "oof_f1": 0.6080374719590883,
+      "fit_to_select_f1": 0.6191177953620806,
+      "per_fold_f1": [
+        0.5842236231539233,
+        0.6541815504414921,
+        0.5983769742486449,
+        0.5893749241165221,
+        0.6111623524039763
+      ],
+      "per_class_oof_f1": [
+        0.4195804195804196,
+        0.816414686825054,
+        0.8344594594594594,
+        0.5105740181268882,
+        0.6178861788617886,
+        0.7484811664641555,
+        0.14096916299559473,
+        0.8209606986899564,
+        0.563011456628478
+      ],
+      "delta_to_same_anchor_raw": 0.04415374709652997,
+      "delta_to_v1": 0.010316695272380993
+    },
+    "expert-resume/probabilities/modern/0.3": {
+      "oof_f1": 0.6136910491916048,
+      "fit_to_select_f1": 0.6034867349106501,
+      "per_fold_f1": [
+        0.5880263195126032,
+        0.6577021618291812,
+        0.6112442296773251,
+        0.5961519038534417,
+        0.6159598755915979
+      ],
+      "per_class_oof_f1": [
+        0.391304347826087,
+        0.8122270742358079,
+        0.8338870431893688,
+        0.514003294892916,
+        0.6336633663366337,
+        0.7838150289017342,
+        0.16733067729083664,
+        0.8259325044404974,
+        0.5610561056105611
+      ],
+      "delta_to_same_anchor_raw": 0.04980732432904644,
+      "delta_to_v1": 0.015970272504897465
+    },
+    "expert-resume/probabilities/modern/0.5": {
+      "oof_f1": 0.6041294277422364,
+      "fit_to_select_f1": 0.5996583009651252,
+      "per_fold_f1": [
+        0.594706178920373,
+        0.6361971591047454,
+        0.5918979392591606,
+        0.5970536526020933,
+        0.5885847483276017
+      ],
+      "per_class_oof_f1": [
+        0.3950617283950617,
+        0.8098434004474273,
+        0.8183361629881154,
+        0.49434571890145396,
+        0.629126213592233,
+        0.7544483985765125,
+        0.18181818181818182,
+        0.807495741056218,
+        0.5466893039049237
+      ],
+      "delta_to_same_anchor_raw": 0.0402457028796781,
+      "delta_to_v1": 0.006408651055529124
+    },
+    "expert-resume/probabilities/modern/0.75": {
+      "oof_f1": 0.5738297328831172,
+      "fit_to_select_f1": 0.5439213198391154,
+      "per_fold_f1": [
+        0.556948064151439,
+        0.5754610366427628,
+        0.5714309869355858,
+        0.5641040776603613,
+        0.5853944078387799
+      ],
+      "per_class_oof_f1": [
+        0.379746835443038,
+        0.7755102040816326,
+        0.8046744574290484,
+        0.45438898450946646,
+        0.5504950495049505,
+        0.7362514029180696,
+        0.10869565217391304,
+        0.7888513513513513,
+        0.5658536585365853
+      ],
+      "delta_to_same_anchor_raw": 0.009946008020558894,
+      "delta_to_v1": -0.023891043803590084
+    },
+    "expert-resume/probabilities/modern/1": {
+      "oof_f1": 0.5375058494508604,
+      "fit_to_select_f1": 0.5328392952414449,
+      "per_fold_f1": [
+        0.530474842116436,
+        0.5398783407674271,
+        0.5133434737218442,
+        0.5250324928838727,
+        0.5604109705429937
+      ],
+      "per_class_oof_f1": [
+        0.32298136645962733,
+        0.76,
+        0.7700170357751278,
+        0.4646153846153846,
+        0.42685851318944845,
+        0.6923076923076923,
+        0.11059907834101383,
+        0.7564216120460585,
+        0.533751962323391
+      ],
+      "delta_to_same_anchor_raw": -0.026377875411697893,
+      "delta_to_v1": -0.06021492723584687
+    },
+    "expert-resume/probabilities/neural/0.15": {
+      "oof_f1": 0.602880391049493,
+      "fit_to_select_f1": 0.6079962351631454,
+      "per_fold_f1": [
+        0.5884549934067618,
+        0.6330465129021297,
+        0.5933254955178171,
+        0.5819640463610976,
+        0.6162822251087618
+      ],
+      "per_class_oof_f1": [
+        0.3776223776223776,
+        0.8095238095238095,
+        0.8330522765598651,
+        0.5087719298245614,
+        0.5835095137420718,
+        0.7463414634146341,
+        0.1630901287553648,
+        0.8274647887323944,
+        0.5765472312703583
+      ],
+      "delta_to_same_anchor_raw": 0.03899666618693465,
+      "delta_to_v1": 0.005159614362785669
+    },
+    "expert-resume/probabilities/neural/0.3": {
+      "oof_f1": 0.6103170045303502,
+      "fit_to_select_f1": 0.6096179109545541,
+      "per_fold_f1": [
+        0.6081368552538693,
+        0.6351874734829207,
+        0.59973125801542,
+        0.574034241847269,
+        0.6348322366050497
+      ],
+      "per_class_oof_f1": [
+        0.4146341463414634,
+        0.8008948545861297,
+        0.82793867120954,
+        0.49050632911392406,
+        0.6044624746450304,
+        0.7676056338028169,
+        0.19433198380566802,
+        0.829052258635961,
+        0.5634266886326195
+      ],
+      "delta_to_same_anchor_raw": 0.04643327966779187,
+      "delta_to_v1": 0.012596227843642893
+    },
+    "expert-resume/probabilities/neural/0.5": {
+      "oof_f1": 0.595955594748772,
+      "fit_to_select_f1": 0.5975810062286455,
+      "per_fold_f1": [
+        0.5837329204717315,
+        0.6272059191130619,
+        0.581272472472223,
+        0.5963546055453848,
+        0.5886395457043357
+      ],
+      "per_class_oof_f1": [
+        0.34545454545454546,
+        0.81419624217119,
+        0.8505747126436781,
+        0.49491525423728816,
+        0.6332046332046332,
+        0.7733026467203682,
+        0.0,
+        0.8249566724436742,
+        0.6269956458635704
+      ],
+      "delta_to_same_anchor_raw": 0.03207186988621369,
+      "delta_to_v1": -0.0017651819379352895
+    },
+    "expert-resume/probabilities-by-language/neural": {
+      "oof_f1": 0.6016237845877709,
+      "fit_to_select_f1": 0.6168614137234028,
+      "per_fold_f1": [
+        0.5749169919914123,
+        0.6370986024694492,
+        0.5975666423063895,
+        0.5893909558797616,
+        0.6046067828464253
+      ],
+      "per_class_oof_f1": [
+        0.37583892617449666,
+        0.8052516411378556,
+        0.8344594594594594,
+        0.49617151607963245,
+        0.6067864271457086,
+        0.7436208991494532,
+        0.14782608695652175,
+        0.8267370272647317,
+        0.577922077922078
+      ],
+      "delta_to_same_anchor_raw": 0.03774005972521255,
+      "delta_to_v1": 0.003903007901063571
+    },
+    "expert-resume/probabilities/lexical/0.15": {
+      "oof_f1": 0.6123386584410456,
+      "fit_to_select_f1": 0.6192290563601899,
+      "per_fold_f1": [
+        0.5722036327263972,
+        0.6475861064464941,
+        0.6235334657833186,
+        0.6045383112659387,
+        0.6068629628170563
+      ],
+      "per_class_oof_f1": [
+        0.4,
+        0.8156182212581344,
+        0.8341708542713567,
+        0.5037481259370314,
+        0.5991735537190083,
+        0.7506053268765133,
+        0.21428571428571427,
+        0.8273444347063978,
+        0.5661016949152542
+      ],
+      "delta_to_same_anchor_raw": 0.04845493357848729,
+      "delta_to_v1": 0.014617881754338313
+    },
+    "expert-resume/probabilities/lexical/0.3": {
+      "oof_f1": 0.6195472106723107,
+      "fit_to_select_f1": 0.6207240986487579,
+      "per_fold_f1": [
+        0.5952002189149473,
+        0.6735016935927173,
+        0.614259972071862,
+        0.601520533049977,
+        0.6043997732624592
+      ],
+      "per_class_oof_f1": [
+        0.4563758389261745,
+        0.8034934497816594,
+        0.8460236886632826,
+        0.5176470588235295,
+        0.6029723991507431,
+        0.7530266343825666,
+        0.27388535031847133,
+        0.8282476024411508,
+        0.4942528735632184
+      ],
+      "delta_to_same_anchor_raw": 0.05566348580975233,
+      "delta_to_v1": 0.021826433985603355
+    },
+    "expert-resume/probabilities/lexical/0.5": {
+      "oof_f1": 0.6116357454275912,
+      "fit_to_select_f1": 0.6200685312198961,
+      "per_fold_f1": [
+        0.566022228435522,
+        0.6725765579522137,
+        0.5993617029922484,
+        0.6035985286740234,
+        0.6076438175467792
+      ],
+      "per_class_oof_f1": [
+        0.40764331210191085,
+        0.8,
+        0.8358714043993232,
+        0.5235294117647059,
+        0.6140724946695096,
+        0.751207729468599,
+        0.3125,
+        0.8278260869565217,
+        0.43207126948775054
+      ],
+      "delta_to_same_anchor_raw": 0.047752020565032915,
+      "delta_to_v1": 0.013914968740883937
+    },
+    "expert-resume/probabilities-by-language/lexical": {
+      "oof_f1": 0.6171108030248936,
+      "fit_to_select_f1": 0.6203127950556594,
+      "per_fold_f1": [
+        0.5804330648303506,
+        0.6651002911177106,
+        0.6175023180105861,
+        0.6028718745350414,
+        0.6059738945230111
+      ],
+      "per_class_oof_f1": [
+        0.4413793103448276,
+        0.8078602620087336,
+        0.8436974789915966,
+        0.5045871559633027,
+        0.6092184368737475,
+        0.7475728155339806,
+        0.2196969696969697,
+        0.8304195804195804,
+        0.5495652173913044
+      ],
+      "delta_to_same_anchor_raw": 0.053227078162335295,
+      "delta_to_v1": 0.019390026338186317
+    },
+    "expert-resume/probabilities/lexical-legacy/0.15": {
+      "oof_f1": 0.6074009700575927,
+      "fit_to_select_f1": 0.6004200819540544,
+      "per_fold_f1": [
+        0.5890464235132719,
+        0.6442162211422726,
+        0.6047422208178664,
+        0.5840754856118502,
+        0.6013226818439025
+      ],
+      "per_class_oof_f1": [
+        0.43870967741935485,
+        0.8008752735229759,
+        0.8361774744027304,
+        0.5184135977337111,
+        0.5818965517241379,
+        0.7410161090458488,
+        0.16033755274261605,
+        0.8282476024411508,
+        0.5609348914858097
+      ],
+      "delta_to_same_anchor_raw": 0.043517245195034415,
+      "delta_to_v1": 0.009680193370885437
+    },
+    "expert-resume/probabilities/lexical-legacy/0.3": {
+      "oof_f1": 0.6077764799938685,
+      "fit_to_select_f1": 0.6039211046316867,
+      "per_fold_f1": [
+        0.5941783909110003,
+        0.6261103317694745,
+        0.6054509295760768,
+        0.5857474109909437,
+        0.6199009171405732
+      ],
+      "per_class_oof_f1": [
+        0.3974358974358974,
+        0.802660753880266,
+        0.8291032148900169,
+        0.5144596651445966,
+        0.5982905982905983,
+        0.7629107981220657,
+        0.1897810218978102,
+        0.8280141843971631,
+        0.5473321858864028
+      ],
+      "delta_to_same_anchor_raw": 0.04389275513131019,
+      "delta_to_v1": 0.010055703307161212
+    },
+    "expert-resume/probabilities/lexical-legacy/0.5": {
+      "oof_f1": 0.6025529604843597,
+      "fit_to_select_f1": 0.6009743514198433,
+      "per_fold_f1": [
+        0.5874129632960678,
+        0.618941665746659,
+        0.5951241897061905,
+        0.5795158209930046,
+        0.6245289596615353
+      ],
+      "per_class_oof_f1": [
+        0.3559322033898305,
+        0.8174273858921162,
+        0.842809364548495,
+        0.5104477611940299,
+        0.5938864628820961,
+        0.7491166077738516,
+        0.1752988047808765,
+        0.8265746333045729,
+        0.5514834205933682
+      ],
+      "delta_to_same_anchor_raw": 0.03866923562180136,
+      "delta_to_v1": 0.0048321837976523785
+    },
+    "expert-resume/probabilities-by-language/lexical-legacy": {
+      "oof_f1": 0.6037597910340543,
+      "fit_to_select_f1": 0.5939295590663244,
+      "per_fold_f1": [
+        0.5839503560188338,
+        0.6276146297591164,
+        0.6075135558692139,
+        0.5951560086286986,
+        0.6015832215276695
+      ],
+      "per_class_oof_f1": [
+        0.3972602739726027,
+        0.8052516411378556,
+        0.8403361344537815,
+        0.5045592705167173,
+        0.6092184368737475,
+        0.7439024390243902,
+        0.14285714285714285,
+        0.8308501314636284,
+        0.5596026490066225
+      ],
+      "delta_to_same_anchor_raw": 0.03987606617149597,
+      "delta_to_v1": 0.006039014347346994
+    },
+    "expert-resume/probabilities/lexical-modern/0.15": {
+      "oof_f1": 0.6112564143932367,
+      "fit_to_select_f1": 0.6240027010778155,
+      "per_fold_f1": [
+        0.5807637893841076,
+        0.6613437068799655,
+        0.5974722644500383,
+        0.5945661914769925,
+        0.6180485343222784
+      ],
+      "per_class_oof_f1": [
+        0.41134751773049644,
+        0.8095238095238095,
+        0.8403361344537815,
+        0.49693251533742333,
+        0.606425702811245,
+        0.7521160822249093,
+        0.18666666666666668,
+        0.82842287694974,
+        0.5695364238410596
+      ],
+      "delta_to_same_anchor_raw": 0.047372689530678413,
+      "delta_to_v1": 0.013535637706529435
+    },
+    "expert-resume/probabilities/lexical-modern/0.3": {
+      "oof_f1": 0.6134191110490452,
+      "fit_to_select_f1": 0.6245252613925668,
+      "per_fold_f1": [
+        0.5703421721789576,
+        0.6554936251309393,
+        0.6114534271267601,
+        0.5939473313655138,
+        0.6282762321127277
+      ],
+      "per_class_oof_f1": [
+        0.40310077519379844,
+        0.8230277185501066,
+        0.84,
+        0.51698670605613,
+        0.6041666666666666,
+        0.751219512195122,
+        0.19491525423728814,
+        0.8281786941580757,
+        0.5591766723842195
+      ],
+      "delta_to_same_anchor_raw": 0.049535386186486896,
+      "delta_to_v1": 0.015698334362337918
+    },
+    "expert-resume/probabilities/lexical-modern/0.5": {
+      "oof_f1": 0.613496626578525,
+      "fit_to_select_f1": 0.6157331309109834,
+      "per_fold_f1": [
+        0.5879829360726477,
+        0.6575238995834148,
+        0.5966676462714857,
+        0.5975403573370789,
+        0.6190842502948695
+      ],
+      "per_class_oof_f1": [
+        0.4025974025974026,
+        0.8071748878923767,
+        0.8394648829431438,
+        0.4825174825174825,
+        0.6380597014925373,
+        0.7802071346375143,
+        0.20422535211267606,
+        0.824669603524229,
+        0.5425531914893617
+      ],
+      "delta_to_same_anchor_raw": 0.04961290171596666,
+      "delta_to_v1": 0.015775849891817684
+    },
+    "expert-resume/probabilities-by-language/lexical-modern": {
+      "oof_f1": 0.6065420482469047,
+      "fit_to_select_f1": 0.6201293911751825,
+      "per_fold_f1": [
+        0.5684625452292724,
+        0.6498561936113814,
+        0.6085341602405886,
+        0.5856622749914498,
+        0.6134674581102627
+      ],
+      "per_class_oof_f1": [
+        0.41134751773049644,
+        0.8095238095238095,
+        0.8403361344537815,
+        0.49924357034795763,
+        0.604,
+        0.7426470588235294,
+        0.16143497757847533,
+        0.8255613126079447,
+        0.5647840531561462
+      ],
+      "delta_to_same_anchor_raw": 0.042658323384346386,
+      "delta_to_v1": 0.008821271560197408
+    },
+    "expert-resume/probabilities/experts/0.15": {
+      "oof_f1": 0.610660417635171,
+      "fit_to_select_f1": 0.6229540896702045,
+      "per_fold_f1": [
+        0.5875197974239916,
+        0.6318973981540972,
+        0.6222389703099983,
+        0.6011687732898539,
+        0.6046067828464253
+      ],
+      "per_class_oof_f1": [
+        0.42028985507246375,
+        0.8199566160520607,
+        0.8380634390651085,
+        0.49924357034795763,
+        0.604,
+        0.7426470588235294,
+        0.1574074074074074,
+        0.8327526132404182,
+        0.5815831987075929
+      ],
+      "delta_to_same_anchor_raw": 0.04677669277261265,
+      "delta_to_v1": 0.012939640948463671
+    },
+    "expert-resume/probabilities/experts/0.3": {
+      "oof_f1": 0.6092240283703583,
+      "fit_to_select_f1": 0.6229540896702045,
+      "per_fold_f1": [
+        0.5875197974239916,
+        0.6252397671478358,
+        0.6222389703099983,
+        0.6011687732898539,
+        0.6046067828464253
+      ],
+      "per_class_oof_f1": [
+        0.40875912408759124,
+        0.8199566160520607,
+        0.8366666666666667,
+        0.49924357034795763,
+        0.604,
+        0.7426470588235294,
+        0.1574074074074074,
+        0.8327526132404182,
+        0.5815831987075929
+      ],
+      "delta_to_same_anchor_raw": 0.04534030350779994,
+      "delta_to_v1": 0.011503251683650961
+    },
+    "expert-resume/probabilities/experts/0.5": {
+      "oof_f1": 0.6104335671392442,
+      "fit_to_select_f1": 0.6189621761091522,
+      "per_fold_f1": [
+        0.5845174647978344,
+        0.6504200318857761,
+        0.6134744827180255,
+        0.5984836539365866,
+        0.5953556354845654
+      ],
+      "per_class_oof_f1": [
+        0.4246575342465753,
+        0.8165938864628821,
+        0.835016835016835,
+        0.49924357034795763,
+        0.604,
+        0.7426470588235294,
+        0.1574074074074074,
+        0.8327526132404182,
+        0.5815831987075929
+      ],
+      "delta_to_same_anchor_raw": 0.046549842276685904,
+      "delta_to_v1": 0.012712790452536926
+    },
+    "expert-resume/probabilities/combined/0.15": {
+      "oof_f1": 0.6085184581034001,
+      "fit_to_select_f1": 0.618918044462015,
+      "per_fold_f1": [
+        0.5714753072354603,
+        0.6515749572028131,
+        0.6063491110879221,
+        0.5946997080832921,
+        0.6082656818939938
+      ],
+      "per_class_oof_f1": [
+        0.4444444444444444,
+        0.8181818181818182,
+        0.8452579034941764,
+        0.5007320644216691,
+        0.5803757828810021,
+        0.743558282208589,
+        0.14746543778801843,
+        0.8247602441150829,
+        0.5718901453957996
+      ],
+      "delta_to_same_anchor_raw": 0.04463473324084177,
+      "delta_to_v1": 0.010797681416692795
+    },
+    "expert-resume/probabilities/combined/0.3": {
+      "oof_f1": 0.6031511295332803,
+      "fit_to_select_f1": 0.6191177953620806,
+      "per_fold_f1": [
+        0.5842236231539233,
+        0.6301816877416107,
+        0.5983769742486449,
+        0.5880537828853359,
+        0.6118467324361824
+      ],
+      "per_class_oof_f1": [
+        0.37593984962406013,
+        0.8172043010752689,
+        0.8333333333333334,
+        0.5105740181268882,
+        0.6178861788617886,
+        0.7484811664641555,
+        0.14096916299559473,
+        0.8209606986899564,
+        0.563011456628478
+      ],
+      "delta_to_same_anchor_raw": 0.039267404670721984,
+      "delta_to_v1": 0.0054303528465730055
+    },
+    "expert-resume/probabilities/combined/0.5": {
+      "oof_f1": 0.6053674952843691,
+      "fit_to_select_f1": 0.618233967265002,
+      "per_fold_f1": [
+        0.574357045324122,
+        0.6487472113942613,
+        0.5979279413975284,
+        0.5844036172764099,
+        0.616619566631888
+      ],
+      "per_class_oof_f1": [
+        0.38848920863309355,
+        0.8104575163398693,
+        0.8366666666666667,
+        0.5099236641221374,
+        0.6056910569105691,
+        0.763855421686747,
+        0.15702479338842976,
+        0.8232189973614775,
+        0.5529801324503312
+      ],
+      "delta_to_same_anchor_raw": 0.04148377042181073,
+      "delta_to_v1": 0.00764671859766175
+    },
+    "expert-resume/probabilities-by-language/combined": {
+      "oof_f1": 0.6111754568052176,
+      "fit_to_select_f1": 0.6213942985353955,
+      "per_fold_f1": [
+        0.5780060552062262,
+        0.6510950404800817,
+        0.6217041823113615,
+        0.5901167177901474,
+        0.6046067828464253
+      ],
+      "per_class_oof_f1": [
+        0.4444444444444444,
+        0.8181818181818182,
+        0.8452579034941764,
+        0.49924357034795763,
+        0.604,
+        0.7426470588235294,
+        0.14018691588785046,
+        0.8296943231441049,
+        0.5769230769230769
+      ],
+      "delta_to_same_anchor_raw": 0.04729173194265923,
+      "delta_to_v1": 0.013454680118510254
+    },
+    "expert-resume/stack/neural/0.03": {
+      "oof_f1": 0.5750068976344455,
+      "fit_to_select_f1": 0.5779147472530374,
+      "per_fold_f1": [
+        0.559833090842122,
+        0.5811580355207983,
+        0.588305790460634,
+        0.5730688845810472,
+        0.5720460550042168
+      ],
+      "per_class_oof_f1": [
+        0.23157894736842105,
+        0.8108108108108109,
+        0.8488745980707395,
+        0.49427168576104746,
+        0.5689655172413793,
+        0.7915742793791575,
+        0.0,
+        0.8171140939597316,
+        0.6118721461187214
+      ],
+      "delta_to_same_anchor_raw": 0.011123172771887124,
+      "delta_to_v1": -0.022713879052261854
+    },
+    "expert-resume/stack/neural/0.3": {
+      "oof_f1": 0.5870058832218312,
+      "fit_to_select_f1": 0.598257469311696,
+      "per_fold_f1": [
+        0.5597161939937115,
+        0.6069677059891911,
+        0.5920109025928354,
+        0.5789151218540108,
+        0.5944775429234594
+      ],
+      "per_class_oof_f1": [
+        0.3047619047619048,
+        0.8177966101694916,
+        0.8502415458937198,
+        0.49169435215946844,
+        0.5941422594142259,
+        0.7915273132664437,
+        0.0,
+        0.8200339558573854,
+        0.6128550074738416
+      ],
+      "delta_to_same_anchor_raw": 0.023122158359272893,
+      "delta_to_v1": -0.010714893464876085
+    },
+    "expert-resume/stack/all/0.03": {
+      "oof_f1": 0.5757602080508204,
+      "fit_to_select_f1": 0.5779490261265148,
+      "per_fold_f1": [
+        0.5515634438450916,
+        0.5890316405022522,
+        0.5875280238149085,
+        0.5670974847009129,
+        0.5832964975751164
+      ],
+      "per_class_oof_f1": [
+        0.24489795918367346,
+        0.8134171907756813,
+        0.8507223113964687,
+        0.4884488448844885,
+        0.5769230769230769,
+        0.7906976744186046,
+        0.0,
+        0.8130762782900252,
+        0.6036585365853658
+      ],
+      "delta_to_same_anchor_raw": 0.011876483188262066,
+      "delta_to_v1": -0.021960568635886912
+    },
+    "expert-resume/stack/all/0.3": {
+      "oof_f1": 0.5975917678779629,
+      "fit_to_select_f1": 0.5839023073160314,
+      "per_fold_f1": [
+        0.5675152082007188,
+        0.6446851352919744,
+        0.6095727927450456,
+        0.5706928691689035,
+        0.5923761393569644
+      ],
+      "per_class_oof_f1": [
+        0.37168141592920356,
+        0.8152866242038217,
+        0.8599348534201955,
+        0.4876441515650741,
+        0.5720338983050848,
+        0.7906458797327395,
+        0.06944444444444445,
+        0.8128704487722269,
+        0.5987841945288754
+      ],
+      "delta_to_same_anchor_raw": 0.03370804301540453,
+      "delta_to_v1": -0.0001290088087444463
+    },
+    "expert-resume/common-gate/2": {
+      "oof_f1": 0.5941425957988142,
+      "fit_to_select_f1": 0.6079425793881637,
+      "per_fold_f1": [
+        0.5643431459983291,
+        0.6359533897292299,
+        0.5918357132027506,
+        0.5800453397410379,
+        0.5947936819343478
+      ],
+      "per_class_oof_f1": [
+        0.4166666666666667,
+        0.8096280087527352,
+        0.8408710217755444,
+        0.49924357034795763,
+        0.604,
+        0.7426470588235294,
+        0.1977401129943503,
+        0.8315789473684211,
+        0.4049079754601227
+      ],
+      "delta_to_same_anchor_raw": 0.0302588709362559,
+      "delta_to_v1": -0.0035781808878930788
+    },
+    "expert-resume/common-gate/0-1-2": {
+      "oof_f1": 0.6019383657231058,
+      "fit_to_select_f1": 0.5853716681804033,
+      "per_fold_f1": [
+        0.5896257021183167,
+        0.6565996332457646,
+        0.5843024506432557,
+        0.5806596536713553,
+        0.5970077423443926
+      ],
+      "per_class_oof_f1": [
+        0.4375,
+        0.8062360801781737,
+        0.8353140916808149,
+        0.5311077389984825,
+        0.59375,
+        0.7793103448275862,
+        0.1977401129943503,
+        0.8315789473684211,
+        0.4049079754601227
+      ],
+      "delta_to_same_anchor_raw": 0.03805464086054744,
+      "delta_to_v1": 0.004217589036398461
+    }
+  },
+  "controls": {
+    "NB": {
+      "pooled_f1": 0.37824329085934916,
+      "select_f1": 0.379638571860377,
+      "per_class_f1": [
+        0.0,
+        0.4236111111111111,
+        0.7194244604316546,
+        0.3232758620689655,
+        0.34375,
+        0.6811715481171549,
+        0.0,
+        0.7529566360052562,
+        0.16
+      ]
+    },
+    "B0": {
+      "pooled_f1": 0.4531961934288911,
+      "select_f1": 0.4563482757388402,
+      "per_class_f1": [
+        0.0,
+        0.7188940092165899,
+        0.777292576419214,
+        0.3767605633802817,
+        0.4030612244897959,
+        0.6823992133726647,
+        0.0,
+        0.7720994475138122,
+        0.3482587064676617
+      ]
+    },
+    "H1": {
+      "pooled_f1": 0.4340887261787191,
+      "select_f1": 0.43974402699795023,
+      "per_class_f1": [
+        0.0,
+        0.6906474820143885,
+        0.7670454545454546,
+        0.39015151515151514,
+        0.4,
+        0.6862385321100918,
+        0.0,
+        0.7569721115537849,
+        0.21574344023323616
+      ]
+    },
+    "H2": {
+      "pooled_f1": 0.4993612565052564,
+      "select_f1": 0.5005499116975061,
+      "per_class_f1": [
+        0.07317073170731707,
+        0.7461368653421634,
+        0.8006042296072508,
+        0.3902439024390244,
+        0.5267665952890792,
+        0.7129135538954109,
+        0.0,
+        0.7804154302670623,
+        0.464
+      ]
+    },
+    "B1": {
+      "pooled_f1": 0.5426445293161878,
+      "select_f1": 0.5372923846306829,
+      "per_class_f1": [
+        0.22950819672131148,
+        0.77079107505071,
+        0.8088737201365188,
+        0.4864,
+        0.504950495049505,
+        0.7159450897571278,
+        0.0,
+        0.7896924355777224,
+        0.577639751552795
+      ]
+    },
+    "H1m": {
+      "pooled_f1": 0.5469017882762424,
+      "select_f1": 0.5457566591417745,
+      "per_class_f1": [
+        0.3615819209039548,
+        0.7610993657505285,
+        0.7773722627737226,
+        0.5151515151515151,
+        0.42528735632183906,
+        0.6880530973451328,
+        0.09326424870466321,
+        0.7693617021276595,
+        0.5309446254071661
+      ]
+    },
+    "B2-6": {
+      "pooled_f1": 0.563302709839805,
+      "select_f1": 0.5613424655478495,
+      "per_class_f1": [
+        0.02564102564102564,
+        0.8191268191268192,
+        0.8419405320813772,
+        0.504258943781942,
+        0.6374045801526718,
+        0.7829099307159353,
+        0.0,
+        0.8321799307958477,
+        0.6262626262626263
+      ]
+    },
+    "expert-resume": {
+      "pooled_f1": 0.5638837248625583,
+      "select_f1": 0.570489170626335,
+      "per_class_f1": [
+        0.047058823529411764,
+        0.8032786885245902,
+        0.8416,
+        0.504258943781942,
+        0.6374045801526718,
+        0.7829099307159353,
+        0.0,
+        0.8321799307958477,
+        0.6262626262626263
+      ]
+    },
+    "deberta-71": {
+      "pooled_f1": 0.5256476540125866,
+      "select_f1": 0.5169731005431787,
+      "per_class_f1": [
+        0.24793388429752067,
+        0.7605042016806722,
+        0.79,
+        0.5149359886201992,
+        0.4054794520547945,
+        0.6939226519337016,
+        0.0,
+        0.7676767676767676,
+        0.5503759398496241
+      ]
+    },
+    "lexical-certainty": {
+      "pooled_f1": 0.46730766514703365,
+      "select_f1": 0.47495312766307773,
+      "per_class_f1": [
+        0.05063291139240506,
+        0.7428571428571429,
+        0.7908309455587392,
+        0.4578313253012048,
+        0.46321525885558584,
+        0.7165048543689321,
+        0.0,
+        0.7571523619427811,
+        0.22674418604651161
+      ]
+    },
+    "v1_control": {
+      "pooled_f1": 0.5977207766867073,
+      "select_f1": 0.6129389952684554,
+      "per_class_f1": [
+        0.3697478991596639,
+        0.8227571115973742,
+        0.8520900321543409,
+        0.5493975903614458,
+        0.5154639175257731,
+        0.6982872200263505,
+        0.1574074074074074,
+        0.8327526132404182,
+        0.5815831987075929
+      ]
+    }
+  },
+  "development_rows": 2579,
+  "fold_seed": 34,
+  "test_evaluated": false
+}
